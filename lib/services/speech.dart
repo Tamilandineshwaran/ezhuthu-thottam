@@ -26,6 +26,9 @@ abstract class Speaker {
 
   Future<SpeakOutcome> letter(Letter l);
   Future<SpeakOutcome> word(Letter l);
+
+  /// Says any short Tamil text with the phone's Tamil voice.
+  Future<SpeakOutcome> phrase(String tamil);
   Future<void> effect(Sfx s);
 }
 
@@ -84,6 +87,17 @@ class DeviceSpeaker extends Speaker {
     final w = l.word;
     if (w == null) return letter(l);
     return _say(l.wordAudioAsset, w.tamil);
+  }
+
+  @override
+  Future<SpeakOutcome> phrase(String tamil) async {
+    if (!soundOn) return SpeakOutcome.muted;
+    if (!_ttsReady) return SpeakOutcome.noVoice;
+    await _voice.stop();
+    await _tts.stop();
+    await _tts.setSpeechRate(slow ? 0.3 : 0.42);
+    await _tts.speak(tamil);
+    return SpeakOutcome.played;
   }
 
   @override

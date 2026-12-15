@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'data/letters.dart';
+import 'data/pet_items.dart';
+import 'logic/pet.dart';
 import 'logic/progress.dart';
 import 'services/progress_store.dart';
 import 'services/purchases.dart';
@@ -51,6 +53,30 @@ class AppState extends ChangeNotifier {
 
   void quizMiss(Letter l) {
     progress.recordQuizMiss(l);
+    _changed(true);
+  }
+
+  PetState get pet => progress.pet;
+  int get flowersToSpend => progress.flowersToSpend;
+
+  GetResult checkPetItem(PetItem item) => pet.check(
+    item,
+    toSpend: progress.flowersToSpend,
+    bloomed: progress.bloomedLetters,
+  );
+
+  GetResult getPetItem(PetItem item) {
+    final r = pet.get(
+      item,
+      toSpend: progress.flowersToSpend,
+      bloomed: progress.bloomedLetters,
+    );
+    _changed(r == GetResult.got);
+    return r;
+  }
+
+  void toggleWear(PetItem item) {
+    pet.toggleWear(item);
     _changed(true);
   }
 

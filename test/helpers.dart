@@ -30,6 +30,12 @@ class RecordingSpeaker extends Speaker {
   }
 
   @override
+  Future<SpeakOutcome> phrase(String tamil) async {
+    said.add('phrase:$tamil');
+    return soundOn ? outcome : SpeakOutcome.muted;
+  }
+
+  @override
   Future<void> effect(Sfx s) async => said.add('sfx:${s.name}');
 }
 

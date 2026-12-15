@@ -8,6 +8,8 @@ import 'package:poonthottam/ui/garden_screen.dart';
 import 'package:poonthottam/ui/home_screen.dart';
 import 'package:poonthottam/ui/learn_screen.dart';
 import 'package:poonthottam/ui/letters_screen.dart';
+import 'package:poonthottam/ui/pet_screen.dart';
+import 'package:poonthottam/data/pet_items.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -35,6 +37,7 @@ Future<void> _loadFonts() async {
 
   await load('Baloo', ['BalooThambi2Latin-700.ttf', 'BalooThambi2Latin-800.ttf']);
   await load('BalooTamil', ['BalooThambi2Tamil-700.ttf', 'BalooThambi2Tamil-800.ttf']);
+  await load('KidEmoji', ['KidEmoji.ttf']);
 }
 
 void main() {
@@ -60,6 +63,38 @@ void main() {
       (t) => shot(t, LearnScreen(letter: Alphabet.uyirmeiFamilies[0][1]), '3_learn_uyirmei'));
   testWidgets('letters', (t) => shot(t, const LettersScreen(initialBed: Bed.uyirmei), '4_letters'));
   testWidgets('garden', (t) => shot(t, const GardenScreen(), '5_garden'));
+
+  testWidgets('kutti', (tester) async {
+    phoneSize(tester, size: const Size(1080 / 2.625, 1920 / 2.625));
+    final state = makeState();
+    for (final l in Alphabet.uyir) {
+      state.markSeen(l);
+      state.markTraced(l);
+    }
+    state.getPetItem(petItemsById['banana']!);
+    state.getPetItem(petItemsById['flower']!);
+    await tester.pumpWidget(wrap(state, const PetScreen()));
+    for (var i = 0; i < 8; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    await tester.tap(find.byKey(const Key('pet-item-banana')));
+    await tester.pump(const Duration(milliseconds: 500));
+    await expectLater(find.byType(MaterialApp), matchesGoldenFile('out/6_kutti.png'));
+  });
+
+  testWidgets('home with kutti', (t) async {
+    phoneSize(t, size: const Size(1080 / 2.625, 1920 / 2.625));
+    final state = makeState();
+    for (final l in Alphabet.uyir.take(5)) {
+      state.markSeen(l);
+      state.markTraced(l);
+    }
+    await t.pumpWidget(wrap(state, const HomeScreen()));
+    await t.pumpAndSettle();
+    await t.drag(find.byType(Scrollable).first, const Offset(0, -400));
+    await t.pumpAndSettle();
+    await expectLater(find.byType(MaterialApp), matchesGoldenFile('out/7_home_scrolled.png'));
+  });
 
   testWidgets('feature graphic', (tester) async {
     tester.view.physicalSize = const Size(1024, 500);

@@ -1,4 +1,5 @@
 import '../data/letters.dart';
+import 'pet.dart';
 
 enum Stage { none, seed, sprout, bloom }
 
@@ -84,9 +85,11 @@ class Progress {
     Set<String>? practiceDays,
     this.playRounds = 0,
     Settings? settings,
+    PetState? pet,
   }) : letters = letters ?? {},
        practiceDays = practiceDays ?? {},
-       settings = settings ?? Settings();
+       settings = settings ?? Settings(),
+       pet = pet ?? PetState();
 
   static const int schemaVersion = 1;
   static const int keepDays = 60;
@@ -95,6 +98,7 @@ class Progress {
   final Set<String> practiceDays;
   int playRounds;
   final Settings settings;
+  final PetState pet;
 
   LetterProgress of(Letter l) => letters[l.id] ?? LetterProgress();
   LetterProgress _edit(Letter l) =>
@@ -103,6 +107,15 @@ class Progress {
   Stage stageOf(Letter l) => of(l).stage;
 
   int get totalFlowers => letters.values.fold(0, (sum, p) => sum + p.flowers);
+
+  /// Flowers grown and not yet spent on Kutti.
+  int get flowersToSpend {
+    final left = totalFlowers - pet.spent;
+    return left < 0 ? 0 : left;
+  }
+
+  int get bloomedLetters =>
+      letters.values.where((p) => p.stage == Stage.bloom).length;
 
   /// Returns true when this was the first time (a seed was planted).
   bool markSeen(Letter l, DateTime now) {
@@ -188,6 +201,7 @@ class Progress {
     letters.clear();
     practiceDays.clear();
     playRounds = 0;
+    pet.reset();
   }
 
   void _touch(DateTime now) {
@@ -212,6 +226,7 @@ class Progress {
     'days': practiceDays.toList()..sort(),
     'rounds': playRounds,
     'settings': settings.toJson(),
+    if (!pet.isEmpty) 'pet': pet.toJson(),
   };
 
   /// Reads saved progress. Unknown letter ids and bad values are dropped
@@ -232,6 +247,7 @@ class Progress {
     }
     final rawDays = j['days'];
     final rawSettings = j['settings'];
+    final rawPet = j['pet'];
     return Progress(
       letters: letters,
       practiceDays: {
@@ -242,6 +258,9 @@ class Progress {
       playRounds: j['rounds'] is int ? j['rounds'] as int : 0,
       settings: Settings.fromJson(
         rawSettings is Map ? Map<String, Object?>.from(rawSettings) : null,
+      ),
+      pet: PetState.fromJson(
+        rawPet is Map ? Map<String, Object?>.from(rawPet) : null,
       ),
     );
   }

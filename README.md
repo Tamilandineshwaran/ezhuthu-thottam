@@ -2,7 +2,8 @@
 
 A Tamil letter game for children aged 3 to 7, made for families living outside Tamil Nadu.
 Children learn the 247 Tamil letters, trace them with a finger, play short listening and
-picture rounds, and grow a flower garden as they go. It works fully offline, has no ads and
+picture rounds, and grow a flower garden as they go. The flowers they earn buy treats, toys
+and outfits for Kutti, a baby elephant who eats, plays and laughs when tapped. It works fully offline, has no ads and
 collects no personal data.
 
 Requirements: see the "A Aa Poonthottam: product requirements" Claude Doc.
@@ -14,9 +15,12 @@ Requirements: see the "A Aa Poonthottam: product requirements" Claude Doc.
 | `lib/data/letters.dart` | All 247 letters (12 uyir, 18 mei, aytham, 216 uyirmei) with example words |
 | `lib/logic/` | Progress and garden stages, trace scoring, quiz rounds, the grown-up gate. No Flutter UI code, fully unit tested |
 | `lib/services/` | Saving progress on the device, voice (recorded clips first, then the phone's Tamil voice), Play billing |
-| `lib/ui/` | Screens: home, learn, trace, play, all letters, garden, grown-ups |
-| `test/` | 43 unit and widget tests, named after the acceptance criteria (AC-1 to AC-17) |
+| `lib/ui/` | Screens: home, learn, trace, play, all letters, garden, Kutti's corner, grown-ups |
+| `lib/data/pet_items.dart` | Kutti's 12 treats, toys and outfits, each named with a Tamil word |
+| `test/` | 65 unit and widget tests, named after the acceptance criteria (AC-1 to AC-17) |
 | `tool/screenshots/` | Renders real screens and the feature graphic with the bundled fonts |
+| `tool/branding/make_emoji_font.py` | Builds `assets/fonts/KidEmoji.ttf`, the emoji the app uses, from Noto Color Emoji |
+| `tool/trace_eval/` | Checks the trace scorer on all 247 letters against real traces and scribbles |
 | `tool/branding/make_icons.py` | Draws the launcher icons and the 512 px Play icon |
 | `tool/audio_manifest.csv` | Every audio clip the app can use, with the Tamil to record |
 | `store/` | Play icon, feature graphic and phone screenshots for the listing |
@@ -91,3 +95,6 @@ Without `key.properties`, the release build is unsigned and Play won't accept it
 ## Fonts
 
 Baloo Thambi 2 by Ek Type, under the SIL Open Font License (`assets/fonts/OFL-BalooThambi2.txt`).
+
+KidEmoji is a subset of Noto Color Emoji by Google, under the SIL Open Font License
+(`assets/fonts/KidEmoji-OFL.txt`). It is bundled so every phone, old ones included, shows the same emoji.

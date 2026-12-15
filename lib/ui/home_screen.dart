@@ -5,6 +5,7 @@ import '../data/letters.dart';
 import 'garden_screen.dart';
 import 'grownups_screen.dart';
 import 'learn_screen.dart';
+import 'pet_screen.dart';
 import 'letters_screen.dart';
 import 'play_screen.dart';
 import 'theme.dart';
@@ -99,6 +100,10 @@ class HomeScreen extends StatelessWidget {
                 ),
               ),
             );
+            final pet = _PetCard(
+              toSpend: app.flowersToSpend,
+              onTap: () => go(const PetScreen()),
+            );
             final grid = GridView.count(
               crossAxisCount: 2,
               mainAxisSpacing: 14,
@@ -120,7 +125,15 @@ class HomeScreen extends StatelessWidget {
                         children: [
                           Expanded(child: grid),
                           const SizedBox(width: 20),
-                          Expanded(child: garden),
+                          Expanded(
+                            child: Column(
+                              children: [
+                                Expanded(child: garden),
+                                const SizedBox(height: 14),
+                                pet,
+                              ],
+                            ),
+                          ),
                         ],
                       ),
                     ),
@@ -139,6 +152,10 @@ class HomeScreen extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 20),
                   child: grid,
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 14, 20, 0),
+                  child: pet,
                 ),
               ],
             );
@@ -208,6 +225,63 @@ class _HomeAction extends StatelessWidget {
                     fontSize: 14,
                   ),
                 ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Opens Kutti's corner. Shows the flowers there are to spend on Kutti.
+class _PetCard extends StatelessWidget {
+  const _PetCard({required this.toSpend, required this.onTap});
+
+  final int toSpend;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      label: 'Kutti the baby elephant',
+      excludeSemantics: true,
+      child: Material(
+        key: const Key('home-pet'),
+        color: const Color(0xFF9DB4C8),
+        borderRadius: BorderRadius.circular(28),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(28),
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(12, 10, 18, 10),
+            child: Row(
+              children: [
+                const Text('🐘', style: TextStyle(fontSize: 52)),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      FittedBox(
+                        child: Text(
+                          'குட்டி யானை',
+                          style: glyphStyle(24, color: Colors.white),
+                        ),
+                      ),
+                      const Text(
+                        'Treats and toys for Kutti',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontWeight: FontWeight.w700,
+                          fontSize: 14,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                FlowerCount(count: toSpend),
               ],
             ),
           ),

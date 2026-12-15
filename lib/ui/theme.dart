@@ -25,13 +25,17 @@ abstract final class Palette {
 
 const String fontLatin = 'Baloo';
 const String fontTamil = 'BalooTamil';
-const List<String> fontFallback = [fontTamil];
+
+/// Noto Color Emoji, cut down to the emoji the app uses, so old phones show
+/// them too.
+const String fontEmoji = 'KidEmoji';
+const List<String> fontFallback = [fontTamil, fontEmoji];
 
 /// Style for big Tamil letters, used on screen and for tracing masks so the
 /// child traces exactly what they see.
 TextStyle glyphStyle(double size, {Color color = Palette.ink}) => TextStyle(
   fontFamily: fontTamil,
-  fontFamilyFallback: const [fontLatin],
+  fontFamilyFallback: const [fontLatin, fontEmoji],
   fontWeight: FontWeight.w800,
   fontSize: size,
   height: 1.2,
