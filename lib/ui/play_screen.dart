@@ -212,7 +212,7 @@ class _PlayScreenState extends State<PlayScreen> {
             constraints: const BoxConstraints(maxWidth: 640),
             child: Column(
               children: [
-                _Dots(total: targets.length, done: index),
+                ProgressDots(total: targets.length, done: index),
                 const SizedBox(height: 12),
                 prompt,
                 const SizedBox(height: 16),
@@ -220,14 +220,14 @@ class _PlayScreenState extends State<PlayScreen> {
                   children: [
                     for (final c in q.choices) ...[
                       Expanded(
-                        child: _Choice(
+                        child: LetterChoice(
                           key: Key('choice-${c.id}'),
                           letter: c,
                           state: c.id == rightId
-                              ? _ChoiceState.right
+                              ? ChoiceState.right
                               : wrong.contains(c.id)
-                              ? _ChoiceState.wrong
-                              : _ChoiceState.open,
+                              ? ChoiceState.wrong
+                              : ChoiceState.open,
                           onTap: () => _pick(c),
                         ),
                       ),
@@ -257,10 +257,10 @@ class _PlayScreenState extends State<PlayScreen> {
   }
 }
 
-enum _ChoiceState { open, right, wrong }
+enum ChoiceState { open, right, wrong }
 
-class _Choice extends StatelessWidget {
-  const _Choice({
+class LetterChoice extends StatelessWidget {
+  const LetterChoice({
     super.key,
     required this.letter,
     required this.state,
@@ -268,24 +268,24 @@ class _Choice extends StatelessWidget {
   });
 
   final Letter letter;
-  final _ChoiceState state;
+  final ChoiceState state;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final border = switch (state) {
-      _ChoiceState.right => Palette.leaf,
-      _ChoiceState.wrong => Palette.kolam,
-      _ChoiceState.open => Colors.transparent,
+      ChoiceState.right => Palette.leaf,
+      ChoiceState.wrong => Palette.kolam,
+      ChoiceState.open => Colors.transparent,
     };
     return Semantics(
       button: true,
       label: 'Letter ${letter.roman}',
       excludeSemantics: true,
       child: Opacity(
-        opacity: state == _ChoiceState.wrong ? 0.45 : 1,
+        opacity: state == ChoiceState.wrong ? 0.45 : 1,
         child: Material(
-          color: state == _ChoiceState.right ? Palette.rightBg : Palette.panel,
+          color: state == ChoiceState.right ? Palette.rightBg : Palette.panel,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(24),
             side: BorderSide(color: border, width: 4),
@@ -307,33 +307,4 @@ class _Choice extends StatelessWidget {
       ),
     );
   }
-}
-
-class _Dots extends StatelessWidget {
-  const _Dots({required this.total, required this.done});
-
-  final int total;
-  final int done;
-
-  @override
-  Widget build(BuildContext context) => Semantics(
-    label: 'Question ${done + 1} of $total',
-    excludeSemantics: true,
-    child: Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        for (var i = 0; i < total; i++)
-          Container(
-            margin: const EdgeInsets.symmetric(horizontal: 4),
-            width: 14,
-            height: 14,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: i < done ? Palette.leaf : Palette.panel,
-              border: Border.all(color: Palette.ink, width: 2),
-            ),
-          ),
-      ],
-    ),
-  );
 }

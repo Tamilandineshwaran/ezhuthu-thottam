@@ -84,6 +84,7 @@ class Progress {
     Map<String, LetterProgress>? letters,
     Set<String>? practiceDays,
     this.playRounds = 0,
+    this.wordWins = 0,
     Settings? settings,
     PetState? pet,
   }) : letters = letters ?? {},
@@ -97,6 +98,9 @@ class Progress {
   final Map<String, LetterProgress> letters;
   final Set<String> practiceDays;
   int playRounds;
+
+  /// Words solved in the word games. Each one is a bonus flower for Kutti.
+  int wordWins;
   final Settings settings;
   final PetState pet;
 
@@ -108,9 +112,10 @@ class Progress {
 
   int get totalFlowers => letters.values.fold(0, (sum, p) => sum + p.flowers);
 
-  /// Flowers grown and not yet spent on Kutti.
+  /// Flowers grown, plus bonus flowers from word games, not yet spent on
+  /// Kutti.
   int get flowersToSpend {
-    final left = totalFlowers - pet.spent;
+    final left = totalFlowers + wordWins - pet.spent;
     return left < 0 ? 0 : left;
   }
 
@@ -154,6 +159,12 @@ class Progress {
   }
 
   void recordQuizMiss(Letter l) => _edit(l).misses++;
+
+  /// A word solved in a word game: one bonus flower.
+  void recordWordWin(DateTime now) {
+    _touch(now);
+    wordWins++;
+  }
 
   /// The first letter in teaching order that the child may open and has not
   /// bloomed yet, or null when everything open has bloomed.
@@ -201,6 +212,7 @@ class Progress {
     letters.clear();
     practiceDays.clear();
     playRounds = 0;
+    wordWins = 0;
     pet.reset();
   }
 
@@ -225,6 +237,7 @@ class Progress {
     },
     'days': practiceDays.toList()..sort(),
     'rounds': playRounds,
+    if (wordWins > 0) 'words': wordWins,
     'settings': settings.toJson(),
     if (!pet.isEmpty) 'pet': pet.toJson(),
   };
@@ -256,6 +269,7 @@ class Progress {
             if (d is String) d,
       },
       playRounds: j['rounds'] is int ? j['rounds'] as int : 0,
+      wordWins: _int(j['words']),
       settings: Settings.fromJson(
         rawSettings is Map ? Map<String, Object?>.from(rawSettings) : null,
       ),

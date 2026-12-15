@@ -7,7 +7,7 @@ import 'grownups_screen.dart';
 import 'learn_screen.dart';
 import 'pet_screen.dart';
 import 'letters_screen.dart';
-import 'play_screen.dart';
+import 'games_screen.dart';
 import 'theme.dart';
 import 'trace_screen.dart';
 import 'widgets.dart';
@@ -48,7 +48,7 @@ class HomeScreen extends StatelessWidget {
         english: 'Play',
         color: const Color(0xFF3A86FF),
         icon: Icons.extension_rounded,
-        onTap: () => go(const PlayScreen()),
+        onTap: () => go(const GamesScreen()),
       ),
       _HomeAction(
         key: const Key('home-letters'),
@@ -271,7 +271,7 @@ class _PetCard extends StatelessWidget {
                         ),
                       ),
                       const Text(
-                        'Treats and toys for Kutti',
+                        'Treats, songs and sayings',
                         style: TextStyle(
                           color: Colors.white,
                           fontWeight: FontWeight.w700,

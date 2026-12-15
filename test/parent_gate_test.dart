@@ -26,7 +26,11 @@ void main() {
     expect(g.check(''), GateResult.wrong);
     expect(g.check('abc'), GateResult.locked);
     expect(g.locked, isTrue);
-    expect(g.check('${g.a * g.b}'), GateResult.locked, reason: 'even the right answer waits');
+    expect(
+      g.check('${g.a * g.b}'),
+      GateResult.locked,
+      reason: 'even the right answer waits',
+    );
     now = now.add(const Duration(seconds: 29));
     expect(g.locked, isTrue);
     expect(g.lockRemaining.inSeconds, 1);

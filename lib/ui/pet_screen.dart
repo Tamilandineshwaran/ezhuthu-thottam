@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
 
 import '../app_state.dart';
+import '../data/kutti_lines.dart';
 import '../data/pet_items.dart';
 import '../logic/pet.dart';
 import '../services/speech.dart';
@@ -10,7 +11,7 @@ import 'theme.dart';
 import 'widgets.dart';
 
 /// What Kutti is busy with.
-enum KuttiMood { idle, happy, eating, playing }
+enum KuttiMood { idle, happy, eating, playing, singing }
 
 /// Kutti's corner: a baby elephant the child looks after with the flowers
 /// they grow. Tapping Kutti makes it laugh; treats, toys and outfits are got
@@ -39,7 +40,20 @@ class _PetScreenState extends State<PetScreen> with TickerProviderStateMixin {
   KuttiMood mood = KuttiMood.idle;
   PetItem? using;
   String bubble = KuttiSays.hello;
+
+  /// A second, smaller line under what Kutti says: a saying's meaning.
+  String? bubbleNote;
   PetItemKind tab = PetItemKind.treat;
+
+  /// Sayings in a shuffled order, so Kutti doesn't repeat one too soon.
+  late final List<Saying> _sayings = [...sayings]..shuffle(math.Random());
+  int _nextSaying = 0;
+
+  /// The rhyme Kutti is singing, and which line.
+  Rhyme? song;
+  int songLine = 0;
+  int _songToken = 0;
+  Speaker? _speaker;
 
   @override
   void initState() {
@@ -58,7 +72,17 @@ class _PetScreenState extends State<PetScreen> with TickerProviderStateMixin {
   }
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _speaker = AppScope.read(context).speaker;
+  }
+
+  @override
   void dispose() {
+    if (song != null) {
+      _songToken++;
+      _speaker?.stop();
+    }
     _idle.dispose();
     _act.dispose();
     super.dispose();
@@ -68,8 +92,15 @@ class _PetScreenState extends State<PetScreen> with TickerProviderStateMixin {
       mood == KuttiMood.idle &&
       _sinceTouch.elapsed.inSeconds >= PetScreen.sleepAfterSeconds;
 
-  void _start(KuttiMood m, String say, {PetItem? item, Duration? length}) {
+  void _start(
+    KuttiMood m,
+    String say, {
+    PetItem? item,
+    Duration? length,
+    String? note,
+  }) {
     final app = AppScope.read(context);
+    if (song != null) _stopSong();
     final wasAsleep = _asleep;
     _sinceTouch
       ..reset()
@@ -78,10 +109,81 @@ class _PetScreenState extends State<PetScreen> with TickerProviderStateMixin {
       mood = m;
       using = item;
       bubble = wasAsleep ? KuttiSays.wake : say;
+      bubbleNote = wasAsleep ? null : note;
     });
     _act.duration = length ?? const Duration(milliseconds: 1400);
     _act.forward(from: 0);
     app.speaker.phrase(wasAsleep ? KuttiSays.wake : say);
+  }
+
+  /// Kutti recites the next classic line and shows what it means.
+  void _talk() {
+    final saying = _sayings[_nextSaying % _sayings.length];
+    _nextSaying++;
+    _start(
+      KuttiMood.happy,
+      saying.tamil,
+      note: '${saying.english}\n${saying.source}',
+      length: const Duration(milliseconds: 4200),
+    );
+  }
+
+  Future<void> _chooseSong() async {
+    final app = AppScope.read(context);
+    final picked = await showModalBottomSheet<Rhyme>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Palette.panel,
+      showDragHandle: true,
+      builder: (_) => _SongSheet(bloomed: app.progress.bloomedLetters),
+    );
+    if (picked != null && mounted) _sing(picked);
+  }
+
+  /// Kutti sings [r] line by line, lighting up the line being sung.
+  Future<void> _sing(Rhyme r) async {
+    final speaker = AppScope.read(context).speaker;
+    if (song != null) _stopSong();
+    final token = ++_songToken;
+    _act.stop();
+    setState(() {
+      song = r;
+      songLine = 0;
+      mood = KuttiMood.singing;
+      using = null;
+    });
+    speaker.music(true);
+    for (var i = 0; i < r.lines.length; i++) {
+      if (!mounted || token != _songToken) return;
+      _sinceTouch
+        ..reset()
+        ..start();
+      setState(() => songLine = i);
+      await Future.wait([
+        speaker.line(r.lines[i], asset: r.lineAsset(i), sing: true),
+        Future<void>.delayed(const Duration(milliseconds: 1500)),
+      ]);
+    }
+    if (!mounted || token != _songToken) return;
+    speaker.music(false);
+    setState(() {
+      song = null;
+      mood = KuttiMood.idle;
+      bubble = KuttiSays.thanks;
+      bubbleNote = null;
+    });
+    _sinceTouch
+      ..reset()
+      ..start();
+  }
+
+  void _stopSong() {
+    _songToken++;
+    _speaker?.stop();
+    setState(() {
+      song = null;
+      mood = KuttiMood.idle;
+    });
   }
 
   void _tapKutti(Offset local, Size box) {
@@ -204,15 +306,66 @@ class _PetScreenState extends State<PetScreen> with TickerProviderStateMixin {
                     ),
                   ),
                 ),
-                if (!asleep &&
+                if (song != null)
+                  Positioned(
+                    top: 10,
+                    left: 12,
+                    right: 12,
+                    child: Center(
+                      child: _Lyrics(
+                        rhyme: song!,
+                        line: songLine,
+                        onStop: _stopSong,
+                      ),
+                    ),
+                  )
+                else if (!asleep &&
                     (mood != KuttiMood.idle ||
                         _sinceTouch.elapsed.inSeconds < 4))
                   Positioned(
                     top: 10,
                     left: 12,
                     right: 12,
-                    child: Center(child: _Bubble(text: bubble)),
+                    child: Center(
+                      child: _Bubble(text: bubble, note: bubbleNote),
+                    ),
                   ),
+                if (song != null)
+                  for (final (n, x) in const [(0, 0.08), (1, 0.8)])
+                    Positioned(
+                      left: (c.maxWidth - side) / 2 + side * x,
+                      bottom:
+                          side * (0.45 + 0.3 * ((_idle.value * 2 + n / 2) % 1)),
+                      child: Opacity(
+                        opacity: 1 - ((_idle.value * 2 + n / 2) % 1),
+                        child: Text(
+                          n.isEven ? '🎵' : '🎶',
+                          style: TextStyle(fontSize: side * 0.09),
+                        ),
+                      ),
+                    ),
+                Positioned(
+                  left: 10,
+                  bottom: 10,
+                  child: _StageButton(
+                    key: const Key('kutti-talk'),
+                    emoji: '💬',
+                    label: 'Kutti says a Tamil saying',
+                    onTap: _talk,
+                  ),
+                ),
+                Positioned(
+                  right: 10,
+                  bottom: 10,
+                  child: _StageButton(
+                    key: const Key('kutti-sing'),
+                    emoji: '🎵',
+                    label: song == null
+                        ? 'Kutti sings a rhyme'
+                        : 'Stop the song',
+                    onTap: song == null ? _chooseSong : _stopSong,
+                  ),
+                ),
                 if (asleep)
                   Positioned(
                     left: (c.maxWidth - side) / 2 + side * 0.66,
@@ -343,6 +496,7 @@ class KuttiPainter extends CustomPainter {
     final hop = switch (mood) {
       KuttiMood.happy => -math.sin(act * math.pi * 3).abs() * 0.04,
       KuttiMood.playing => -math.sin(act * math.pi * 6).abs() * 0.025,
+      KuttiMood.singing => -math.sin(idle * tau * 4).abs() * 0.015,
       _ => 0.0,
     };
     Offset at(double x, double y) => Offset(x * s, (y + hop) * s);
@@ -382,7 +536,11 @@ class KuttiPainter extends CustomPainter {
     canvas.drawOval(body, line);
 
     // Ears flap gently, and fast when Kutti is happy.
-    final flapSpeed = mood == KuttiMood.happy ? 8.0 : 2.0;
+    final flapSpeed = switch (mood) {
+      KuttiMood.happy => 8.0,
+      KuttiMood.singing => 4.0,
+      _ => 2.0,
+    };
     final flap =
         1 +
         0.08 *
@@ -415,7 +573,10 @@ class KuttiPainter extends CustomPainter {
 
     // Eyes: closed when asleep, blinking now and then otherwise.
     final blink = asleep || (idle % 0.5) < 0.03;
-    final happyEyes = mood == KuttiMood.happy || mood == KuttiMood.eating;
+    final happyEyes =
+        mood == KuttiMood.happy ||
+        mood == KuttiMood.eating ||
+        mood == KuttiMood.singing;
     for (final side in [-1.0, 1.0]) {
       final e = at(0.5 + side * 0.075, 0.38);
       if (blink || happyEyes) {
@@ -456,6 +617,7 @@ class KuttiPainter extends CustomPainter {
       KuttiMood.eating => 0.85 + 0.15 * math.sin(act * math.pi * 8),
       KuttiMood.playing => 0.6 + 0.4 * math.sin(act * math.pi * 6),
       KuttiMood.happy => 0.5,
+      KuttiMood.singing => 0.35 + 0.15 * math.sin(idle * tau * 2),
       _ => 0.0,
     };
     final base = at(0.5, 0.47);
@@ -482,9 +644,11 @@ class KuttiPainter extends CustomPainter {
     );
 
     // Mouth, beside the trunk: chews when eating.
-    final open = mood == KuttiMood.eating
-        ? 0.5 + 0.5 * math.sin(act * math.pi * 10)
-        : 0.0;
+    final open = switch (mood) {
+      KuttiMood.eating => 0.5 + 0.5 * math.sin(act * math.pi * 10),
+      KuttiMood.singing => 0.6 + 0.4 * math.sin(idle * tau * 6),
+      _ => 0.0,
+    };
     canvas.drawArc(
       Rect.fromCenter(
         center: at(0.43, 0.5),
@@ -592,9 +756,10 @@ class _InUse extends StatelessWidget {
 }
 
 class _Bubble extends StatelessWidget {
-  const _Bubble({required this.text});
+  const _Bubble({required this.text, this.note});
 
   final String text;
+  final String? note;
 
   @override
   Widget build(BuildContext context) => Container(
@@ -611,8 +776,197 @@ class _Bubble extends StatelessWidget {
         ),
       ],
     ),
-    child: Text(text, style: glyphStyle(22), textAlign: TextAlign.center),
+    child: Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(text, style: glyphStyle(22), textAlign: TextAlign.center),
+        if (note != null)
+          Padding(
+            padding: const EdgeInsets.only(top: 4),
+            child: Text(
+              note!,
+              key: const Key('kutti-says-note'),
+              textAlign: TextAlign.center,
+              style: Theme.of(context).textTheme.bodyMedium
+                  ?.copyWith(color: Palette.soft),
+            ),
+          ),
+      ],
+    ),
   );
+}
+
+/// The words of the song, with the line being sung lit up.
+class _Lyrics extends StatelessWidget {
+  const _Lyrics({
+    required this.rhyme,
+    required this.line,
+    required this.onStop,
+  });
+
+  final Rhyme rhyme;
+  final int line;
+  final VoidCallback onStop;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    key: const Key('kutti-lyrics'),
+    padding: const EdgeInsets.fromLTRB(18, 8, 18, 10),
+    decoration: BoxDecoration(
+      color: Colors.white,
+      borderRadius: BorderRadius.circular(22),
+      boxShadow: const [
+        BoxShadow(
+          color: Color(0x22000000),
+          offset: Offset(0, 3),
+          blurRadius: 4,
+        ),
+      ],
+    ),
+    child: Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(
+          '${rhyme.emoji} ${rhyme.title}',
+          style: glyphStyle(15, color: Palette.soft),
+          textAlign: TextAlign.center,
+        ),
+        const SizedBox(height: 4),
+        Text(
+          rhyme.lines[line],
+          key: const Key('song-line'),
+          style: glyphStyle(24, color: Palette.leaf),
+          textAlign: TextAlign.center,
+        ),
+        if (line + 1 < rhyme.lines.length)
+          Text(
+            rhyme.lines[line + 1],
+            style: glyphStyle(17, color: Palette.soft.withValues(alpha: 0.6)),
+            textAlign: TextAlign.center,
+          ),
+      ],
+    ),
+  );
+}
+
+/// A round button on Kutti's stage.
+class _StageButton extends StatelessWidget {
+  const _StageButton({
+    super.key,
+    required this.emoji,
+    required this.label,
+    required this.onTap,
+  });
+
+  final String emoji;
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    button: true,
+    label: label,
+    excludeSemantics: true,
+    child: Material(
+      color: Colors.white,
+      shape: const CircleBorder(side: BorderSide(color: Palette.ink, width: 3)),
+      child: InkWell(
+        customBorder: const CircleBorder(),
+        onTap: onTap,
+        child: SizedBox(
+          width: 64,
+          height: 64,
+          child: Center(
+            child: Text(emoji, style: const TextStyle(fontSize: 30)),
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
+/// Kutti's songs: the ones learnt so far, and what unlocks the rest.
+class _SongSheet extends StatelessWidget {
+  const _SongSheet({required this.bloomed});
+
+  final int bloomed;
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    return SafeArea(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              'பாட்டு பாடுவோம்',
+              style: glyphStyle(24),
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 8),
+            for (final r in rhymes)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: Material(
+                  key: Key('rhyme-${r.id}'),
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(20),
+                  child: InkWell(
+                    borderRadius: BorderRadius.circular(20),
+                    onTap: bloomed >= r.bloomsNeeded
+                        ? () => Navigator.of(context).pop(r)
+                        : null,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 14,
+                        vertical: 10,
+                      ),
+                      child: Row(
+                        children: [
+                          Text(r.emoji, style: const TextStyle(fontSize: 34)),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(r.title, style: glyphStyle(20)),
+                                Text(r.english, style: text.bodyMedium),
+                              ],
+                            ),
+                          ),
+                          if (bloomed < r.bloomsNeeded) ...[
+                            const Icon(Icons.lock_rounded, color: Palette.soft),
+                            const SizedBox(width: 4),
+                            Text(
+                              '${r.bloomsNeeded}',
+                              key: Key('rhyme-lock-${r.id}'),
+                              style: text.titleMedium,
+                            ),
+                          ] else
+                            const Icon(
+                              Icons.play_circle_fill_rounded,
+                              color: Palette.leaf,
+                              size: 36,
+                            ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            Text(
+              'Grow more letters to a full flower to teach Kutti new songs.',
+              style: text.bodyMedium,
+              textAlign: TextAlign.center,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }
 
 class _TabPill extends StatelessWidget {

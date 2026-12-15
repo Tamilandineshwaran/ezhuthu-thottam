@@ -1,5 +1,9 @@
 /// Things a child can get for Kutti, the garden's baby elephant, with the
 /// flowers they grow by practising letters.
+library;
+
+import '../logic/tamil_text.dart';
+
 enum PetItemKind { treat, toy, outfit }
 
 class PetItem {
@@ -30,7 +34,7 @@ class PetItem {
   final int bloomsNeeded;
 
   /// The first letter of the Tamil word, so the child links it to a letter.
-  String get firstLetter => _firstCluster(tamil);
+  String get firstLetter => splitLetters(tamil).first;
 }
 
 /// Every item, cheapest first in each kind. All of them together cost less
@@ -170,18 +174,3 @@ abstract final class KuttiSays {
   static const String laugh = 'ஹா ஹா!';
   static const String wake = 'வணக்கம்!';
 }
-
-/// The first letter of [word]: a base letter with any vowel sign or pulli
-/// that belongs to it.
-String _firstCluster(String word) {
-  final runes = word.runes.toList();
-  if (runes.isEmpty) return '';
-  var end = 1;
-  while (end < runes.length && _isCombining(runes[end])) {
-    end++;
-  }
-  return String.fromCharCodes(runes.take(end));
-}
-
-// Tamil vowel signs (0x0BBE to 0x0BCD) and the length mark (0x0BD7).
-bool _isCombining(int r) => (r >= 0x0BBE && r <= 0x0BCD) || r == 0x0BD7;

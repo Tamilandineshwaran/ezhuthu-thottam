@@ -428,3 +428,115 @@ class Cheer extends StatelessWidget {
 }
 
 String bedLabel(Bed bed) => '${bedTamilName(bed)} · ${bedEnglishName(bed)}';
+
+/// One dot per question in a round, filled for the ones done.
+class ProgressDots extends StatelessWidget {
+  const ProgressDots({super.key, required this.total, required this.done});
+
+  final int total;
+  final int done;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    label: 'Question ${done + 1} of $total',
+    excludeSemantics: true,
+    child: Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        for (var i = 0; i < total; i++)
+          Container(
+            margin: const EdgeInsets.symmetric(horizontal: 4),
+            width: 14,
+            height: 14,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: i < done ? Palette.leaf : Palette.panel,
+              border: Border.all(color: Palette.ink, width: 2),
+            ),
+          ),
+      ],
+    ),
+  );
+}
+
+/// A big picture that says its word when tapped.
+class PictureWord extends StatelessWidget {
+  const PictureWord({
+    super.key,
+    required this.picture,
+    required this.english,
+    required this.onTap,
+    this.size = 96,
+  });
+
+  final String picture;
+  final String english;
+  final VoidCallback onTap;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    button: true,
+    label: 'Picture of $english. Tap to hear the word.',
+    excludeSemantics: true,
+    child: InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(24),
+      child: Padding(
+        padding: const EdgeInsets.all(8),
+        child: Text(picture, style: TextStyle(fontSize: size)),
+      ),
+    ),
+  );
+}
+
+/// The end of a round: a flower, the score and a button to play again.
+class RoundDone extends StatelessWidget {
+  const RoundDone({
+    super.key,
+    required this.headline,
+    this.detail,
+    required this.onAgain,
+  });
+
+  final String headline;
+  final String? detail;
+  final VoidCallback onAgain;
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Panel(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const FlowerIcon(stage: Stage.bloom, size: 96),
+              const SizedBox(height: 8),
+              Text(
+                headline,
+                style: text.headlineMedium,
+                textAlign: TextAlign.center,
+              ),
+              if (detail != null)
+                Text(
+                  detail!,
+                  style: text.titleMedium,
+                  textAlign: TextAlign.center,
+                ),
+              const SizedBox(height: 16),
+              FilledButton.icon(
+                key: const Key('play-again'),
+                onPressed: onAgain,
+                icon: const Icon(Icons.replay_rounded),
+                label: const Text('Play again'),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

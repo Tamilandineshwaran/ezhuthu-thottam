@@ -51,6 +51,11 @@ class AppState extends ChangeNotifier {
   bool quizWin(Letter l, int round) =>
       _changed(progress.recordQuizWin(l, round), always: true);
 
+  void wordWin() {
+    progress.recordWordWin(now);
+    _changed(true);
+  }
+
   void quizMiss(Letter l) {
     progress.recordQuizMiss(l);
     _changed(true);

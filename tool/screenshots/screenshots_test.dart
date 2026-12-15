@@ -8,7 +8,12 @@ import 'package:poonthottam/ui/garden_screen.dart';
 import 'package:poonthottam/ui/home_screen.dart';
 import 'package:poonthottam/ui/learn_screen.dart';
 import 'package:poonthottam/ui/letters_screen.dart';
+import 'dart:math';
+
+import 'package:poonthottam/ui/blank_screen.dart';
+import 'package:poonthottam/ui/games_screen.dart';
 import 'package:poonthottam/ui/pet_screen.dart';
+import 'package:poonthottam/ui/scramble_screen.dart';
 import 'package:poonthottam/data/pet_items.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -94,6 +99,63 @@ void main() {
     await t.drag(find.byType(Scrollable).first, const Offset(0, -400));
     await t.pumpAndSettle();
     await expectLater(find.byType(MaterialApp), matchesGoldenFile('out/7_home_scrolled.png'));
+  });
+
+  testWidgets('games', (t) => shot(t, const GamesScreen(), '8_games'));
+
+  testWidgets('scramble', (t) async {
+    phoneSize(t, size: const Size(1080 / 2.625, 1920 / 2.625));
+    final state = makeState();
+    await t.pumpWidget(wrap(state, ScrambleScreen(random: Random(11))));
+    await t.pump();
+    final screen = t.state(find.byType(ScrambleScreen)) as dynamic;
+    final letters = screen.puzzle.letters as List<String>;
+    final order = screen.puzzle.order as List<int>;
+    // Place the first letter so the picture shows the game under way.
+    await t.tap(find.byKey(Key('tile-${order.indexOf(0)}')));
+    final second = order.indexWhere((i) => i != 0 && letters[i] != letters[1]);
+    if (second >= 0) await t.tap(find.byKey(Key('tile-$second')));
+    await t.pump(const Duration(milliseconds: 300));
+    await expectLater(find.byType(MaterialApp), matchesGoldenFile('out/9_scramble.png'));
+  });
+
+  testWidgets('blank', (t) async {
+    phoneSize(t, size: const Size(1080 / 2.625, 1920 / 2.625));
+    await t.pumpWidget(wrap(makeState(), BlankScreen(random: Random(6))));
+    await t.pump();
+    await t.pump(const Duration(milliseconds: 300));
+    await expectLater(find.byType(MaterialApp), matchesGoldenFile('out/10_blank.png'));
+  });
+
+  testWidgets('kutti sings', (t) async {
+    phoneSize(t, size: const Size(1080 / 2.625, 1920 / 2.625));
+    final state = makeState();
+    state.getPetItem(petItemsById['banana']!);
+    await t.pumpWidget(wrap(state, const PetScreen()));
+    await t.pump(const Duration(milliseconds: 500));
+    await t.tap(find.byKey(const Key('kutti-sing')));
+    for (var i = 0; i < 6; i++) {
+      await t.pump(const Duration(milliseconds: 100));
+    }
+    await t.tap(find.byKey(const Key('rhyme-nila')));
+    for (var i = 0; i < 6; i++) {
+      await t.pump(const Duration(milliseconds: 100));
+    }
+    await t.pump(const Duration(milliseconds: 1500));
+    await t.pump(const Duration(milliseconds: 700));
+    await expectLater(find.byType(MaterialApp), matchesGoldenFile('out/11_kutti_sings.png'));
+    // Let the song finish so no timer is left running.
+    await t.pump(const Duration(seconds: 10));
+  });
+
+  testWidgets('kutti talks', (t) async {
+    phoneSize(t, size: const Size(1080 / 2.625, 1920 / 2.625));
+    await t.pumpWidget(wrap(makeState(), const PetScreen()));
+    await t.pump(const Duration(milliseconds: 500));
+    await t.tap(find.byKey(const Key('kutti-talk')));
+    await t.pump(const Duration(milliseconds: 600));
+    await expectLater(find.byType(MaterialApp), matchesGoldenFile('out/12_kutti_talks.png'));
+    await t.pump(const Duration(seconds: 6));
   });
 
   testWidgets('feature graphic', (tester) async {

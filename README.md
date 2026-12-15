@@ -2,8 +2,10 @@
 
 A Tamil letter game for children aged 3 to 7, made for families living outside Tamil Nadu.
 Children learn the 247 Tamil letters, trace them with a finger, play short listening and
-picture rounds, and grow a flower garden as they go. The flowers they earn buy treats, toys
-and outfits for Kutti, a baby elephant who eats, plays and laughs when tapped. It works fully offline, has no ads and
+picture rounds, word scramble and fill-in-the-blank games, and grow a flower garden as they go.
+The flowers they earn buy treats, toys and outfits for Kutti, a baby elephant who eats, plays,
+laughs when tapped, recites Tamil classics (Aathichoodi, Thirukkural, Bharathiyar, proverbs) and
+sings traditional rhymes. It works fully offline, has no ads and
 collects no personal data.
 
 Requirements: see the "A Aa Poonthottam: product requirements" Claude Doc.
@@ -15,10 +17,13 @@ Requirements: see the "A Aa Poonthottam: product requirements" Claude Doc.
 | `lib/data/letters.dart` | All 247 letters (12 uyir, 18 mei, aytham, 216 uyirmei) with example words |
 | `lib/logic/` | Progress and garden stages, trace scoring, quiz rounds, the grown-up gate. No Flutter UI code, fully unit tested |
 | `lib/services/` | Saving progress on the device, voice (recorded clips first, then the phone's Tamil voice), Play billing |
-| `lib/ui/` | Screens: home, learn, trace, play, all letters, garden, Kutti's corner, grown-ups |
+| `lib/ui/` | Screens: home, learn, trace, games (letter quiz, word scramble, fill in the blank), all letters, garden, Kutti's corner, grown-ups |
+| `lib/data/game_words.dart` | Picture words for the word games |
+| `lib/data/kutti_lines.dart` | Kutti's sayings with their meanings, and the rhymes Kutti sings. Only classics free to use; no film dialogues |
 | `lib/data/pet_items.dart` | Kutti's 12 treats, toys and outfits, each named with a Tamil word |
-| `test/` | 65 unit and widget tests, named after the acceptance criteria (AC-1 to AC-17) |
+| `test/` | 83 unit and widget tests, named after the acceptance criteria (AC-1 to AC-17) |
 | `tool/screenshots/` | Renders real screens and the feature graphic with the bundled fonts |
+| `tool/branding/make_tune.py` | Writes the soft music-box tune that plays while Kutti sings |
 | `tool/branding/make_emoji_font.py` | Builds `assets/fonts/KidEmoji.ttf`, the emoji the app uses, from Noto Color Emoji |
 | `tool/trace_eval/` | Checks the trace scorer on all 247 letters against real traces and scribbles |
 | `tool/branding/make_icons.py` | Draws the launcher icons and the 512 px Play icon |
@@ -55,7 +60,9 @@ has no Tamil voice, the grown-up sees a note explaining how to add one.
 
 Recorded clips sound much better and are the plan before launch. Record each line of
 `tool/audio_manifest.csv`, save it as OGG at the path in the `file` column, and the app plays it
-instead of the phone voice. No code change is needed. Regenerate the list with
+instead of the phone voice. No code change is needed. The list includes every line of Kutti's
+rhymes (`kind` = `sung`); a sung recording sounds far better than the phone voice, which can only
+say the words in a sing-song way. Regenerate the list with
 `flutter test tool/audio_manifest_test.dart`.
 
 ## Release build and signing

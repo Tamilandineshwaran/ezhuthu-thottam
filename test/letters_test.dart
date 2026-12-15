@@ -9,8 +9,11 @@ void main() {
     expect(Alphabet.uyirmeiFamilies, hasLength(18));
     expect(Alphabet.all, hasLength(247));
     expect(Alphabet.byId, hasLength(247), reason: 'ids must be unique');
-    expect({for (final l in Alphabet.all) l.glyph}, hasLength(247),
-        reason: 'glyphs must be unique');
+    expect(
+      {for (final l in Alphabet.all) l.glyph},
+      hasLength(247),
+      reason: 'glyphs must be unique',
+    );
   });
 
   test('AC-1: each uyirmei letter is consonant base plus vowel sign', () {
@@ -39,7 +42,11 @@ void main() {
   test('every letter has Tamil characters only in its glyph', () {
     for (final l in Alphabet.all) {
       for (final r in l.glyph.runes) {
-        expect(r >= 0x0B80 && r <= 0x0BFF, isTrue, reason: '${l.id} has U+${r.toRadixString(16)}');
+        expect(
+          r >= 0x0B80 && r <= 0x0BFF,
+          isTrue,
+          reason: '${l.id} has U+${r.toRadixString(16)}',
+        );
       }
     }
   });
@@ -51,7 +58,11 @@ void main() {
     }
     for (final l in Alphabet.mei) {
       expect(l.word, isNotNull);
-      expect(l.word!.tamil.contains(l.glyph), isTrue, reason: '${l.glyph} in ${l.word!.tamil}');
+      expect(
+        l.word!.tamil.contains(l.glyph),
+        isTrue,
+        reason: '${l.glyph} in ${l.word!.tamil}',
+      );
     }
     for (final l in Alphabet.all) {
       if (l.word != null) {
@@ -64,7 +75,10 @@ void main() {
   test('AC-12: 43 free letters', () {
     final free = Alphabet.all.where((l) => l.isFree).toList();
     expect(free, hasLength(43));
-    expect(free.where((l) => l.bed == Bed.uyirmei).every((l) => l.family == 0), isTrue);
+    expect(
+      free.where((l) => l.bed == Bed.uyirmei).every((l) => l.family == 0),
+      isTrue,
+    );
   });
 
   test('teaching order is uyir, mei, aytham, then uyirmei by family', () {

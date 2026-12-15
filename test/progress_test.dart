@@ -25,18 +25,25 @@ void main() {
     expect(p.totalFlowers, 3);
   });
 
-  test('AC-7: two wins in separate rounds make a bloom; same round counts once', () {
-    final p = Progress()..markSeen(a, day1);
-    final r1 = p.startPlayRound(day1);
-    expect(p.recordQuizWin(a, r1), isFalse);
-    expect(p.recordQuizWin(a, r1), isFalse);
-    expect(p.of(a).quizWins, 1);
-    final r2 = p.startPlayRound(day1);
-    expect(p.recordQuizWin(a, r2), isTrue, reason: 'blooms on the second round');
-    expect(p.stageOf(a), Stage.bloom);
-    final r3 = p.startPlayRound(day1);
-    expect(p.recordQuizWin(a, r3), isFalse, reason: 'already bloomed');
-  });
+  test(
+    'AC-7: two wins in separate rounds make a bloom; same round counts once',
+    () {
+      final p = Progress()..markSeen(a, day1);
+      final r1 = p.startPlayRound(day1);
+      expect(p.recordQuizWin(a, r1), isFalse);
+      expect(p.recordQuizWin(a, r1), isFalse);
+      expect(p.of(a).quizWins, 1);
+      final r2 = p.startPlayRound(day1);
+      expect(
+        p.recordQuizWin(a, r2),
+        isTrue,
+        reason: 'blooms on the second round',
+      );
+      expect(p.stageOf(a), Stage.bloom);
+      final r3 = p.startPlayRound(day1);
+      expect(p.recordQuizWin(a, r3), isFalse, reason: 'already bloomed');
+    },
+  );
 
   test('AC-7: misses never remove flowers', () {
     final p = Progress()..markTraced(a, day1);
