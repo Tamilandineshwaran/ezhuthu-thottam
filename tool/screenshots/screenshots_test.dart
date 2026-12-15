@@ -42,7 +42,8 @@ void main() {
 
   Future<void> shot(WidgetTester tester, Widget screen, String name,
       {void Function(dynamic state)? prepare}) async {
-    phoneSize(tester);
+    // 1080 x 1920: Play phone screenshots must be no longer than 2:1.
+    phoneSize(tester, size: const Size(1080 / 2.625, 1920 / 2.625));
     final state = makeState();
     for (final l in Alphabet.uyir.take(5)) {
       state.markSeen(l);

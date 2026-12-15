@@ -62,7 +62,7 @@ without a gate. Expected rating: Everyone / PEGI 3.
 ## Graphics in this folder
 • play_icon_512.png: 512 x 512 app icon
 • feature_graphic_1024x500.png: feature graphic
-• screenshots/: phone screenshots (1082 x 2402). Retake on a real phone after the voice clips are in.
+• screenshots/: phone screenshots (1080 x 1920). Retake on a real phone after the voice clips are in.
 
 ## Contact details Play asks for
 • Developer email: yours (shown publicly on the listing)
