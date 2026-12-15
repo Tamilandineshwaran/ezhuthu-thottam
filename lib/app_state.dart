@@ -1,0 +1,101 @@
+import 'package:material_ui/material_ui.dart';
+
+import 'data/letters.dart';
+import 'logic/progress.dart';
+import 'services/progress_store.dart';
+import 'services/purchases.dart';
+import 'services/speech.dart';
+
+/// The one place screens read and change the child's progress.
+class AppState extends ChangeNotifier {
+  AppState({
+    required this.progress,
+    required this.speaker,
+    required this.entitlement,
+    this.store,
+    DateTime Function()? now,
+  }) : _now = now ?? DateTime.now {
+    entitlement.addListener(notifyListeners);
+    _applySettings();
+  }
+
+  final Progress progress;
+  final Speaker speaker;
+  final Entitlement entitlement;
+
+  /// Null in tests that don't need saving.
+  final ProgressStore? store;
+  final DateTime Function() _now;
+
+  DateTime get now => _now();
+  Settings get settings => progress.settings;
+  bool get unlocked => entitlement.unlocked;
+
+  bool canOpen(Letter l) => l.isFree || unlocked;
+
+  /// Returns true when a seed was planted.
+  bool markSeen(Letter l) => _changed(progress.markSeen(l, now));
+
+  /// Returns true when a sprout grew.
+  bool markTraced(Letter l) => _changed(progress.markTraced(l, now));
+
+  int startPlayRound() {
+    final r = progress.startPlayRound(now);
+    _changed(true);
+    return r;
+  }
+
+  /// Returns true when the letter just bloomed.
+  bool quizWin(Letter l, int round) =>
+      _changed(progress.recordQuizWin(l, round), always: true);
+
+  void quizMiss(Letter l) {
+    progress.recordQuizMiss(l);
+    _changed(true);
+  }
+
+  Letter? get nextLetter => progress.nextLetter(canOpen: canOpen);
+
+  void updateSettings(void Function(Settings s) edit) {
+    edit(progress.settings);
+    _applySettings();
+    _changed(true);
+  }
+
+  void resetProgress() {
+    progress.reset();
+    _changed(true);
+  }
+
+  void _applySettings() {
+    speaker.soundOn = settings.soundOn;
+    speaker.slow = settings.slowVoice;
+  }
+
+  bool _changed(bool result, {bool always = false}) {
+    if (result || always) {
+      store?.save(progress);
+      notifyListeners();
+    }
+    return result;
+  }
+
+  @override
+  void dispose() {
+    entitlement.removeListener(notifyListeners);
+    super.dispose();
+  }
+}
+
+/// Makes [AppState] available to every screen below it.
+class AppScope extends InheritedNotifier<AppState> {
+  const AppScope({super.key, required AppState state, required super.child})
+    : super(notifier: state);
+
+  static AppState of(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<AppScope>()!.notifier!;
+
+  /// Reads the state without rebuilding when it changes.
+  static AppState read(BuildContext context) =>
+      context.getInheritedWidgetOfExactType<AppScope>()!.notifier!;
+}

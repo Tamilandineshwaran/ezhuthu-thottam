@@ -1,0 +1,246 @@
+import 'dart:math';
+import 'dart:ui' as ui;
+
+import 'package:ezhuthu_thottam/data/letters.dart';
+import 'package:ezhuthu_thottam/logic/parent_gate.dart';
+import 'package:ezhuthu_thottam/logic/progress.dart';
+import 'package:ezhuthu_thottam/logic/quiz.dart';
+import 'package:ezhuthu_thottam/services/speech.dart';
+import 'package:ezhuthu_thottam/ui/grownups_screen.dart';
+import 'package:ezhuthu_thottam/ui/home_screen.dart';
+import 'package:ezhuthu_thottam/ui/learn_screen.dart';
+import 'package:ezhuthu_thottam/ui/letters_screen.dart';
+import 'package:ezhuthu_thottam/ui/play_screen.dart';
+import 'package:ezhuthu_thottam/ui/trace_screen.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'helpers.dart';
+
+void main() {
+  testWidgets('AC-4 AC-8: Learn from home opens the next letter and plants a seed', (tester) async {
+    phoneSize(tester);
+    final speaker = RecordingSpeaker();
+    final state = makeState(speaker: speaker);
+    await tester.pumpWidget(wrap(state, const HomeScreen()));
+    expect(find.text(HomeScreen.appTitle), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('home-learn')));
+    await tester.pumpAndSettle();
+    expect(find.byType(LearnScreen), findsOneWidget);
+    expect(state.progress.stageOf(Alphabet.uyir[0]), Stage.seed);
+    expect(speaker.said, contains('letter:uyir_01'));
+    expect(find.text('A seed is planted!'), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('learn-word')));
+    await tester.pump();
+    expect(speaker.said.last, 'word:uyir_01');
+
+    await tester.tap(find.byKey(const Key('learn-next')));
+    await tester.pumpAndSettle();
+    expect(state.progress.stageOf(Alphabet.uyir[1]), Stage.seed);
+    expect(state.progress.totalFlowers, 2);
+  });
+
+  testWidgets('no Tamil voice shows a note for the grown-up', (tester) async {
+    phoneSize(tester);
+    final state = makeState(speaker: RecordingSpeaker(outcome: SpeakOutcome.noVoice));
+    await tester.pumpWidget(wrap(state, LearnScreen(letter: Alphabet.mei[0])));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('no Tamil voice'), findsOneWidget);
+  });
+
+  testWidgets('uyirmei learn card shows how the letter is built', (tester) async {
+    phoneSize(tester);
+    final state = makeState();
+    await tester.pumpWidget(wrap(state, LearnScreen(letter: Alphabet.uyirmeiFamilies[0][1])));
+    await tester.pumpAndSettle();
+    expect(find.text('க் + ஆ = கா'), findsOneWidget);
+  });
+
+  testWidgets('AC-12: locked letters show a lock to the child and never a price', (tester) async {
+    phoneSize(tester);
+    final state = makeState();
+    await tester.pumpWidget(wrap(state, const LettersScreen(initialBed: Bed.uyirmei)));
+    await tester.pumpAndSettle();
+
+    // The க family is free.
+    await tester.tap(find.byKey(const Key('tile-uyirmei_01_02')));
+    await tester.pumpAndSettle();
+    expect(find.byType(LearnScreen), findsOneWidget);
+    await tester.tap(find.byTooltip('Back'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byKey(const Key('family-1')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('tile-uyirmei_02_01')));
+    await tester.pumpAndSettle();
+    expect(find.text('Ask a grown-up to open it.'), findsOneWidget);
+    expect(find.textContaining(RegExp(r'[\$₹]')), findsNothing);
+    expect(state.progress.stageOf(Alphabet.uyirmeiFamilies[1][0]), Stage.none);
+  });
+
+  testWidgets('AC-13: an unlocked garden opens every family', (tester) async {
+    phoneSize(tester);
+    final state = makeState(unlocked: true);
+    await tester.pumpWidget(wrap(state, const LettersScreen(initialBed: Bed.uyirmei)));
+    await tester.pumpAndSettle();
+    final chips = find.descendant(
+        of: find.byKey(const Key('family-chips')),
+        matching: find.byType(Scrollable));
+    await tester.scrollUntilVisible(find.byKey(const Key('family-17')), 200,
+        scrollable: chips);
+    await tester.tap(find.byKey(const Key('family-17')));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.byKey(const Key('tile-uyirmei_18_12')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('tile-uyirmei_18_12')));
+    await tester.pumpAndSettle();
+    expect(find.byType(LearnScreen), findsOneWidget);
+    expect(state.progress.stageOf(Alphabet.uyirmeiFamilies[17][11]), Stage.seed);
+  });
+
+  testWidgets('AC-6 AC-7: a play round asks 5 questions and two rounds make blooms', (tester) async {
+    phoneSize(tester);
+    final speaker = RecordingSpeaker();
+    final state = makeState(speaker: speaker);
+
+    Future<void> playRound() async {
+      for (var i = 0; i < questionsPerRound; i++) {
+        final answer = speaker.lastLetter!;
+        // One wrong tap first, which must not cost anything.
+        final wrongChoice = find.byWidgetPredicate(
+          (w) => w.key is ValueKey<String> &&
+              (w.key! as ValueKey<String>).value.startsWith('choice-') &&
+              (w.key! as ValueKey<String>).value != 'choice-${answer.id}',
+        );
+        expect(wrongChoice, findsNWidgets(choicesPerQuestion - 1));
+        await tester.tap(wrongChoice.first);
+        await tester.pump();
+        expect(find.text('Not that one. Try again.'), findsOneWidget);
+        await tester.tap(find.byKey(Key('choice-${answer.id}')));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 1500));
+        await tester.pumpAndSettle();
+      }
+      expect(find.text('You got 5 of 5 right!'), findsOneWidget);
+    }
+
+    await tester.pumpWidget(wrap(state, PlayScreen(random: Random(7))));
+    await tester.pumpAndSettle();
+    await playRound();
+    expect(state.progress.letters.values.where((p) => p.stage == Stage.bloom), isEmpty);
+
+    await tester.tap(find.byKey(const Key('play-again')));
+    await tester.pumpAndSettle();
+    await playRound();
+    // Round 2 asks the same five vowels again, so all five bloom.
+    final bloomed = Alphabet.uyir.take(5).where((l) => state.progress.stageOf(l) == Stage.bloom);
+    expect(bloomed, hasLength(5));
+    expect(find.textContaining('5 new flowers bloomed'), findsOneWidget);
+    expect(state.progress.needsPractice(), hasLength(5));
+  });
+
+  testWidgets('AC-10 AC-11: grown-up gate locks after 3 misses, then opens; reset empties garden', (tester) async {
+    phoneSize(tester);
+    var now = DateTime(2026, 12, 15, 18);
+    final state = makeState(now: () => now);
+    state.markTraced(Alphabet.uyir[0]);
+    final gate = ParentGate(rng: Random(9), now: () => now);
+    await tester.pumpWidget(wrap(state, GrownUpsScreen(gate: gate)));
+
+    for (var i = 0; i < 3; i++) {
+      await tester.enterText(find.byKey(const Key('gate-answer')), '1');
+      await tester.tap(find.byKey(const Key('gate-open')));
+      await tester.pump();
+    }
+    expect(find.textContaining('Please wait'), findsOneWidget);
+    expect(find.byKey(const Key('grownup-area')), findsNothing);
+
+    now = now.add(const Duration(seconds: 31));
+    await tester.pump(const Duration(seconds: 1));
+    await tester.enterText(find.byKey(const Key('gate-answer')), '${gate.a * gate.b}');
+    await tester.tap(find.byKey(const Key('gate-open')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('grownup-area')), findsOneWidget);
+    await tester.scrollUntilVisible(
+        find.textContaining('collects no personal information'), 300);
+    expect(find.textContaining('collects no personal information'), findsOneWidget);
+
+    await tester.scrollUntilVisible(find.byKey(const Key('reset-progress')), 300);
+    await tester.tap(find.byKey(const Key('reset-progress')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('reset-confirm')));
+    await tester.pumpAndSettle();
+    expect(state.progress.totalFlowers, 0);
+  });
+
+  testWidgets('sound setting mutes the speaker', (tester) async {
+    phoneSize(tester);
+    final speaker = RecordingSpeaker();
+    final state = makeState(speaker: speaker);
+    final gate = ParentGate(rng: Random(1));
+    await tester.pumpWidget(wrap(state, GrownUpsScreen(gate: gate)));
+    await tester.enterText(find.byKey(const Key('gate-answer')), '${gate.a * gate.b}');
+    await tester.tap(find.byKey(const Key('gate-open')));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.byKey(const Key('setting-sound')), 300);
+    await tester.tap(find.byKey(const Key('setting-sound')));
+    await tester.pump();
+    expect(state.settings.soundOn, isFalse);
+    expect(speaker.soundOn, isFalse);
+  });
+
+  testWidgets('trace screen: Done is off until the child draws; scribbles fail', (tester) async {
+    phoneSize(tester);
+    final state = makeState();
+    await tester.pumpWidget(wrap(state, TraceScreen(letter: Alphabet.uyir[0])));
+    await tester.pumpAndSettle();
+    final done = tester.widget<FilledButton>(
+      find.ancestor(of: find.text('Done'), matching: find.byWidgetPredicate((w) => w is FilledButton)),
+    );
+    expect(done.onPressed, isNull);
+
+    final pad = tester.getRect(find.byKey(const Key('trace-pad')));
+    final gesture = await tester.startGesture(pad.topLeft + const Offset(5, 5));
+    for (var y = 5.0; y < pad.height; y += 12) {
+      await gesture.moveTo(pad.topLeft + Offset(pad.width - 5, y));
+      await gesture.moveTo(pad.topLeft + Offset(5, y + 6));
+    }
+    await gesture.up();
+    await tester.pump();
+    await tester.runAsync(() async {
+      await tester.tap(find.text('Done'));
+      await Future<void>.delayed(const Duration(milliseconds: 300));
+    });
+    await tester.pumpAndSettle();
+    expect(find.text('Try to stay on the letter.'), findsOneWidget);
+    expect(state.progress.stageOf(Alphabet.uyir[0]), Stage.none);
+  });
+
+  test('AC-5: strokes that follow the letter pass the real renderer', () async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    for (final l in [Alphabet.uyir[0], Alphabet.mei[0], Alphabet.uyirmeiFamilies[0][4]]) {
+      // Build strokes from the letter's own shape: one dot per letter cell.
+      final recorder = ui.PictureRecorder();
+      final canvas = Canvas(recorder);
+      final g = layoutGlyph(l.glyph, traceGrid.toDouble());
+      g.painter.paint(canvas, g.offset);
+      final img = await recorder.endRecording().toImage(traceGrid, traceGrid);
+      final bytes = (await img.toByteData(format: ui.ImageByteFormat.rawRgba))!.buffer.asUint8List();
+      final strokes = <List<Offset>>[];
+      for (var y = 0; y < traceGrid; y += 2) {
+        for (var x = 0; x < traceGrid; x += 2) {
+          if (bytes[(y * traceGrid + x) * 4 + 3] > 40) {
+            strokes.add([Offset((x + 0.5) / traceGrid, (y + 0.5) / traceGrid)]);
+          }
+        }
+      }
+      expect(strokes, isNotEmpty, reason: 'the letter must render');
+      final score = await scoreStrokes(l.glyph, strokes);
+      expect(score.passed, isTrue, reason: '${l.glyph}: $score');
+      final none = await scoreStrokes(l.glyph, const []);
+      expect(none.passed, isFalse);
+    }
+  });
+}

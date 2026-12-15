@@ -1,0 +1,304 @@
+import 'dart:typed_data';
+import 'dart:ui' as ui;
+
+import 'package:material_ui/material_ui.dart';
+
+import '../app_state.dart';
+import '../data/letters.dart';
+import '../logic/trace_scorer.dart';
+import '../services/speech.dart';
+import 'learn_screen.dart';
+import 'theme.dart';
+import 'widgets.dart';
+
+/// Size of the grid the trace is scored on.
+const int traceGrid = 96;
+
+/// Ink width as a share of the pad's side.
+const double inkWidth = 0.065;
+
+/// Lays the letter out so it fills about 80% of a square of [side].
+({TextPainter painter, Offset offset}) layoutGlyph(String glyph, double side) {
+  var painter = TextPainter(
+    text: TextSpan(text: glyph, style: glyphStyle(side * 0.6)),
+    textDirection: TextDirection.ltr,
+  )..layout();
+  final scale =
+      (side * 0.8) /
+      [painter.width, painter.height].reduce((a, b) => a > b ? a : b);
+  painter = TextPainter(
+    text: TextSpan(text: glyph, style: glyphStyle(side * 0.6 * scale)),
+    textDirection: TextDirection.ltr,
+  )..layout();
+  final offset = Offset(
+    (side - painter.width) / 2,
+    (side - painter.height) / 2,
+  );
+  return (painter: painter, offset: offset);
+}
+
+void paintInk(Canvas canvas, List<List<Offset>> strokes, double side) {
+  final paint = Paint()
+    ..color = Palette.kolam
+    ..strokeWidth = side * inkWidth
+    ..strokeCap = StrokeCap.round
+    ..strokeJoin = StrokeJoin.round
+    ..style = PaintingStyle.stroke;
+  for (final s in strokes) {
+    if (s.isEmpty) continue;
+    if (s.length == 1) {
+      canvas.drawCircle(
+        s.first * side,
+        side * inkWidth / 2,
+        paint..style = PaintingStyle.fill,
+      );
+      paint.style = PaintingStyle.stroke;
+      continue;
+    }
+    final path = Path()..moveTo(s.first.dx * side, s.first.dy * side);
+    for (final p in s.skip(1)) {
+      path.lineTo(p.dx * side, p.dy * side);
+    }
+    canvas.drawPath(path, paint);
+  }
+}
+
+Future<Uint8List> _mask(void Function(Canvas canvas, double side) draw) async {
+  final recorder = ui.PictureRecorder();
+  final canvas = Canvas(recorder);
+  draw(canvas, traceGrid.toDouble());
+  final image = await recorder.endRecording().toImage(traceGrid, traceGrid);
+  final bytes = await image.toByteData(format: ui.ImageByteFormat.rawRgba);
+  image.dispose();
+  final rgba = bytes!.buffer.asUint8List();
+  final alpha = Uint8List(traceGrid * traceGrid);
+  for (var i = 0; i < alpha.length; i++) {
+    alpha[i] = rgba[i * 4 + 3];
+  }
+  return alpha;
+}
+
+/// Scores [strokes] (in 0 to 1 pad coordinates) against [glyph].
+Future<TraceScore> scoreStrokes(
+  String glyph,
+  List<List<Offset>> strokes,
+) async {
+  final guide = await _mask((canvas, side) {
+    final g = layoutGlyph(glyph, side);
+    g.painter.paint(canvas, g.offset);
+  });
+  final ink = await _mask((canvas, side) => paintInk(canvas, strokes, side));
+  return scoreTrace(guide: guide, ink: ink, size: traceGrid);
+}
+
+class TraceScreen extends StatefulWidget {
+  const TraceScreen({super.key, required this.letter});
+
+  final Letter letter;
+
+  @override
+  State<TraceScreen> createState() => _TraceScreenState();
+}
+
+class _TraceScreenState extends State<TraceScreen> {
+  late Letter letter = widget.letter;
+  final List<List<Offset>> strokes = [];
+  String message = '';
+  Color messageColor = Palette.leaf;
+  bool checking = false;
+
+  void _clear() => setState(() {
+    strokes.clear();
+    message = '';
+  });
+
+  void _go(int dir) {
+    final next = stepLetter(AppScope.read(context), letter, dir);
+    if (next == null) return;
+    setState(() {
+      letter = next;
+      strokes.clear();
+      message = '';
+    });
+  }
+
+  Future<void> _done() async {
+    if (checking) return;
+    setState(() => checking = true);
+    final app = AppScope.read(context);
+    final score = await scoreStrokes(letter.glyph, strokes);
+    if (!mounted) return;
+    if (score.passed) {
+      final grew = app.markTraced(letter);
+      setState(() {
+        message = grew ? 'அருமை! Two new flowers.' : 'அருமை! Lovely tracing.';
+        messageColor = Palette.leaf;
+      });
+      await app.speaker.effect(Sfx.chime);
+      await app.speaker.letter(letter);
+    } else {
+      setState(() {
+        message = score.needsMoreInk
+            ? 'Keep going. Cover more of the letter.'
+            : 'Try to stay on the letter.';
+        messageColor = Palette.kolam;
+      });
+    }
+    if (mounted) setState(() => checking = false);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final app = AppScope.of(context);
+    final leftHanded = app.settings.leftHanded;
+
+    final pad = LayoutBuilder(
+      builder: (context, c) {
+        final side = c.biggest.shortestSide;
+        Offset norm(Offset p) => Offset(
+          (p.dx / side).clamp(0.0, 1.0),
+          (p.dy / side).clamp(0.0, 1.0),
+        );
+        return Center(
+          child: SizedBox.square(
+            dimension: side,
+            child: Semantics(
+              label:
+                  'Tracing pad for letter ${letter.roman}. Draw over the faint letter.',
+              child: GestureDetector(
+                key: const Key('trace-pad'),
+                onPanStart: (d) =>
+                    setState(() => strokes.add([norm(d.localPosition)])),
+                onPanUpdate: (d) =>
+                    setState(() => strokes.last.add(norm(d.localPosition))),
+                child: Container(
+                  decoration: BoxDecoration(
+                    color: Palette.panel,
+                    borderRadius: BorderRadius.circular(28),
+                    boxShadow: const [
+                      BoxShadow(color: Palette.line, offset: Offset(0, 6)),
+                    ],
+                  ),
+                  child: CustomPaint(
+                    painter: _PadPainter(
+                      letter.glyph,
+                      strokes,
+                      strokes.fold(0, (n, s) => n + s.length),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        );
+      },
+    );
+
+    final controls = Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            RoundIconButton(
+              key: const Key('trace-prev'),
+              icon: Icons.chevron_left_rounded,
+              label: 'Previous letter',
+              onPressed: () => _go(-1),
+            ),
+            const SizedBox(width: 12),
+            RoundIconButton(
+              key: const Key('trace-hear'),
+              icon: Icons.volume_up_rounded,
+              label: 'Hear the letter',
+              onPressed: () => app.speaker.letter(letter),
+            ),
+            const SizedBox(width: 12),
+            RoundIconButton(
+              key: const Key('trace-next'),
+              icon: Icons.chevron_right_rounded,
+              label: 'Next letter',
+              onPressed: () => _go(1),
+            ),
+          ],
+        ),
+        const SizedBox(height: 12),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            OutlinedButton.icon(
+              key: const Key('trace-clear'),
+              onPressed: _clear,
+              icon: const Icon(Icons.refresh_rounded),
+              label: const Text('Clear'),
+            ),
+            const SizedBox(width: 12),
+            FilledButton.icon(
+              key: const Key('trace-done'),
+              onPressed: strokes.isEmpty || checking ? null : _done,
+              icon: const Icon(Icons.check_rounded),
+              label: const Text('Done'),
+            ),
+          ],
+        ),
+        const SizedBox(height: 8),
+        Cheer(message, color: messageColor),
+      ],
+    );
+
+    return KidScaffold(
+      title: 'எழுதுவோம்',
+      body: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+        child: LayoutBuilder(
+          builder: (context, c) {
+            if (c.maxWidth > c.maxHeight) {
+              final children = [
+                Expanded(child: pad),
+                const SizedBox(width: 16),
+                SizedBox(width: 280, child: Center(child: controls)),
+              ];
+              return Row(
+                children: leftHanded ? children.reversed.toList() : children,
+              );
+            }
+            return Column(
+              children: [
+                Expanded(child: pad),
+                const SizedBox(height: 12),
+                controls,
+              ],
+            );
+          },
+        ),
+      ),
+    );
+  }
+}
+
+class _PadPainter extends CustomPainter {
+  _PadPainter(this.glyph, this.strokes, this.points);
+
+  final String glyph;
+  final List<List<Offset>> strokes;
+
+  /// Point count, so the pad repaints as the child draws.
+  final int points;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final side = size.shortestSide;
+    final g = layoutGlyph(glyph, side);
+    canvas.saveLayer(
+      Offset.zero & size,
+      Paint()..color = const Color(0x33000000),
+    );
+    g.painter.paint(canvas, g.offset);
+    canvas.restore();
+    paintInk(canvas, strokes, side);
+  }
+
+  @override
+  bool shouldRepaint(_PadPainter old) =>
+      old.glyph != glyph || old.points != points;
+}

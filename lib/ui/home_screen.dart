@@ -1,0 +1,218 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../app_state.dart';
+import '../data/letters.dart';
+import 'garden_screen.dart';
+import 'grownups_screen.dart';
+import 'learn_screen.dart';
+import 'letters_screen.dart';
+import 'play_screen.dart';
+import 'theme.dart';
+import 'trace_screen.dart';
+import 'widgets.dart';
+
+class HomeScreen extends StatelessWidget {
+  const HomeScreen({super.key});
+
+  static const String appTitle = 'எழுத்துத் தோட்டம்';
+
+  @override
+  Widget build(BuildContext context) {
+    final app = AppScope.of(context);
+    final next = app.nextLetter ?? Alphabet.uyir.first;
+    void go(Widget screen) =>
+        Navigator.of(context)
+            .push(MaterialPageRoute<void>(builder: (_) => screen));
+
+    final actions = [
+      _HomeAction(
+        key: const Key('home-learn'),
+        tamil: 'கற்போம்',
+        english: 'Learn',
+        color: Palette.leaf,
+        glyph: next.glyph,
+        onTap: () => go(LearnScreen(letter: next)),
+      ),
+      _HomeAction(
+        key: const Key('home-trace'),
+        tamil: 'எழுதுவோம்',
+        english: 'Trace',
+        color: Palette.kolam,
+        icon: Icons.gesture_rounded,
+        onTap: () => go(TraceScreen(letter: next)),
+      ),
+      _HomeAction(
+        key: const Key('home-play'),
+        tamil: 'விளையாடுவோம்',
+        english: 'Play',
+        color: const Color(0xFF3A86FF),
+        icon: Icons.extension_rounded,
+        onTap: () => go(const PlayScreen()),
+      ),
+      _HomeAction(
+        key: const Key('home-letters'),
+        tamil: 'எழுத்துகள்',
+        english: 'All letters',
+        color: const Color(0xFF8338EC),
+        icon: Icons.grid_view_rounded,
+        onTap: () => go(const LettersScreen()),
+      ),
+    ];
+
+    return Scaffold(
+      body: SafeArea(
+        child: LayoutBuilder(
+          builder: (context, c) {
+            final wide = c.maxWidth > c.maxHeight && c.maxWidth > 600;
+            final header = Padding(
+              padding: const EdgeInsets.fromLTRB(20, 12, 12, 8),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: FittedBox(
+                      alignment: Alignment.centerLeft,
+                      fit: BoxFit.scaleDown,
+                      child: Text(appTitle, style: glyphStyle(34)),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  FlowerCount(count: app.progress.totalFlowers),
+                  const SizedBox(width: 8),
+                  RoundIconButton(
+                    key: const Key('home-grownups'),
+                    icon: Icons.lock_outline_rounded,
+                    label: 'For grown-ups',
+                    size: 52,
+                    onPressed: () => go(const GrownUpsScreen()),
+                  ),
+                ],
+              ),
+            );
+            final garden = GestureDetector(
+              onTap: () => go(const GardenScreen()),
+              child: Semantics(
+                button: true,
+                label: 'My garden',
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(24),
+                  child: GardenView(progress: app.progress, compact: true),
+                ),
+              ),
+            );
+            final grid = GridView.count(
+              crossAxisCount: 2,
+              mainAxisSpacing: 14,
+              crossAxisSpacing: 14,
+              childAspectRatio: wide ? 1.5 : 1.05,
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              children: actions,
+            );
+            if (wide) {
+              return Column(
+                children: [
+                  header,
+                  Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(20, 4, 20, 20),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Expanded(child: grid),
+                          const SizedBox(width: 20),
+                          Expanded(child: garden),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              );
+            }
+            return ListView(
+              padding: const EdgeInsets.only(bottom: 24),
+              children: [
+                header,
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 4, 20, 16),
+                  child: garden,
+                ),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                  child: grid,
+                ),
+              ],
+            );
+          },
+        ),
+      ),
+    );
+  }
+}
+
+class _HomeAction extends StatelessWidget {
+  const _HomeAction({
+    super.key,
+    required this.tamil,
+    required this.english,
+    required this.color,
+    required this.onTap,
+    this.icon,
+    this.glyph,
+  });
+
+  final String tamil;
+  final String english;
+  final Color color;
+  final IconData? icon;
+  final String? glyph;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      label: english,
+      excludeSemantics: true,
+      child: Material(
+        color: color,
+        borderRadius: BorderRadius.circular(28),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(28),
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.all(12),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Expanded(
+                  child: FittedBox(
+                    child: glyph != null
+                        ? Text(
+                            glyph!,
+                            style: glyphStyle(64, color: Colors.white),
+                          )
+                        : Icon(icon, color: Colors.white, size: 64),
+                  ),
+                ),
+                FittedBox(
+                  child: Text(
+                    tamil,
+                    style: glyphStyle(22, color: Colors.white),
+                  ),
+                ),
+                Text(
+                  english,
+                  style: const TextStyle(
+                    color: Colors.white70,
+                    fontWeight: FontWeight.w700,
+                    fontSize: 14,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

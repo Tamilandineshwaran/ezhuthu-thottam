@@ -1,0 +1,76 @@
+import 'package:ezhuthu_thottam/app_state.dart';
+import 'package:ezhuthu_thottam/data/letters.dart';
+import 'package:ezhuthu_thottam/logic/progress.dart';
+import 'package:ezhuthu_thottam/services/purchases.dart';
+import 'package:ezhuthu_thottam/services/speech.dart';
+import 'package:ezhuthu_thottam/ui/theme.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+
+/// Records what the app asked to say, so tests can find the right answer.
+class RecordingSpeaker extends Speaker {
+  final List<String> said = [];
+  Letter? lastLetter;
+  final SpeakOutcome outcome;
+
+  RecordingSpeaker({this.outcome = SpeakOutcome.played});
+
+  @override
+  Future<SpeakOutcome> letter(Letter l) async {
+    lastLetter = l;
+    said.add('letter:${l.id}');
+    return soundOn ? outcome : SpeakOutcome.muted;
+  }
+
+  @override
+  Future<SpeakOutcome> word(Letter l) async {
+    lastLetter = l;
+    said.add('word:${l.id}');
+    return soundOn ? outcome : SpeakOutcome.muted;
+  }
+
+  @override
+  Future<void> effect(Sfx s) async => said.add('sfx:${s.name}');
+}
+
+class FixedEntitlement extends ChangeNotifier implements Entitlement {
+  FixedEntitlement(this._unlocked);
+
+  bool _unlocked;
+
+  @override
+  bool get unlocked => _unlocked;
+
+  set unlocked(bool v) {
+    _unlocked = v;
+    notifyListeners();
+  }
+}
+
+AppState makeState({
+  Progress? progress,
+  bool unlocked = false,
+  RecordingSpeaker? speaker,
+  DateTime Function()? now,
+}) => AppState(
+  progress: progress ?? Progress(),
+  speaker: speaker ?? RecordingSpeaker(),
+  entitlement: FixedEntitlement(unlocked),
+  now: now ?? () => DateTime(2026, 12, 15, 18),
+);
+
+Widget wrap(AppState state, Widget home) => AppScope(
+  state: state,
+  child: MaterialApp(
+    debugShowCheckedModeBanner: false,
+    theme: buildTheme(),
+    home: home,
+  ),
+);
+
+/// A phone-sized screen.
+void phoneSize(WidgetTester tester, {Size size = const Size(412, 915)}) {
+  tester.view.physicalSize = size * 2.625;
+  tester.view.devicePixelRatio = 2.625;
+  addTearDown(tester.view.reset);
+}

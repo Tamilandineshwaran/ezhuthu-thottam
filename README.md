@@ -1,0 +1,89 @@
+# எழுத்துத் தோட்டம் (Ezhuthu Thottam)
+
+A Tamil letter game for children aged 3 to 7, made for families living outside Tamil Nadu.
+Children learn the 247 Tamil letters, trace them with a finger, play short listening and
+picture rounds, and grow a flower garden as they go. It works fully offline, has no ads and
+collects no personal data.
+
+Requirements: see the "Ezhuthu Thottam: product requirements" Claude Doc.
+
+## What is in here
+
+| Path | What it is |
+| --- | --- |
+| `lib/data/letters.dart` | All 247 letters (12 uyir, 18 mei, aytham, 216 uyirmei) with example words |
+| `lib/logic/` | Progress and garden stages, trace scoring, quiz rounds, the grown-up gate. No Flutter UI code, fully unit tested |
+| `lib/services/` | Saving progress on the device, voice (recorded clips first, then the phone's Tamil voice), Play billing |
+| `lib/ui/` | Screens: home, learn, trace, play, all letters, garden, grown-ups |
+| `test/` | 43 unit and widget tests, named after the acceptance criteria (AC-1 to AC-17) |
+| `tool/screenshots/` | Renders real screens and the feature graphic with the bundled fonts |
+| `tool/branding/make_icons.py` | Draws the launcher icons and the 512 px Play icon |
+| `tool/audio_manifest.csv` | Every audio clip the app can use, with the Tamil to record |
+| `store/` | Play icon, feature graphic and phone screenshots for the listing |
+| `.github/workflows/build.yml` | Analyze, test and build a debug APK on every push |
+
+## Run it
+
+Needs Flutter 3.50.3 (stable) and the Android SDK.
+
+```
+flutter pub get
+flutter analyze
+flutter test
+flutter run
+```
+
+Build a debug APK:
+
+```
+flutter build apk --debug
+```
+
+The APK lands in `build/app/outputs/flutter-apk/app-debug.apk`. When the code is on GitHub,
+the Build workflow does the same and attaches the APK to each run.
+
+## Sound
+
+Version 1.0 speaks with the phone's own Tamil voice (Google text-to-speech, ta-IN). If a phone
+has no Tamil voice, the grown-up sees a note explaining how to add one.
+
+Recorded clips sound much better and are the plan before launch. Record each line of
+`tool/audio_manifest.csv`, save it as OGG at the path in the `file` column, and the app plays it
+instead of the phone voice. No code change is needed. Regenerate the list with
+`flutter test tool/audio_manifest_test.dart`.
+
+## Release build and signing
+
+1. Create an upload key once and keep it safe (losing it means you can't update the app):
+
+   ```
+   keytool -genkey -v -keystore ~/upload-keystore.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload
+   ```
+
+2. Create `android/key.properties` (it is git-ignored, never commit it):
+
+   ```
+   storePassword=...
+   keyPassword=...
+   keyAlias=upload
+   storeFile=/full/path/to/upload-keystore.jks
+   ```
+
+3. Build the bundle for Play: `flutter build appbundle --release`
+   The file is `build/app/outputs/bundle/release/app-release.aab`.
+
+Without `key.properties`, the release build is unsigned and Play won't accept it.
+
+## Before the first upload
+
+- **App ID** `com.dineshwaran.ezhuthuthottam` is a placeholder. It can never change once uploaded.
+- **In-app products**: create two subscriptions in Play Console with IDs `full_garden_monthly`
+  and `full_garden_yearly`. Until they exist, the grown-up area shows no plans to buy.
+  The first 43 letters (all uyir, mei, aytham and the க family) are always free.
+- **Families policy**: target age 3 to 5 and 6 to 8, Data safety "no data collected", host the
+  privacy policy and add its link in Play Console.
+- **Voice**: record the clips in `tool/audio_manifest.csv`, or ship with the phone voice.
+
+## Fonts
+
+Baloo Thambi 2 by Ek Type, under the SIL Open Font License (`assets/fonts/OFL-BalooThambi2.txt`).

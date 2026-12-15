@@ -1,0 +1,248 @@
+import '../data/letters.dart';
+
+enum Stage { none, seed, sprout, bloom }
+
+/// Quiz wins in this many separate play rounds make a letter bloom.
+const int winsToBloom = 2;
+
+class LetterProgress {
+  LetterProgress({
+    this.seen = false,
+    this.traced = false,
+    this.quizWins = 0,
+    this.lastWinRound,
+    this.misses = 0,
+  });
+
+  bool seen;
+  bool traced;
+  int quizWins;
+  int? lastWinRound;
+  int misses;
+
+  Stage get stage {
+    if (quizWins >= winsToBloom) return Stage.bloom;
+    if (traced) return Stage.sprout;
+    if (seen) return Stage.seed;
+    return Stage.none;
+  }
+
+  /// Seed 1, sprout 2, bloom 3, earned once each.
+  int get flowers =>
+      (seen ? 1 : 0) + (traced ? 2 : 0) + (quizWins >= winsToBloom ? 3 : 0);
+
+  bool get isEmpty =>
+      !seen && !traced && quizWins == 0 && misses == 0 && lastWinRound == null;
+
+  Map<String, Object?> toJson() => {
+    if (seen) 's': 1,
+    if (traced) 't': 1,
+    if (quizWins > 0) 'w': quizWins,
+    'r': ?lastWinRound,
+    if (misses > 0) 'm': misses,
+  };
+
+  static LetterProgress fromJson(Map<String, Object?> j) => LetterProgress(
+    seen: j['s'] == 1,
+    traced: j['t'] == 1,
+    quizWins: _int(j['w']),
+    lastWinRound: j['r'] is int ? j['r'] as int : null,
+    misses: _int(j['m']),
+  );
+}
+
+int _int(Object? v) => v is int && v > 0 ? v : 0;
+
+class Settings {
+  Settings({
+    this.soundOn = true,
+    this.slowVoice = false,
+    this.leftHanded = false,
+  });
+
+  bool soundOn;
+  bool slowVoice;
+  bool leftHanded;
+
+  Map<String, Object?> toJson() => {
+    'sound': soundOn,
+    'slow': slowVoice,
+    'left': leftHanded,
+  };
+
+  static Settings fromJson(Map<String, Object?>? j) => Settings(
+    soundOn: j?['sound'] != false,
+    slowVoice: j?['slow'] == true,
+    leftHanded: j?['left'] == true,
+  );
+}
+
+/// Everything the app remembers about one child. Kept only on the phone.
+class Progress {
+  Progress({
+    Map<String, LetterProgress>? letters,
+    Set<String>? practiceDays,
+    this.playRounds = 0,
+    Settings? settings,
+  }) : letters = letters ?? {},
+       practiceDays = practiceDays ?? {},
+       settings = settings ?? Settings();
+
+  static const int schemaVersion = 1;
+  static const int keepDays = 60;
+
+  final Map<String, LetterProgress> letters;
+  final Set<String> practiceDays;
+  int playRounds;
+  final Settings settings;
+
+  LetterProgress of(Letter l) => letters[l.id] ?? LetterProgress();
+  LetterProgress _edit(Letter l) =>
+      letters.putIfAbsent(l.id, LetterProgress.new);
+
+  Stage stageOf(Letter l) => of(l).stage;
+
+  int get totalFlowers => letters.values.fold(0, (sum, p) => sum + p.flowers);
+
+  /// Returns true when this was the first time (a seed was planted).
+  bool markSeen(Letter l, DateTime now) {
+    _touch(now);
+    final p = _edit(l);
+    if (p.seen) return false;
+    p.seen = true;
+    return true;
+  }
+
+  /// Returns true when this was the first pass (a sprout grew).
+  bool markTraced(Letter l, DateTime now) {
+    _touch(now);
+    final p = _edit(l);
+    p.seen = true;
+    if (p.traced) return false;
+    p.traced = true;
+    return true;
+  }
+
+  /// Starts a new play round and returns its number.
+  int startPlayRound(DateTime now) {
+    _touch(now);
+    return ++playRounds;
+  }
+
+  /// Counts at most one win per letter per round. Returns true when the
+  /// letter just bloomed.
+  bool recordQuizWin(Letter l, int round) {
+    final p = _edit(l);
+    if (p.lastWinRound == round) return false;
+    final before = p.stage;
+    p.lastWinRound = round;
+    p.quizWins++;
+    return before != Stage.bloom && p.stage == Stage.bloom;
+  }
+
+  void recordQuizMiss(Letter l) => _edit(l).misses++;
+
+  /// The first letter in teaching order that the child may open and has not
+  /// bloomed yet, or null when everything open has bloomed.
+  Letter? nextLetter({required bool Function(Letter) canOpen}) {
+    for (final l in Alphabet.all) {
+      if (canOpen(l) && stageOf(l) != Stage.bloom) return l;
+    }
+    return null;
+  }
+
+  /// Letters missed most in quizzes, most missed first.
+  List<Letter> needsPractice({int max = 6}) {
+    final missed =
+        letters.entries
+            .where((e) => e.value.misses > 0 && Alphabet.byId[e.key] != null)
+            .toList()
+          ..sort((a, b) => b.value.misses.compareTo(a.value.misses));
+    return [for (final e in missed.take(max)) Alphabet.byId[e.key]!];
+  }
+
+  ({int seen, int traced, int bloomed, int total}) countsFor(Bed bed) {
+    final ls = Alphabet.ofBed(bed);
+    var seen = 0, traced = 0, bloomed = 0;
+    for (final l in ls) {
+      final p = of(l);
+      if (p.seen) seen++;
+      if (p.traced) traced++;
+      if (p.stage == Stage.bloom) bloomed++;
+    }
+    return (seen: seen, traced: traced, bloomed: bloomed, total: ls.length);
+  }
+
+  /// Days practised in the [days] days ending on [today].
+  int daysPractised(DateTime today, {int days = 14}) {
+    var n = 0;
+    for (var i = 0; i < days; i++) {
+      if (practiceDays.contains(dayKey(today.subtract(Duration(days: i))))) {
+        n++;
+      }
+    }
+    return n;
+  }
+
+  void reset() {
+    letters.clear();
+    practiceDays.clear();
+    playRounds = 0;
+  }
+
+  void _touch(DateTime now) {
+    practiceDays.add(dayKey(now));
+    if (practiceDays.length > keepDays) {
+      final sorted = practiceDays.toList()..sort();
+      practiceDays.removeAll(sorted.take(practiceDays.length - keepDays));
+    }
+  }
+
+  static String dayKey(DateTime d) =>
+      '${d.year.toString().padLeft(4, '0')}-'
+      '${d.month.toString().padLeft(2, '0')}-'
+      '${d.day.toString().padLeft(2, '0')}';
+
+  Map<String, Object?> toJson() => {
+    'v': schemaVersion,
+    'letters': {
+      for (final e in letters.entries)
+        if (!e.value.isEmpty) e.key: e.value.toJson(),
+    },
+    'days': practiceDays.toList()..sort(),
+    'rounds': playRounds,
+    'settings': settings.toJson(),
+  };
+
+  /// Reads saved progress. Unknown letter ids and bad values are dropped
+  /// rather than crashing, so an old or damaged file never blocks the child.
+  static Progress fromJson(Map<String, Object?> j) {
+    final rawLetters = j['letters'];
+    final letters = <String, LetterProgress>{};
+    if (rawLetters is Map) {
+      for (final e in rawLetters.entries) {
+        if (e.key is String &&
+            Alphabet.byId.containsKey(e.key) &&
+            e.value is Map) {
+          letters[e.key as String] = LetterProgress.fromJson(
+            Map<String, Object?>.from(e.value as Map),
+          );
+        }
+      }
+    }
+    final rawDays = j['days'];
+    final rawSettings = j['settings'];
+    return Progress(
+      letters: letters,
+      practiceDays: {
+        if (rawDays is List)
+          for (final d in rawDays)
+            if (d is String) d,
+      },
+      playRounds: j['rounds'] is int ? j['rounds'] as int : 0,
+      settings: Settings.fromJson(
+        rawSettings is Map ? Map<String, Object?>.from(rawSettings) : null,
+      ),
+    );
+  }
+}

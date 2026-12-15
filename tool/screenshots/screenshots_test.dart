@@ -1,0 +1,112 @@
+// Renders real screens with the bundled fonts and saves PNGs.
+// Run: flutter test tool/screenshots/screenshots_test.dart --update-goldens
+// Output lands in tool/screenshots/out/. Not part of the normal test run.
+import 'dart:io';
+
+import 'package:ezhuthu_thottam/data/letters.dart';
+import 'package:ezhuthu_thottam/ui/garden_screen.dart';
+import 'package:ezhuthu_thottam/ui/home_screen.dart';
+import 'package:ezhuthu_thottam/ui/learn_screen.dart';
+import 'package:ezhuthu_thottam/ui/letters_screen.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../test/helpers.dart';
+
+Future<void> _loadFonts() async {
+  Future<void> load(String family, List<String> files) async {
+    final loader = FontLoader(family);
+    for (final f in files) {
+      final bytes = File('assets/fonts/$f').readAsBytesSync();
+      loader.addFont(Future.value(ByteData.view(bytes.buffer)));
+    }
+    await loader.load();
+  }
+
+  final flutterRoot = Platform.environment['FLUTTER_ROOT'] ??
+      File(Platform.resolvedExecutable).parent.parent.parent.parent.parent.path;
+  final icons = File('$flutterRoot/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf');
+  if (icons.existsSync()) {
+    final loader = FontLoader('MaterialIcons')
+      ..addFont(Future.value(ByteData.view(icons.readAsBytesSync().buffer)));
+    await loader.load();
+  }
+
+  await load('Baloo', ['BalooThambi2Latin-700.ttf', 'BalooThambi2Latin-800.ttf']);
+  await load('BalooTamil', ['BalooThambi2Tamil-700.ttf', 'BalooThambi2Tamil-800.ttf']);
+}
+
+void main() {
+  setUpAll(_loadFonts);
+
+  Future<void> shot(WidgetTester tester, Widget screen, String name,
+      {void Function(dynamic state)? prepare}) async {
+    phoneSize(tester);
+    final state = makeState();
+    for (final l in Alphabet.uyir.take(5)) {
+      state.markSeen(l);
+      state.markTraced(l);
+    }
+    await tester.pumpWidget(wrap(state, screen));
+    await tester.pumpAndSettle();
+    await expectLater(find.byType(MaterialApp), matchesGoldenFile('out/$name.png'));
+  }
+
+  testWidgets('home', (t) => shot(t, const HomeScreen(), '1_home'));
+  testWidgets('learn uyir', (t) => shot(t, LearnScreen(letter: Alphabet.uyir[0]), '2_learn_uyir'));
+  testWidgets('learn uyirmei',
+      (t) => shot(t, LearnScreen(letter: Alphabet.uyirmeiFamilies[0][1]), '3_learn_uyirmei'));
+  testWidgets('letters', (t) => shot(t, const LettersScreen(initialBed: Bed.uyirmei), '4_letters'));
+  testWidgets('garden', (t) => shot(t, const GardenScreen(), '5_garden'));
+
+  testWidgets('feature graphic', (tester) async {
+    tester.view.physicalSize = const Size(1024, 500);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.runAsync(() async {
+      await tester.pumpWidget(const Directionality(
+          textDirection: TextDirection.ltr, child: FeatureGraphic()));
+      final img = tester.widget<Image>(find.byType(Image));
+      await precacheImage(img.image, tester.element(find.byType(Image)));
+    });
+    await tester.pump();
+    await expectLater(find.byType(FeatureGraphic), matchesGoldenFile('out/feature_graphic.png'));
+  });
+}
+
+/// The 1024x500 Play Store feature graphic, drawn with the app's own fonts.
+class FeatureGraphic extends StatelessWidget {
+  const FeatureGraphic({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    const ink = Color(0xFF2B1D04);
+    return Container(
+      color: const Color(0xFFFFD640),
+      padding: const EdgeInsets.symmetric(horizontal: 56, vertical: 40),
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: const [
+                Text('எழுத்துத் தோட்டம்',
+                    style: TextStyle(fontFamily: 'BalooTamil', fontWeight: FontWeight.w800, fontSize: 64, color: ink)),
+                SizedBox(height: 8),
+                Text('Learn Tamil letters. Grow a garden.',
+                    style: TextStyle(fontFamily: 'Baloo', fontWeight: FontWeight.w800, fontSize: 34, color: Color(0xFF207052))),
+                SizedBox(height: 16),
+                Text('அ  ஆ  க  கா  கி',
+                    style: TextStyle(fontFamily: 'BalooTamil', fontWeight: FontWeight.w800, fontSize: 54, color: Color(0xFFE63946))),
+              ],
+            ),
+          ),
+          Image.file(File('store/play_icon_512.png'), width: 300, height: 300),
+        ],
+      ),
+    );
+  }
+}
+
