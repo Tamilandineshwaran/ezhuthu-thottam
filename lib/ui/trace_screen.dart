@@ -88,7 +88,16 @@ Future<TraceScore> scoreStrokes(
     g.painter.paint(canvas, g.offset);
   });
   final ink = await _mask((canvas, side) => paintInk(canvas, strokes, side));
-  return scoreTrace(guide: guide, ink: ink, size: traceGrid);
+  return scoreTrace(
+    guide: guide,
+    ink: ink,
+    size: traceGrid,
+    inkWidthCells: inkWidth * traceGrid,
+    strokes: [
+      for (final s in strokes)
+        [for (final p in s) (p.dx * traceGrid, p.dy * traceGrid)],
+    ],
+  );
 }
 
 class TraceScreen extends StatefulWidget {
@@ -140,7 +149,7 @@ class _TraceScreenState extends State<TraceScreen> {
       setState(() {
         message = score.needsMoreInk
             ? 'Keep going. Cover more of the letter.'
-            : 'Try to stay on the letter.';
+            : 'Follow the lines of the letter with your finger.';
         messageColor = Palette.kolam;
       });
     }

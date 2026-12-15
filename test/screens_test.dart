@@ -1,7 +1,9 @@
 import 'dart:math';
+import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:poonthottam/data/letters.dart';
+import 'package:poonthottam/logic/trace_scorer.dart';
 import 'package:poonthottam/logic/parent_gate.dart';
 import 'package:poonthottam/logic/progress.dart';
 import 'package:poonthottam/logic/quiz.dart';
@@ -16,6 +18,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'helpers.dart';
+import 'trace_helpers.dart';
 
 void main() {
   testWidgets('AC-4 AC-8: Learn from home opens the next letter and plants a seed', (tester) async {
@@ -214,33 +217,35 @@ void main() {
       await Future<void>.delayed(const Duration(milliseconds: 300));
     });
     await tester.pumpAndSettle();
-    expect(find.text('Try to stay on the letter.'), findsOneWidget);
+    expect(find.text('Follow the lines of the letter with your finger.'), findsOneWidget);
     expect(state.progress.stageOf(Alphabet.uyir[0]), Stage.none);
   });
 
   test('AC-5: strokes that follow the letter pass the real renderer', () async {
     TestWidgetsFlutterBinding.ensureInitialized();
     for (final l in [Alphabet.uyir[0], Alphabet.mei[0], Alphabet.uyirmeiFamilies[0][4]]) {
-      // Build strokes from the letter's own shape: one dot per letter cell.
+      // Build finger strokes that run along the letter's centre line.
       final recorder = ui.PictureRecorder();
       final canvas = Canvas(recorder);
       final g = layoutGlyph(l.glyph, traceGrid.toDouble());
       g.painter.paint(canvas, g.offset);
       final img = await recorder.endRecording().toImage(traceGrid, traceGrid);
       final bytes = (await img.toByteData(format: ui.ImageByteFormat.rawRgba))!.buffer.asUint8List();
-      final strokes = <List<Offset>>[];
-      for (var y = 0; y < traceGrid; y += 2) {
-        for (var x = 0; x < traceGrid; x += 2) {
-          if (bytes[(y * traceGrid + x) * 4 + 3] > 40) {
-            strokes.add([Offset((x + 0.5) / traceGrid, (y + 0.5) / traceGrid)]);
-          }
-        }
-      }
+      final alpha = Uint8List.fromList([for (var i = 0; i < traceGrid * traceGrid; i++) bytes[i * 4 + 3]]);
+      final chains = chainsOf(skeletonOf(alpha, traceGrid), traceGrid);
+      final strokes = strokesAlong(chains, traceGrid, wobble: 1.5);
       expect(strokes, isNotEmpty, reason: 'the letter must render');
       final score = await scoreStrokes(l.glyph, strokes);
       expect(score.passed, isTrue, reason: '${l.glyph}: $score');
       final none = await scoreStrokes(l.glyph, const []);
       expect(none.passed, isFalse);
+      final half = await scoreStrokes(l.glyph, strokesAlong(chains, traceGrid, share: 0.4));
+      expect(half.passed, isFalse, reason: 'half of ${l.glyph}: $half');
+      final swipes = await scoreStrokes(
+        l.glyph,
+        zigzagOver(const Rect.fromLTRB(0.05, 0.05, 0.95, 0.95), 0.07),
+      );
+      expect(swipes.passed, isFalse, reason: 'swipes over ${l.glyph}: $swipes');
     }
   });
 }
