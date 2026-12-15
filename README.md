@@ -1,11 +1,11 @@
-# எழுத்துத் தோட்டம் (Ezhuthu Thottam)
+# அ ஆ பூந்தோட்டம் (A Aa Poonthottam)
 
 A Tamil letter game for children aged 3 to 7, made for families living outside Tamil Nadu.
 Children learn the 247 Tamil letters, trace them with a finger, play short listening and
 picture rounds, and grow a flower garden as they go. It works fully offline, has no ads and
 collects no personal data.
 
-Requirements: see the "Ezhuthu Thottam: product requirements" Claude Doc.
+Requirements: see the "A Aa Poonthottam: product requirements" Claude Doc.
 
 ## What is in here
 
@@ -21,6 +21,8 @@ Requirements: see the "Ezhuthu Thottam: product requirements" Claude Doc.
 | `tool/audio_manifest.csv` | Every audio clip the app can use, with the Tamil to record |
 | `store/` | Play icon, feature graphic and phone screenshots for the listing |
 | `.github/workflows/build.yml` | Analyze, test and build a debug APK on every push |
+| `.github/workflows/release.yml` | Build the signed release bundle (.aab) for Google Play, on demand |
+| `PUBLISHING.md` | Step-by-step guide to signing, the Play Console forms and the closed test |
 
 ## Run it
 
@@ -54,6 +56,8 @@ instead of the phone voice. No code change is needed. Regenerate the list with
 
 ## Release build and signing
 
+The easy route is the Release bundle workflow on GitHub: see `PUBLISHING.md`. To build on your own computer:
+
 1. Create an upload key once and keep it safe (losing it means you can't update the app):
 
    ```
@@ -76,7 +80,7 @@ Without `key.properties`, the release build is unsigned and Play won't accept it
 
 ## Before the first upload
 
-- **App ID** `com.dineshwaran.ezhuthuthottam` is a placeholder. It can never change once uploaded.
+- **App ID** `com.dineshwaran.poonthottam` is a placeholder. It can never change once uploaded.
 - **In-app products**: create two subscriptions in Play Console with IDs `full_garden_monthly`
   and `full_garden_yearly`. Until they exist, the grown-up area shows no plans to buy.
   The first 43 letters (all uyir, mei, aytham and the க family) are always free.

@@ -14,7 +14,7 @@ import 'widgets.dart';
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
-  static const String appTitle = 'எழுத்துத் தோட்டம்';
+  static const String appTitle = 'அ ஆ பூந்தோட்டம்';
 
   @override
   Widget build(BuildContext context) {

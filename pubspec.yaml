@@ -1,5 +1,5 @@
-name: ezhuthu_thottam
-description: "Ezhuthu Thottam: Tamil letters for children"
+name: poonthottam
+description: "A Aa Poonthottam: Tamil letters for children"
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev

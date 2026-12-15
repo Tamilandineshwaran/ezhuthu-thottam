@@ -1,6 +1,6 @@
 import 'dart:math';
 
-import 'package:ezhuthu_thottam/logic/parent_gate.dart';
+import 'package:poonthottam/logic/parent_gate.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

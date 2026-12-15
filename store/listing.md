@@ -1,13 +1,13 @@
 # Google Play listing (draft)
 
 ## App name (30 characters max)
-Ezhuthu Thottam: Tamil Letters
+A Aa Poonthottam: Tamil ABCs
 
 ## Short description (80 characters max)
 Kids learn all 247 Tamil letters by tracing, listening and growing a garden.
 
 ## Full description (4000 characters max)
-எழுத்துத் தோட்டம் (Ezhuthu Thottam, "letter garden") helps children aged 3 to 7 learn to read
+அ ஆ பூந்தோட்டம் (A Aa Poonthottam, "A Aa flower garden") helps children aged 3 to 7 learn to read
 and write the Tamil alphabet. It is made for Tamil families everywhere, especially those
 raising children outside Tamil Nadu.
 
@@ -37,7 +37,7 @@ A subscription opens the other 17 letter families. Grown-ups manage it in the gr
 children never see a price.
 
 PRIVACY
-Ezhuthu Thottam collects no personal information. There is no account, no ads, no analytics
+A Aa Poonthottam collects no personal information. There is no account, no ads, no analytics
 and no tracking. Progress is saved only on the phone.
 
 ## Category and tags

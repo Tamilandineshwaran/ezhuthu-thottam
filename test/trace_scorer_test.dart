@@ -1,6 +1,6 @@
 import 'dart:typed_data';
 
-import 'package:ezhuthu_thottam/logic/trace_scorer.dart';
+import 'package:poonthottam/logic/trace_scorer.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 const n = 60;

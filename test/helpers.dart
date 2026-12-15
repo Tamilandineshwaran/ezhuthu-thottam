@@ -1,9 +1,9 @@
-import 'package:ezhuthu_thottam/app_state.dart';
-import 'package:ezhuthu_thottam/data/letters.dart';
-import 'package:ezhuthu_thottam/logic/progress.dart';
-import 'package:ezhuthu_thottam/services/purchases.dart';
-import 'package:ezhuthu_thottam/services/speech.dart';
-import 'package:ezhuthu_thottam/ui/theme.dart';
+import 'package:poonthottam/app_state.dart';
+import 'package:poonthottam/data/letters.dart';
+import 'package:poonthottam/logic/progress.dart';
+import 'package:poonthottam/services/purchases.dart';
+import 'package:poonthottam/services/speech.dart';
+import 'package:poonthottam/ui/theme.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 

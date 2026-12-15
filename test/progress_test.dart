@@ -1,7 +1,7 @@
 import 'dart:convert';
 
-import 'package:ezhuthu_thottam/data/letters.dart';
-import 'package:ezhuthu_thottam/logic/progress.dart';
+import 'package:poonthottam/data/letters.dart';
+import 'package:poonthottam/logic/progress.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

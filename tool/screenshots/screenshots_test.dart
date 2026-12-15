@@ -3,11 +3,11 @@
 // Output lands in tool/screenshots/out/. Not part of the normal test run.
 import 'dart:io';
 
-import 'package:ezhuthu_thottam/data/letters.dart';
-import 'package:ezhuthu_thottam/ui/garden_screen.dart';
-import 'package:ezhuthu_thottam/ui/home_screen.dart';
-import 'package:ezhuthu_thottam/ui/learn_screen.dart';
-import 'package:ezhuthu_thottam/ui/letters_screen.dart';
+import 'package:poonthottam/data/letters.dart';
+import 'package:poonthottam/ui/garden_screen.dart';
+import 'package:poonthottam/ui/home_screen.dart';
+import 'package:poonthottam/ui/learn_screen.dart';
+import 'package:poonthottam/ui/letters_screen.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -92,8 +92,8 @@ class FeatureGraphic extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: const [
-                Text('எழுத்துத் தோட்டம்',
-                    style: TextStyle(fontFamily: 'BalooTamil', fontWeight: FontWeight.w800, fontSize: 64, color: ink)),
+                Text('அ ஆ பூந்தோட்டம்',
+                    style: TextStyle(fontFamily: 'BalooTamil', fontWeight: FontWeight.w800, fontSize: 56, color: ink)),
                 SizedBox(height: 8),
                 Text('Learn Tamil letters. Grow a garden.',
                     style: TextStyle(fontFamily: 'Baloo', fontWeight: FontWeight.w800, fontSize: 34, color: Color(0xFF207052))),

@@ -2,7 +2,7 @@
 // Run: flutter test tool/audio_manifest_test.dart
 import 'dart:io';
 
-import 'package:ezhuthu_thottam/data/letters.dart';
+import 'package:poonthottam/data/letters.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

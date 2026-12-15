@@ -21,7 +21,7 @@ Future<void> main() async {
   purchases.init();
   await SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
   runApp(
-    EzhuthuThottamApp(
+    PoonthottamApp(
       state: AppState(
         progress: progress,
         speaker: speaker,
@@ -32,8 +32,8 @@ Future<void> main() async {
   );
 }
 
-class EzhuthuThottamApp extends StatelessWidget {
-  const EzhuthuThottamApp({super.key, required this.state});
+class PoonthottamApp extends StatelessWidget {
+  const PoonthottamApp({super.key, required this.state});
 
   final AppState state;
 
@@ -42,7 +42,7 @@ class EzhuthuThottamApp extends StatelessWidget {
     return AppScope(
       state: state,
       child: MaterialApp(
-        title: 'Ezhuthu Thottam',
+        title: 'A Aa Poonthottam',
         debugShowCheckedModeBanner: false,
         theme: buildTheme(),
         home: const HomeScreen(),

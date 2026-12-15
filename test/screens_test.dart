@@ -1,17 +1,17 @@
 import 'dart:math';
 import 'dart:ui' as ui;
 
-import 'package:ezhuthu_thottam/data/letters.dart';
-import 'package:ezhuthu_thottam/logic/parent_gate.dart';
-import 'package:ezhuthu_thottam/logic/progress.dart';
-import 'package:ezhuthu_thottam/logic/quiz.dart';
-import 'package:ezhuthu_thottam/services/speech.dart';
-import 'package:ezhuthu_thottam/ui/grownups_screen.dart';
-import 'package:ezhuthu_thottam/ui/home_screen.dart';
-import 'package:ezhuthu_thottam/ui/learn_screen.dart';
-import 'package:ezhuthu_thottam/ui/letters_screen.dart';
-import 'package:ezhuthu_thottam/ui/play_screen.dart';
-import 'package:ezhuthu_thottam/ui/trace_screen.dart';
+import 'package:poonthottam/data/letters.dart';
+import 'package:poonthottam/logic/parent_gate.dart';
+import 'package:poonthottam/logic/progress.dart';
+import 'package:poonthottam/logic/quiz.dart';
+import 'package:poonthottam/services/speech.dart';
+import 'package:poonthottam/ui/grownups_screen.dart';
+import 'package:poonthottam/ui/home_screen.dart';
+import 'package:poonthottam/ui/learn_screen.dart';
+import 'package:poonthottam/ui/letters_screen.dart';
+import 'package:poonthottam/ui/play_screen.dart';
+import 'package:poonthottam/ui/trace_screen.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 

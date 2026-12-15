@@ -1,4 +1,4 @@
-import 'package:ezhuthu_thottam/data/letters.dart';
+import 'package:poonthottam/data/letters.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

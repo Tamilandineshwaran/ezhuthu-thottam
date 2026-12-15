@@ -7,7 +7,7 @@ plugins {
 }
 
 android {
-    namespace = "com.dineshwaran.ezhuthuthottam"
+    namespace = "com.dineshwaran.poonthottam"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -18,7 +18,7 @@ android {
 
     defaultConfig {
         // The application ID is permanent once the app is uploaded to Google Play.
-        applicationId = "com.dineshwaran.ezhuthuthottam"
+        applicationId = "com.dineshwaran.poonthottam"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
