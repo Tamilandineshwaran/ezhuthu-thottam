@@ -4,7 +4,7 @@
 A Aa Poonthottam: Tamil ABCs
 
 ## Short description (80 characters max)
-Kids learn all 247 Tamil letters by tracing, listening and growing a garden.
+Kids trace all 247 Tamil letters, play word games and grow a garden with Kutti.
 
 ## Full description (4000 characters max)
 அ ஆ பூந்தோட்டம் (A Aa Poonthottam, "A Aa flower garden") helps children aged 3 to 7 learn to read
@@ -19,6 +19,17 @@ WHAT YOUR CHILD DOES
 • Trace: draw the letter with a finger and get gentle feedback, with a left-handed mode.
 • Play: short rounds of five questions. Hear a letter and tap it, or match a letter to a picture.
 • Grow: watch the garden fill with flowers as letters go from seed to sprout to bloom.
+
+WORD GAMES
+• Word scramble: tap the letters in the right order to build a picture word.
+• Fill in the blank: find the missing letter in a picture word.
+Every word solved earns one more flower.
+
+KUTTI THE BABY ELEPHANT
+• Spend flowers on treats, toys and outfits for Kutti, and play with Kutti.
+• Kutti recites kid-friendly Tamil classics such as Aathichoodi, Thirukkural and Bharathiyar,
+  with the meaning in English for grown-ups.
+• Kutti sings Tamil rhymes, with the words lighting up line by line.
 
 ALL 247 LETTERS
 • 12 vowels (உயிர்), 18 consonants (மெய்) and ஆய்தம்
