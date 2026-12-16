@@ -104,6 +104,10 @@ def main():
         try:
             phones, _ = pre.preprocess(text, "tamil", "female", words)
             phones = " ".join(phones)
+            if not phones.strip():
+                raise ValueError("the parser gave no sounds")
+            if n <= 8 or n % 40 == 0:
+                print(f"row {n}: {text} -> {phones}", flush=True)
             with torch.inference_mode():
                 out = model(phones, decode_conf={"alpha": ALPHA[row["kind"]]})
                 mel = out["feat_gen_denorm"].T.unsqueeze(0) * 2.3262

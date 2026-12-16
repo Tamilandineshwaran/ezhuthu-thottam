@@ -71,6 +71,9 @@ jobs:
           gen=vocoder/female/dravidian/hifigan/generator
           curl -fSL --retry 4 -o "hs/$gen" "https://huggingface.co/smtiitm/Fastspeech2_HS/resolve/$REV/$gen"
           sha256sum "hs/$gen"
+          # Downloads lose the run bit; the Tamil word parser runs this tool.
+          chmod +x hs/ssn_parser_new/scripts/tamil_trans_py
+          file hs/ssn_parser_new/scripts/tamil_trans_py
           echo "smtiitm/Fastspeech2_HS on Hugging Face, revision $REV" | tee tool/voice/model_revision.txt
           ls -l hs hs/tamil/female/model hs/vocoder/female/dravidian/hifigan
           du -sh hs
