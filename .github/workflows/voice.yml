@@ -54,7 +54,7 @@ jobs:
                           "Unified_parser/*", "hifigan/*.py", "hifigan/*.json",
                           "tamil/female/*", "vocoder/female/dravidian/*",
                       ],
-                      ignore_patterns=["*/__pycache__/*", "*.pyc"],
+                      ignore_patterns=["*/__pycache__/*", "*.pyc", "*/generator"],
                   )
                   break
               except OSError as e:
@@ -65,6 +65,12 @@ jobs:
           else:
               raise SystemExit("could not download the voice")
           PY
+          # Hugging Face lists the vocoder a few kB larger than the file it
+          # serves, so its own size check fails; fetch it plainly instead and
+          # let torch check it when it loads.
+          gen=vocoder/female/dravidian/hifigan/generator
+          curl -fSL --retry 4 -o "hs/$gen" "https://huggingface.co/smtiitm/Fastspeech2_HS/resolve/$REV/$gen"
+          sha256sum "hs/$gen"
           echo "smtiitm/Fastspeech2_HS on Hugging Face, revision $REV" | tee tool/voice/model_revision.txt
           ls -l hs hs/tamil/female/model hs/vocoder/female/dravidian/hifigan
           du -sh hs
