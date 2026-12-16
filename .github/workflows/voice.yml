@@ -42,18 +42,26 @@ jobs:
         run: |
           python -m pip install "huggingface_hub<0.26"
           python - <<'PY'
-          import os
+          import os, time
           from huggingface_hub import snapshot_download
-          snapshot_download(
-              "smtiitm/Fastspeech2_HS", revision=os.environ["REV"], local_dir="hs",
-              allow_patterns=[
-                  "*.py", "*.json", "*.sh", "*.pl", "requirements.txt",
-                  "phone_dict/*", "charmap/*", "ssn_parser/*", "ssn_parser_new/*",
-                  "Unified_parser/*", "hifigan/*.py", "hifigan/*.json",
-                  "tamil/female/*", "vocoder/female/aryan/*",
-              ],
-              ignore_patterns=["*/__pycache__/*", "*.pyc"],
-          )
+          for attempt in range(5):
+              try:
+                  snapshot_download(
+                      "smtiitm/Fastspeech2_HS", revision=os.environ["REV"], local_dir="hs",
+                      allow_patterns=[
+                          "*.py", "*.json", "*.sh", "*.pl", "requirements.txt",
+                          "phone_dict/*", "charmap/*", "ssn_parser/*", "ssn_parser_new/*",
+                          "Unified_parser/*", "hifigan/*.py", "hifigan/*.json",
+                          "tamil/female/*", "vocoder/female/aryan/*",
+                      ],
+                      ignore_patterns=["*/__pycache__/*", "*.pyc"],
+                  )
+                  break
+              except OSError as e:
+                  print("download try", attempt + 1, "failed:", e, flush=True)
+                  time.sleep(20)
+          else:
+              raise SystemExit("could not download the voice")
           PY
           echo "smtiitm/Fastspeech2_HS on Hugging Face, revision $REV" | tee tool/voice/model_revision.txt
           ls -l hs hs/tamil/female/model hs/vocoder/female/aryan/hifigan
