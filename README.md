@@ -16,7 +16,7 @@ Requirements: see the "A Aa Poonthottam: product requirements" Claude Doc.
 | --- | --- |
 | `lib/data/letters.dart` | All 247 letters (12 uyir, 18 mei, aytham, 216 uyirmei) with example words |
 | `lib/logic/` | Progress and garden stages, trace scoring, quiz rounds, the grown-up gate. No Flutter UI code, fully unit tested |
-| `lib/services/` | Saving progress on the device, voice (recorded clips first, then the phone's Tamil voice), Play billing |
+| `lib/services/` | Saving progress on the device, voice (bundled clips first, the phone's Tamil voice only as backup), Play billing |
 | `lib/ui/` | Screens: home, learn, trace, games (letter quiz, word scramble, fill in the blank), all letters, garden, Kutti's corner, grown-ups |
 | `lib/data/game_words.dart` | Picture words for the word games |
 | `lib/data/kutti_lines.dart` | Kutti's sayings with their meanings, and the rhymes Kutti sings. Only classics free to use; no film dialogues |
@@ -55,15 +55,16 @@ the Build workflow does the same and attaches the APK to each run.
 
 ## Sound
 
-Version 1.0 speaks with the phone's own Tamil voice (Google text-to-speech, ta-IN). If a phone
-has no Tamil voice, the grown-up sees a note explaining how to add one.
+Every line the app says is a clip bundled in the app (437 clips, about 3.3 MB, mono Ogg Vorbis),
+so it works on phones with no Tamil voice installed. The clips were made with the Piper Tamil
+"Rasa female" voice (CC BY 4.0, credited in the grown-up area and `assets/audio/VOICE_CREDITS.md`).
+The phone's own Tamil voice is used only if a clip is ever missing, and `test/voice_clips_test.dart`
+fails if one is.
 
-Recorded clips sound much better and are the plan before launch. Record each line of
-`tool/audio_manifest.csv`, save it as OGG at the path in the `file` column, and the app plays it
-instead of the phone voice. No code change is needed. The list includes every line of Kutti's
-rhymes (`kind` = `sung`); a sung recording sounds far better than the phone voice, which can only
-say the words in a sing-song way. Regenerate the list with
-`flutter test tool/audio_manifest_test.dart`.
+To change or add a line: run `flutter test tool/audio_manifest_test.dart` to rewrite
+`tool/audio_manifest.csv`, then run the Voice clips workflow on GitHub. It pushes the new clips to
+the `voice-clips` branch; listen, then merge. A real voice artist can replace any clip by saving an
+OGG at the path in the `file` column; no code change is needed.
 
 ## Release build and signing
 
@@ -97,7 +98,7 @@ Without `key.properties`, the release build is unsigned and Play won't accept it
   The first 43 letters (all uyir, mei, aytham and the க family) are always free.
 - **Families policy**: target age 3 to 5 and 6 to 8, Data safety "no data collected", host the
   privacy policy and add its link in Play Console.
-- **Voice**: record the clips in `tool/audio_manifest.csv`, or ship with the phone voice.
+- **Voice**: bundled clips (see Sound). Swap in recorded clips any time.
 
 ## Fonts
 
