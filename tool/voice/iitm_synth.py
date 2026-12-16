@@ -48,6 +48,26 @@ def load_vocoder(here, device):
     return gen
 
 
+def load_model(here, device):
+    """The project's Tamil female FastSpeech2 model, as its inference.py loads it."""
+    import yaml
+    from espnet2.bin.tts_inference import Text2Speech
+
+    folder = os.path.join(here, "tamil", "female", "model")
+    config = os.path.join(folder, "config.yaml")
+    with open(config) as f:
+        conf = yaml.safe_load(f)
+    for key, name in (("normalize_conf", "feats_stats.npz"),
+                      ("pitch_normalize_conf", "pitch_stats.npz"),
+                      ("energy_normalize_conf", "energy_stats.npz")):
+        conf[key]["stats_file"] = os.path.join(folder, name)
+    with open(config, "w") as f:
+        yaml.dump(conf, f)
+    return Text2Speech(train_config=config,
+                       model_file=os.path.join(folder, "model.pth"),
+                       device=device)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--manifest", required=True)
@@ -63,16 +83,13 @@ def main():
     import torch
     from scipy.io.wavfile import write
 
-    import inference as hs
+    from meldataset import MAX_WAV_VALUE as max_wav
     from text_preprocess_for_inference import TTSDurAlignPreprocessor
 
     device = "cpu"
     vocoder = load_vocoder(here, device)
-    model = hs.load_fastspeech2_model("tamil", "female", device)
+    model = load_model(here, device)
     pre = TTSDurAlignPreprocessor()
-    max_wav = getattr(hs, "MAX_WAV_VALUE", None)
-    if max_wav is None:
-        from meldataset import MAX_WAV_VALUE as max_wav
 
     with open(args.manifest, newline="", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
