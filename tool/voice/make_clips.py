@@ -1,13 +1,15 @@
 """Makes the bundled Tamil voice clips listed in tool/audio_manifest.csv.
 
-Voice: the Piper Tamil "Rasa female" voice (CC BY 4.0, trained on AI4Bharat's
-Rasa dataset). See assets/audio/VOICE_CREDITS.md.
+The clips are spoken by the IIT Madras Tamil female voice (CC BY 4.0), made
+by iitm_synth.py into a folder of WAVs. The older Piper "Rasa female" voice
+(CC BY 4.0) still works with --model. See assets/audio/VOICE_CREDITS.md.
 
 Run from the repo root (the Voice clips workflow does this):
+  python tool/voice/make_clips.py --raw-dir /tmp/raw
   python tool/voice/make_clips.py --model ta_IN-rasa_female-medium.onnx
 
-Each clip is spoken by Piper, then ffmpeg trims silence, evens the loudness,
-raises the pitch for Kutti, and saves mono Ogg Vorbis at 22.05 kHz.
+Then ffmpeg trims silence, evens the loudness, raises the pitch for Kutti, and
+saves mono Ogg Vorbis at 22.05 kHz.
 """
 
 import argparse
@@ -24,8 +26,8 @@ STYLE = {
     "letter": (1.35, 1.0),
     "word": (1.2, 1.0),
     "game": (1.2, 1.0),
-    "kutti": (1.05, 1.2),
-    "sung": (1.4, 1.08),
+    "kutti": (1.05, 1.12),
+    "sung": (1.4, 1.0),
 }
 
 # Clips outside these lengths (seconds) are listed as suspect in the report.
@@ -91,14 +93,17 @@ def duration(path):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--model", required=True)
+    ap.add_argument("--model", help="a Piper voice, to speak with Piper")
+    ap.add_argument("--raw-dir", help="WAVs from iitm_synth.py, by row number")
     ap.add_argument("--manifest", default="tool/audio_manifest.csv")
     ap.add_argument("--report", default="tool/voice/report.csv")
     args = ap.parse_args()
 
     with open(args.manifest, newline="", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
-    voice = load_voice(args.model)
+    if bool(args.model) == bool(args.raw_dir):
+        ap.error("give one of --model or --raw-dir")
+    voice = load_voice(args.model) if args.model else None
 
     report = [("file", "kind", "seconds", "bytes", "suspect")]
     suspect = 0
@@ -107,8 +112,11 @@ def main():
             kind = row["kind"]
             text = row["say_this_tamil"]
             speed, pitch = STYLE[kind]
-            raw = os.path.join(tmp, "raw.wav")
-            synth(voice, text, speed, raw)
+            if voice:
+                raw = os.path.join(tmp, "raw.wav")
+                synth(voice, text, speed, raw)
+            else:
+                raw = os.path.join(args.raw_dir, f"{n}.wav")
             encode(raw, row["file"], pitch)
             secs = duration(row["file"])
             lo, hi = LIMITS[kind]

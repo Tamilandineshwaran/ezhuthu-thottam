@@ -1,42 +1,89 @@
 name: Voice clips
 
 # Makes the bundled Tamil voice clips and pushes them to the voice-clips
-# branch, to be merged into main after a listen.
+# branch, to be merged into main after a check.
 on:
   workflow_dispatch:
+    inputs:
+      voice:
+        description: Which voice speaks the clips
+        type: choice
+        options: [iitm, piper]
+        default: iitm
+      limit:
+        description: Speak only the first N lines (0 for all)
+        default: '0'
 
 permissions:
   contents: write
 
 jobs:
   clips:
-    runs-on: ubuntu-latest
-    timeout-minutes: 60
+    runs-on: ubuntu-22.04
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
 
+      - name: Install ffmpeg
+        run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+
+      # IIT Madras Tamil female voice (FastSpeech2 + HiFi-GAN, CC BY 4.0).
       - uses: actions/setup-python@v5
+        if: inputs.voice == 'iitm'
+        with:
+          python-version: '3.9'
+
+      - name: Get the IIT Madras Tamil voice (CC BY 4.0)
+        if: inputs.voice == 'iitm'
+        run: |
+          GIT_LFS_SKIP_SMUDGE=1 git clone --depth 1 https://github.com/smtiitm/Fastspeech2_HS.git hs
+          cd hs
+          git lfs install --local
+          git lfs pull --include "tamil/female/**,vocoder/female/**"
+          echo "Fastspeech2_HS commit $(git rev-parse HEAD)" | tee ../tool/voice/model_revision.txt
+          ls -l tamil/female/model vocoder/female/aryan/hifigan
+
+      - name: Install the IIT Madras voice's Python packages
+        if: inputs.voice == 'iitm'
+        run: |
+          python -m pip install --upgrade "pip<24.1"
+          python -m pip install torch==1.13.1 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install "espnet==202209" "typeguard==2.13.3" "numpy==1.21.6" \
+            "scipy==1.7.3" "pandas==1.3.5" "librosa==0.9.2" "numba==0.56.4" \
+            "torch-complex==0.4.3" "espnet-tts-frontend==0.0.3" "soundfile==0.11.0" \
+            pyyaml g2p_en indic-num2words
+          python -c "import nltk; nltk.download('averaged_perceptron_tagger'); nltk.download('cmudict')"
+
+      - name: Speak the lines with the IIT Madras voice
+        if: inputs.voice == 'iitm'
+        working-directory: hs
+        run: |
+          python "$GITHUB_WORKSPACE/tool/voice/iitm_synth.py" \
+            --manifest "$GITHUB_WORKSPACE/tool/audio_manifest.csv" \
+            --out /tmp/raw --limit "${{ inputs.limit }}"
+
+      - name: Make the clips from the IIT Madras voice
+        if: inputs.voice == 'iitm'
+        run: python tool/voice/make_clips.py --raw-dir /tmp/raw
+
+      # Older Piper "Rasa female" voice (CC BY 4.0).
+      - uses: actions/setup-python@v5
+        if: inputs.voice == 'piper'
         with:
           python-version: '3.12'
 
-      - name: Install Piper and ffmpeg
+      - name: Make the clips with Piper
+        if: inputs.voice == 'piper'
         run: |
           python -m pip install --upgrade pip
           python -m pip install piper-tts
-          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
-
-      - name: Download the Tamil voice (CC BY 4.0)
-        run: |
           base=https://huggingface.co/tinisoft/piper-ta_IN-rasa_female-medium/resolve/main
           curl -fsSL -o voice.onnx "$base/ta_IN-rasa_female-medium.onnx"
           curl -fsSL -o voice.onnx.json "$base/ta_IN-rasa_female-medium.onnx.json"
           curl -fsSL https://huggingface.co/api/models/tinisoft/piper-ta_IN-rasa_female-medium \
             | python -c "import json,sys; d=json.load(sys.stdin); print('model revision', d.get('sha'))" \
             | tee tool/voice/model_revision.txt
-          ls -l voice.onnx
-
-      - name: Make the clips
-        run: python tool/voice/make_clips.py --model voice.onnx
+          python tool/voice/make_clips.py --model voice.onnx
 
       - name: Push to the voice-clips branch
         run: |
@@ -44,5 +91,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -B voice-clips
           git add assets/audio tool/voice/report.csv tool/voice/model_revision.txt
-          git commit -m "Add bundled Tamil voice clips (Piper Rasa female, CC BY 4.0)"
+          git commit -m "Make bundled Tamil voice clips with the ${{ inputs.voice }} voice"
           git push -f origin voice-clips

@@ -1,0 +1,86 @@
+"""Speaks every line of tool/audio_manifest.csv with the IIT Madras Tamil voice.
+
+Voice: the Tamil female FastSpeech2 + HiFi-GAN model from IIT Madras's
+Fastspeech2_HS project (https://github.com/smtiitm/Fastspeech2_HS), which its
+README releases under CC BY 4.0. See assets/audio/VOICE_CREDITS.md.
+
+The Voice clips workflow checks that project out, then runs, from inside it:
+  python /path/to/repo/tool/voice/iitm_synth.py \
+      --manifest /path/to/repo/tool/audio_manifest.csv --out /tmp/raw
+
+It writes one 22.05 kHz WAV per manifest row, named <row number>.wav (rows
+counted from 1), for make_clips.py --raw-dir to trim, level and encode.
+"""
+
+import argparse
+import csv
+import os
+import sys
+import traceback
+
+# How slowly each kind is spoken (FastSpeech2 alpha: >1 is slower).
+ALPHA = {
+    "letter": 1.3,
+    "word": 1.15,
+    "game": 1.15,
+    "kutti": 1.0,
+    "sung": 1.35,
+}
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--manifest", required=True)
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--limit", type=int, default=0)
+    args = ap.parse_args()
+
+    here = os.getcwd()
+    sys.path.insert(0, here)
+    sys.path.insert(0, os.path.join(here, "hifigan"))
+
+    import numpy as np
+    import torch
+    from scipy.io.wavfile import write
+
+    import inference as hs
+    from text_preprocess_for_inference import TTSDurAlignPreprocessor
+
+    device = "cpu"
+    vocoder = hs.load_hifigan_vocoder("tamil", "female", device)
+    model = hs.load_fastspeech2_model("tamil", "female", device)
+    pre = TTSDurAlignPreprocessor()
+    max_wav = hs.MAX_WAV_VALUE
+
+    with open(args.manifest, newline="", encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    if args.limit:
+        rows = rows[: args.limit]
+    os.makedirs(args.out, exist_ok=True)
+
+    failed = []
+    for n, row in enumerate(rows, 1):
+        text = row["say_this_tamil"]
+        try:
+            phones, _ = pre.preprocess(text, "tamil", "female")
+            phones = " ".join(phones)
+            with torch.inference_mode():
+                out = model(phones, decode_conf={"alpha": ALPHA[row["kind"]]})
+                mel = out["feat_gen_denorm"].T.unsqueeze(0) * 2.3262
+                wav = vocoder(mel).squeeze() * max_wav
+            audio = wav.cpu().numpy().astype("int16")
+            write(os.path.join(args.out, f"{n}.wav"), 22050, audio)
+        except Exception:
+            failed.append((n, row["file"], text))
+            traceback.print_exc()
+        if n % 25 == 0:
+            print(f"{n}/{len(rows)} lines spoken", flush=True)
+
+    print(f"{len(rows) - len(failed)} spoken, {len(failed)} failed")
+    for n, path, text in failed:
+        print(f"FAILED row {n}: {path} {text}")
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
