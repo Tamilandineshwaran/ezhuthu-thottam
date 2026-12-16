@@ -1,6 +1,6 @@
-import 'dart:typed_data';
 import 'dart:ui' as ui;
 
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../app_state.dart';
@@ -116,6 +116,31 @@ class _TraceScreenState extends State<TraceScreen> {
   Color messageColor = Palette.leaf;
   bool checking = false;
 
+  /// Tracing opens full screen: no title bar, and the phone's status and
+  /// navigation bars hidden, so the pad is as big as it can be.
+  bool full = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _applyFull();
+  }
+
+  @override
+  void dispose() {
+    SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
+    super.dispose();
+  }
+
+  void _applyFull() => SystemChrome.setEnabledSystemUIMode(
+    full ? SystemUiMode.immersiveSticky : SystemUiMode.edgeToEdge,
+  );
+
+  void _toggleFull() {
+    setState(() => full = !full);
+    _applyFull();
+  }
+
   void _clear() => setState(() {
     strokes.clear();
     message = '';
@@ -206,28 +231,49 @@ class _TraceScreenState extends State<TraceScreen> {
     final controls = Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
+        Wrap(
+          alignment: WrapAlignment.center,
+          spacing: 12,
+          runSpacing: 8,
           children: [
+            if (full) ...[
+              RoundIconButton(
+                size: 56,
+                key: const Key('trace-back'),
+                icon: Icons.arrow_back_rounded,
+                label: 'Back',
+                onPressed: () => Navigator.of(context).maybePop(),
+              ),
+            ],
             RoundIconButton(
+              size: 56,
               key: const Key('trace-prev'),
               icon: Icons.chevron_left_rounded,
               label: 'Previous letter',
               onPressed: () => _go(-1),
             ),
-            const SizedBox(width: 12),
             RoundIconButton(
+              size: 56,
               key: const Key('trace-hear'),
               icon: Icons.volume_up_rounded,
               label: 'Hear the letter',
               onPressed: () => app.speaker.letter(letter),
             ),
-            const SizedBox(width: 12),
             RoundIconButton(
+              size: 56,
               key: const Key('trace-next'),
               icon: Icons.chevron_right_rounded,
               label: 'Next letter',
               onPressed: () => _go(1),
+            ),
+            RoundIconButton(
+              size: 56,
+              key: const Key('trace-fullscreen'),
+              icon: full
+                  ? Icons.fullscreen_exit_rounded
+                  : Icons.fullscreen_rounded,
+              label: full ? 'Leave full screen' : 'Full screen',
+              onPressed: _toggleFull,
             ),
           ],
         ),
@@ -255,31 +301,40 @@ class _TraceScreenState extends State<TraceScreen> {
       ],
     );
 
+    final layout = LayoutBuilder(
+      builder: (context, c) {
+        if (c.maxWidth > c.maxHeight) {
+          final children = [
+            Expanded(child: pad),
+            const SizedBox(width: 16),
+            SizedBox(width: 280, child: Center(child: controls)),
+          ];
+          return Row(
+            children: leftHanded ? children.reversed.toList() : children,
+          );
+        }
+        return Column(
+          children: [
+            Expanded(child: pad),
+            const SizedBox(height: 12),
+            controls,
+          ],
+        );
+      },
+    );
+
+    if (full) {
+      return Scaffold(
+        body: SafeArea(
+          child: Padding(padding: const EdgeInsets.all(8), child: layout),
+        ),
+      );
+    }
     return KidScaffold(
       title: 'எழுதுவோம்',
       body: Padding(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
-        child: LayoutBuilder(
-          builder: (context, c) {
-            if (c.maxWidth > c.maxHeight) {
-              final children = [
-                Expanded(child: pad),
-                const SizedBox(width: 16),
-                SizedBox(width: 280, child: Center(child: controls)),
-              ];
-              return Row(
-                children: leftHanded ? children.reversed.toList() : children,
-              );
-            }
-            return Column(
-              children: [
-                Expanded(child: pad),
-                const SizedBox(height: 12),
-                controls,
-              ],
-            );
-          },
-        ),
+        child: layout,
       ),
     );
   }

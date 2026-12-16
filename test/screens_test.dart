@@ -1,5 +1,4 @@
 import 'dart:math';
-import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:poonthottam/data/letters.dart';
@@ -14,6 +13,7 @@ import 'package:poonthottam/ui/learn_screen.dart';
 import 'package:poonthottam/ui/letters_screen.dart';
 import 'package:poonthottam/ui/play_screen.dart';
 import 'package:poonthottam/ui/trace_screen.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -293,6 +293,42 @@ void main() {
       expect(state.progress.stageOf(Alphabet.uyir[0]), Stage.none);
     },
   );
+
+  testWidgets('trace screen opens full screen and can leave it', (
+    tester,
+  ) async {
+    phoneSize(tester);
+    final calls = <String>[];
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      SystemChannels.platform,
+      (call) async {
+        if (call.method == 'SystemChrome.setEnabledSystemUIMode') {
+          calls.add('${call.arguments}');
+        }
+        return null;
+      },
+    );
+    addTearDown(
+      () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        SystemChannels.platform,
+        null,
+      ),
+    );
+    final state = makeState();
+    await tester.pumpWidget(wrap(state, TraceScreen(letter: Alphabet.uyir[0])));
+    await tester.pumpAndSettle();
+    expect(find.text('எழுதுவோம்'), findsNothing);
+    expect(find.byKey(const Key('trace-back')), findsOneWidget);
+    expect(calls.last, contains('immersiveSticky'));
+    final padFull = tester.getRect(find.byKey(const Key('trace-pad')));
+
+    await tester.tap(find.byKey(const Key('trace-fullscreen')));
+    await tester.pumpAndSettle();
+    expect(find.text('எழுதுவோம்'), findsOneWidget);
+    expect(calls.last, contains('edgeToEdge'));
+    final padSmall = tester.getRect(find.byKey(const Key('trace-pad')));
+    expect(padFull.width, greaterThanOrEqualTo(padSmall.width));
+  });
 
   test('AC-5: strokes that follow the letter pass the real renderer', () async {
     TestWidgetsFlutterBinding.ensureInitialized();

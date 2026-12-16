@@ -60,6 +60,17 @@ class DeviceSpeaker extends Speaker {
 
   Future<void> init() async {
     try {
+      // On Android each player asks for audio focus by default, and a player
+      // that loses focus is paused. The tune, the effects and the voice play
+      // together, so none of them may take focus from the others.
+      await AudioPlayer.global.setAudioContext(
+        AudioContextConfig(focus: AudioContextConfigFocus.mixWithOthers)
+            .build(),
+      );
+    } catch (e) {
+      debugPrint('Audio context unavailable: $e');
+    }
+    try {
       final manifest = await AssetManifest.loadFromAssetBundle(_bundle);
       _assets = manifest.listAssets().toSet();
     } catch (e) {
@@ -120,10 +131,7 @@ class DeviceSpeaker extends Speaker {
     if (_ttsReady) await _tts.stop();
     const longest = Duration(seconds: 20);
     if (asset != null && _assets.contains('assets/$asset')) {
-      final done = _voice.onPlayerComplete.first;
-      await _voice.setPlaybackRate(1.0);
-      await _voice.play(AssetSource(asset));
-      await done.timeout(longest, onTimeout: () {});
+      await _playToEnd(asset, longest);
       return SpeakOutcome.played;
     }
     if (!_ttsReady) return SpeakOutcome.noVoice;
@@ -140,6 +148,38 @@ class DeviceSpeaker extends Speaker {
       await _tts.setPitch(1.0);
     }
     return SpeakOutcome.played;
+  }
+
+  /// Plays a clip and returns when it has finished, was stopped, or has run
+  /// a moment past its own length, whichever comes first.
+  Future<void> _playToEnd(String asset, Duration longest) async {
+    final ended = Completer<void>();
+    var started = false;
+    final subs = [
+      _voice.onPlayerComplete.listen((_) {
+        if (!ended.isCompleted) ended.complete();
+      }),
+      _voice.onPlayerStateChanged.listen((s) {
+        // A stop from before this clip began can still arrive late.
+        if (s == PlayerState.playing) started = true;
+        if (started && s == PlayerState.stopped && !ended.isCompleted) {
+          ended.complete();
+        }
+      }),
+    ];
+    try {
+      await _voice.setPlaybackRate(1.0);
+      await _voice.play(AssetSource(asset));
+      final length = await _voice.getDuration();
+      final limit = length == null
+          ? longest
+          : length + const Duration(milliseconds: 1500);
+      await ended.future.timeout(limit, onTimeout: () {});
+    } finally {
+      for (final s in subs) {
+        await s.cancel();
+      }
+    }
   }
 
   @override
