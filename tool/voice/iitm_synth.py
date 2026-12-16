@@ -2,7 +2,8 @@
 
 Voice: the Tamil female FastSpeech2 + HiFi-GAN model from IIT Madras's
 Fastspeech2_HS project (https://github.com/smtiitm/Fastspeech2_HS), which its
-README releases under CC BY 4.0. See assets/audio/VOICE_CREDITS.md.
+README releases under CC BY 4.0. The workflow downloads it from the same
+project's Hugging Face copy (smtiitm/Fastspeech2_HS, licence cc-by-4.0). See assets/audio/VOICE_CREDITS.md.
 
 The Voice clips workflow checks that project out, then runs, from inside it:
   python /path/to/repo/tool/voice/iitm_synth.py \
@@ -50,7 +51,9 @@ def main():
     vocoder = hs.load_hifigan_vocoder("tamil", "female", device)
     model = hs.load_fastspeech2_model("tamil", "female", device)
     pre = TTSDurAlignPreprocessor()
-    max_wav = hs.MAX_WAV_VALUE
+    max_wav = getattr(hs, "MAX_WAV_VALUE", None)
+    if max_wav is None:
+        from meldataset import MAX_WAV_VALUE as max_wav
 
     with open(args.manifest, newline="", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))

@@ -33,15 +33,31 @@ jobs:
         with:
           python-version: '3.9'
 
+      # IIT Madras publishes the same project on Hugging Face (ungated,
+      # cc-by-4.0); its GitHub copy is over its download allowance.
       - name: Get the IIT Madras Tamil voice (CC BY 4.0)
         if: inputs.voice == 'iitm'
+        env:
+          REV: d4fe7ccfcb71f668bc25d54e97ebbef57d17a9f3
         run: |
-          GIT_LFS_SKIP_SMUDGE=1 git clone --depth 1 https://github.com/smtiitm/Fastspeech2_HS.git hs
-          cd hs
-          git lfs install --local
-          git lfs pull --include "tamil/female/**,vocoder/female/**"
-          echo "Fastspeech2_HS commit $(git rev-parse HEAD)" | tee ../tool/voice/model_revision.txt
-          ls -l tamil/female/model vocoder/female/aryan/hifigan
+          python -m pip install "huggingface_hub<0.26"
+          python - <<'PY'
+          import os
+          from huggingface_hub import snapshot_download
+          snapshot_download(
+              "smtiitm/Fastspeech2_HS", revision=os.environ["REV"], local_dir="hs",
+              allow_patterns=[
+                  "*.py", "*.json", "*.sh", "*.pl", "requirements.txt",
+                  "phone_dict/*", "charmap/*", "ssn_parser/*", "ssn_parser_new/*",
+                  "Unified_parser/*", "hifigan/*.py", "hifigan/*.json",
+                  "tamil/female/*", "vocoder/female/aryan/*",
+              ],
+              ignore_patterns=["*/__pycache__/*", "*.pyc"],
+          )
+          PY
+          echo "smtiitm/Fastspeech2_HS on Hugging Face, revision $REV" | tee tool/voice/model_revision.txt
+          ls -l hs hs/tamil/female/model hs/vocoder/female/aryan/hifigan
+          du -sh hs
 
       - name: Install the IIT Madras voice's Python packages
         if: inputs.voice == 'iitm'
