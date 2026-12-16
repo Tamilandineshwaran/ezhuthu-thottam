@@ -29,6 +29,25 @@ ALPHA = {
 }
 
 
+def load_vocoder(here, device):
+    """The project's HiFi-GAN vocoder for Dravidian languages (Tamil's family)."""
+    import json
+
+    import torch
+    from env import AttrDict
+    from models import Generator
+
+    folder = os.path.join(here, "vocoder", "female", "dravidian", "hifigan")
+    with open(os.path.join(folder, "config.json")) as f:
+        h = AttrDict(json.load(f))
+    gen = Generator(h).to(device)
+    state = torch.load(os.path.join(folder, "generator"), map_location=device)
+    gen.load_state_dict(state["generator"])
+    gen.eval()
+    gen.remove_weight_norm()
+    return gen
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--manifest", required=True)
@@ -48,7 +67,7 @@ def main():
     from text_preprocess_for_inference import TTSDurAlignPreprocessor
 
     device = "cpu"
-    vocoder = hs.load_hifigan_vocoder("tamil", "female", device)
+    vocoder = load_vocoder(here, device)
     model = hs.load_fastspeech2_model("tamil", "female", device)
     pre = TTSDurAlignPreprocessor()
     max_wav = getattr(hs, "MAX_WAV_VALUE", None)

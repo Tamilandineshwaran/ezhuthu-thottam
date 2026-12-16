@@ -52,19 +52,21 @@ jobs:
                           "*.py", "*.json", "*.sh", "*.pl", "requirements.txt",
                           "phone_dict/*", "charmap/*", "ssn_parser/*", "ssn_parser_new/*",
                           "Unified_parser/*", "hifigan/*.py", "hifigan/*.json",
-                          "tamil/female/*", "vocoder/female/aryan/*",
+                          "tamil/female/*", "vocoder/female/dravidian/*",
                       ],
                       ignore_patterns=["*/__pycache__/*", "*.pyc"],
                   )
                   break
               except OSError as e:
                   print("download try", attempt + 1, "failed:", e, flush=True)
+                  import shutil
+                  shutil.rmtree("hs/.cache", ignore_errors=True)
                   time.sleep(20)
           else:
               raise SystemExit("could not download the voice")
           PY
           echo "smtiitm/Fastspeech2_HS on Hugging Face, revision $REV" | tee tool/voice/model_revision.txt
-          ls -l hs hs/tamil/female/model hs/vocoder/female/aryan/hifigan
+          ls -l hs hs/tamil/female/model hs/vocoder/female/dravidian/hifigan
           du -sh hs
 
       - name: Install the IIT Madras voice's Python packages
