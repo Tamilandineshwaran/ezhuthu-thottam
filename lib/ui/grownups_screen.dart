@@ -20,6 +20,13 @@ const String privacySummary =
     'on this phone and is never sent anywhere. Subscriptions are handled by '
     'Google Play under Google\'s own privacy policy.';
 
+/// The bundled voice is CC BY 4.0, which asks for this credit.
+const String voiceCredit =
+    'Voice: Piper Tamil "Rasa female" voice by tinisoft, trained on the '
+    'AI4Bharat Rasa dataset, licensed CC BY 4.0 '
+    '(creativecommons.org/licenses/by/4.0). Clips were made with it and '
+    'changed in speed, pitch and loudness.';
+
 const String privacyPolicyUrl =
     'https://claude.ai/artifact/P8Ly7g8qQmfyGzAbXxxcvj';
 
@@ -259,6 +266,12 @@ class _GrownUpArea extends StatelessWidget {
           const SizedBox(height: 4),
           Text(
             'Font: Baloo Thambi 2, SIL Open Font License 1.1.',
+            style: text.bodySmall,
+          ),
+          const SizedBox(height: 4),
+          Text(
+            voiceCredit,
+            key: const Key('voice-credit'),
             style: text.bodySmall,
           ),
         ]),

@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 
 import '../data/letters.dart';
+import '../data/voice_lines.dart';
 
 enum SpeakOutcome {
   /// A recording or the phone's Tamil voice played.
@@ -20,8 +21,8 @@ enum SpeakOutcome {
 
 enum Sfx { chime, bloom }
 
-/// Plays letter and word sounds. Recordings come first; the phone's Tamil
-/// text-to-speech voice fills any gap.
+/// Plays letter, word and Kutti sounds from clips bundled in the app. The
+/// phone's Tamil text-to-speech voice is only a backup for a missing clip.
 abstract class Speaker {
   bool soundOn = true;
   bool slow = false;
@@ -29,8 +30,9 @@ abstract class Speaker {
   Future<SpeakOutcome> letter(Letter l);
   Future<SpeakOutcome> word(Letter l);
 
-  /// Says any short Tamil text with the phone's Tamil voice.
-  Future<SpeakOutcome> phrase(String tamil);
+  /// Says a short Tamil line from the app's own lists (see voice_lines.dart),
+  /// using its bundled clip.
+  Future<SpeakOutcome> phrase(String tamil, {bool kutti = false});
 
   /// Says or sings one line and finishes when the line has been heard. A
   /// recording at [asset] is played when the app has one.
@@ -104,15 +106,8 @@ class DeviceSpeaker extends Speaker {
   }
 
   @override
-  Future<SpeakOutcome> phrase(String tamil) async {
-    if (!soundOn) return SpeakOutcome.muted;
-    if (!_ttsReady) return SpeakOutcome.noVoice;
-    await _voice.stop();
-    await _tts.stop();
-    await _tts.setSpeechRate(slow ? 0.3 : 0.42);
-    await _tts.speak(tamil);
-    return SpeakOutcome.played;
-  }
+  Future<SpeakOutcome> phrase(String tamil, {bool kutti = false}) =>
+      _say(phraseAsset(tamil, kutti: kutti), tamil);
 
   @override
   Future<SpeakOutcome> line(

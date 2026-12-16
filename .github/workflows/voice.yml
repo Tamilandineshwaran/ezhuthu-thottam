@@ -1,0 +1,48 @@
+name: Voice clips
+
+# Makes the bundled Tamil voice clips and pushes them to the voice-clips
+# branch, to be merged into main after a listen.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  clips:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Piper and ffmpeg
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install piper-tts
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+
+      - name: Download the Tamil voice (CC BY 4.0)
+        run: |
+          base=https://huggingface.co/tinisoft/piper-ta_IN-rasa_female-medium/resolve/main
+          curl -fsSL -o voice.onnx "$base/ta_IN-rasa_female-medium.onnx"
+          curl -fsSL -o voice.onnx.json "$base/ta_IN-rasa_female-medium.onnx.json"
+          curl -fsSL https://huggingface.co/api/models/tinisoft/piper-ta_IN-rasa_female-medium \
+            | python -c "import json,sys; d=json.load(sys.stdin); print('model revision', d.get('sha'))" \
+            | tee tool/voice/model_revision.txt
+          ls -l voice.onnx
+
+      - name: Make the clips
+        run: python tool/voice/make_clips.py --model voice.onnx
+
+      - name: Push to the voice-clips branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B voice-clips
+          git add assets/audio tool/voice/report.csv tool/voice/model_revision.txt
+          git commit -m "Add bundled Tamil voice clips (Piper Rasa female, CC BY 4.0)"
+          git push -f origin voice-clips

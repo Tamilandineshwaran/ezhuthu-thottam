@@ -67,7 +67,8 @@ class _PetScreenState extends State<PetScreen> with TickerProviderStateMixin {
       }
     });
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) AppScope.read(context).speaker.phrase(KuttiSays.hello);
+      if (!mounted) return;
+      AppScope.read(context).speaker.phrase(KuttiSays.hello, kutti: true);
     });
   }
 
@@ -113,7 +114,7 @@ class _PetScreenState extends State<PetScreen> with TickerProviderStateMixin {
     });
     _act.duration = length ?? const Duration(milliseconds: 1400);
     _act.forward(from: 0);
-    app.speaker.phrase(wasAsleep ? KuttiSays.wake : say);
+    app.speaker.phrase(wasAsleep ? KuttiSays.wake : say, kutti: true);
   }
 
   /// Kutti recites the next classic line and shows what it means.
@@ -227,7 +228,7 @@ class _PetScreenState extends State<PetScreen> with TickerProviderStateMixin {
       _use(item);
       return;
     }
-    app.speaker.phrase(item.tamil);
+    app.speaker.phrase(item.tamil, kutti: true);
     final got = await showModalBottomSheet<bool>(
       context: context,
       backgroundColor: Palette.panel,
