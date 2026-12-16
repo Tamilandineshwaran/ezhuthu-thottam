@@ -214,6 +214,11 @@ void main() {
         find.textContaining('collects no personal information'),
         findsOneWidget,
       );
+      await tester.scrollUntilVisible(
+        find.byKey(const Key('privacy-policy-link')),
+        300,
+      );
+      expect(find.text('Read the full privacy policy'), findsOneWidget);
 
       await tester.scrollUntilVisible(
         find.byKey(const Key('reset-progress')),

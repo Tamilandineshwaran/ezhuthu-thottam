@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/services.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../app_state.dart';
 import '../data/letters.dart';
@@ -18,6 +19,9 @@ const String privacySummary =
     'no ads, no analytics and no tracking. Your child\'s progress is saved only '
     'on this phone and is never sent anywhere. Subscriptions are handled by '
     'Google Play under Google\'s own privacy policy.';
+
+const String privacyPolicyUrl =
+    'https://claude.ai/artifact/P8Ly7g8qQmfyGzAbXxxcvj';
 
 class GrownUpsScreen extends StatefulWidget {
   const GrownUpsScreen({super.key, this.gate});
@@ -234,7 +238,19 @@ class _GrownUpArea extends StatelessWidget {
             label: const Text('Reset progress'),
           ),
         ]),
-        section('Privacy', [Text(privacySummary, style: text.bodyMedium)]),
+        section('Privacy', [
+          Text(privacySummary, style: text.bodyMedium),
+          const SizedBox(height: 8),
+          TextButton.icon(
+            key: const Key('privacy-policy-link'),
+            onPressed: () => launchUrl(
+              Uri.parse(privacyPolicyUrl),
+              mode: LaunchMode.externalApplication,
+            ),
+            icon: const Icon(Icons.open_in_new_rounded),
+            label: const Text('Read the full privacy policy'),
+          ),
+        ]),
         section('About', [
           Text(
             'A Aa Poonthottam (அ ஆ பூந்தோட்டம்) version $appVersion',
