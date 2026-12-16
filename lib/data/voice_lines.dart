@@ -5,6 +5,7 @@ library;
 
 import 'dart:convert';
 
+import 'friends.dart';
 import 'game_words.dart';
 import 'kutti_lines.dart';
 import 'pet_items.dart';
@@ -44,6 +45,9 @@ List<String> kuttiLines() {
   }
   for (final s in sayings) {
     out.add(s.tamil);
+  }
+  for (final f in friends) {
+    out.add(f.hello);
   }
   return out.toList();
 }

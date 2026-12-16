@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:poonthottam/data/friends.dart';
 import 'package:poonthottam/data/letters.dart';
 import 'package:poonthottam/data/pet_items.dart';
 import 'package:poonthottam/logic/pet.dart';
@@ -113,6 +114,67 @@ void main() {
       );
       expect(p.totalFlowers, 12);
       expect(p.flowersToSpend, 7);
+    });
+  });
+
+  group('friends', () {
+    test('Kutti is there from the start; the others come as letters bloom', () {
+      expect(friends.first.id, 'kutti');
+      expect(friends.length, greaterThanOrEqualTo(4));
+      final free = Alphabet.all.where((l) => l.isFree).length;
+      for (final f in friends) {
+        expect(f.bloomsNeeded, lessThanOrEqualTo(free), reason: f.id);
+      }
+      final pet = PetState();
+      expect(pet.choose(friendsById['chinnu']!, bloomed: 2), isFalse);
+      expect(pet.friend, 'kutti');
+      expect(pet.choose(friendsById['chinnu']!, bloomed: 3), isTrue);
+      expect(pet.friend, 'chinnu');
+    });
+
+    test('the friend playing is saved, and unknown friends fall back', () {
+      final p = grown(bloomed: 3);
+      p.pet.choose(friendsById['chinnu']!, bloomed: p.bloomedLetters);
+      final back = Progress.fromJson(
+        jsonDecode(jsonEncode(p.toJson())) as Map<String, Object?>,
+      );
+      expect(back.pet.friend, 'chinnu');
+      expect(
+        Progress.fromJson({
+          'pet': {'with': 'dragon'},
+        }).pet.friend,
+        'kutti',
+      );
+      p.reset();
+      expect(p.pet.friend, 'kutti');
+    });
+
+    testWidgets('a locked friend says how many letters must bloom', (t) async {
+      phoneSize(t);
+      final state = makeState(progress: grown(traced: 2));
+      await t.pumpWidget(wrap(state, const PetScreen()));
+      await settle(t);
+      await t.tap(find.byKey(const Key('friend-mayilu')));
+      await settle(t);
+      expect(find.byKey(const Key('friend-needs-blooms')), findsOneWidget);
+      expect(find.textContaining('Bloom 15 letters'), findsOneWidget);
+      expect(state.pet.friend, 'kutti');
+    });
+
+    testWidgets('an open friend comes to play and says hello', (t) async {
+      phoneSize(t);
+      final speaker = RecordingSpeaker();
+      final state = makeState(progress: grown(bloomed: 8), speaker: speaker);
+      await t.pumpWidget(wrap(state, const PetScreen()));
+      await settle(t);
+      await t.tap(find.byKey(const Key('friend-pachai')));
+      await settle(t);
+      expect(state.pet.friend, 'pachai');
+      expect(find.text('பச்சை'), findsWidgets);
+      expect(speaker.said, contains('phrase:${friendsById['pachai']!.hello}'));
+      await t.tap(find.byKey(const Key('kutti')));
+      await settle(t);
+      expect(t.takeException(), isNull);
     });
   });
 

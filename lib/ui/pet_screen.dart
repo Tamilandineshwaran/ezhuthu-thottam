@@ -3,10 +3,12 @@ import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
 
 import '../app_state.dart';
+import '../data/friends.dart';
 import '../data/kutti_lines.dart';
 import '../data/pet_items.dart';
 import '../logic/pet.dart';
 import '../services/speech.dart';
+import 'friend_painters.dart';
 import 'theme.dart';
 import 'widgets.dart';
 
@@ -68,7 +70,9 @@ class _PetScreenState extends State<PetScreen> with TickerProviderStateMixin {
     });
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
-      AppScope.read(context).speaker.phrase(KuttiSays.hello, kutti: true);
+      final app = AppScope.read(context);
+      setState(() => bubble = app.friend.hello);
+      app.speaker.phrase(app.friend.hello, kutti: true);
     });
   }
 
@@ -244,9 +248,29 @@ class _PetScreenState extends State<PetScreen> with TickerProviderStateMixin {
     }
   }
 
+  /// Plays with [f] if it has come, or says how many letters must bloom.
+  Future<void> _tapFriend(Friend f) async {
+    final app = AppScope.read(context);
+    if (f.id == app.friend.id) return;
+    if (app.chooseFriend(f)) {
+      if (song != null) _stopSong();
+      _start(KuttiMood.happy, f.hello);
+      return;
+    }
+    await showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: Palette.panel,
+      showDragHandle: true,
+      builder: (_) =>
+          _FriendSheet(friend: f, bloomed: app.progress.bloomedLetters),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final app = AppScope.of(context);
+    final friend = app.friend;
+    final look = friendLayouts[friend.id] ?? friendLayouts['kutti']!;
     final wearing = app.pet.wearing == null
         ? null
         : petItemsById[app.pet.wearing!];
@@ -283,12 +307,13 @@ class _PetScreenState extends State<PetScreen> with TickerProviderStateMixin {
                   height: side,
                   child: Semantics(
                     button: true,
-                    label: 'Kutti the baby elephant. Tap to play.',
+                    label: '${friend.roman} the ${friend.animal}. Tap to play.',
                     child: GestureDetector(
                       key: const Key('kutti'),
                       onTapUp: (d) => _tapKutti(d.localPosition, box),
                       child: CustomPaint(
-                        painter: KuttiPainter(
+                        painter: friendPainter(
+                          friend.id,
                           idle: _idle.value,
                           act: act,
                           mood: mood,
@@ -298,9 +323,19 @@ class _PetScreenState extends State<PetScreen> with TickerProviderStateMixin {
                           clipBehavior: Clip.none,
                           children: [
                             if (wearing != null)
-                              _Worn(item: wearing, side: side, bob: _bob(act)),
+                              _Worn(
+                                item: wearing,
+                                side: side,
+                                bob: _bob(act),
+                                look: look,
+                              ),
                             if (using != null)
-                              _InUse(item: using!, side: side, t: act),
+                              _InUse(
+                                item: using!,
+                                side: side,
+                                t: act,
+                                look: look,
+                              ),
                           ],
                         ),
                       ),
@@ -439,8 +474,28 @@ class _PetScreenState extends State<PetScreen> with TickerProviderStateMixin {
       ],
     );
 
+    final pals = SizedBox(
+      height: 64,
+      child: Row(
+        children: [
+          for (final f in friends)
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 4),
+                child: _FriendTile(
+                  friend: f,
+                  here: f.id == friend.id,
+                  open: app.canMeet(f),
+                  onTap: () => _tapFriend(f),
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+
     return KidScaffold(
-      title: 'குட்டி',
+      title: friend.name,
       trailing: FlowerCount(
         key: const Key('pet-flowers'),
         count: app.flowersToSpend,
@@ -451,7 +506,9 @@ class _PetScreenState extends State<PetScreen> with TickerProviderStateMixin {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Expanded(child: scene),
-            const SizedBox(height: 12),
+            const SizedBox(height: 10),
+            pals,
+            const SizedBox(height: 10),
             tabs,
             const SizedBox(height: 10),
             SizedBox(height: 132, child: tray),
@@ -677,19 +734,30 @@ class KuttiPainter extends CustomPainter {
 
 /// The outfit Kutti has on, drawn over the head.
 class _Worn extends StatelessWidget {
-  const _Worn({required this.item, required this.side, required this.bob});
+  const _Worn({
+    required this.item,
+    required this.side,
+    required this.bob,
+    required this.look,
+  });
 
   final PetItem item;
   final double side;
   final double bob;
+  final FriendLayout look;
 
   @override
   Widget build(BuildContext context) {
-    final (x, y, size) = switch (item.id) {
+    // Placed for Kutti's head, then moved and scaled to this friend's head.
+    final (kx, ky, ksize) = switch (item.id) {
       'glasses' => (0.5, 0.38, 0.2),
       'flower' => (0.62, 0.22, 0.12),
       _ => (0.5, 0.2, 0.18),
     };
+    final k = look.headRadius / 0.2;
+    final x = look.head.dx + (kx - 0.5) * k;
+    final y = look.head.dy + (ky - 0.4) * k;
+    final size = ksize * k;
     return Positioned(
       left: side * x - side * size * 0.6,
       top: side * (y + bob) - side * size * 0.6,
@@ -704,11 +772,17 @@ class _Worn extends StatelessWidget {
 
 /// A treat being eaten or a toy being played with.
 class _InUse extends StatelessWidget {
-  const _InUse({required this.item, required this.side, required this.t});
+  const _InUse({
+    required this.item,
+    required this.side,
+    required this.t,
+    required this.look,
+  });
 
   final PetItem item;
   final double side;
   final double t;
+  final FriendLayout look;
 
   @override
   Widget build(BuildContext context) {
@@ -716,8 +790,8 @@ class _InUse extends StatelessWidget {
     switch (item.kind) {
       case PetItemKind.treat:
         // Held at the trunk's tip, shrinking bite by bite.
-        x = 0.61;
-        y = 0.51;
+        x = look.treat.dx;
+        y = look.treat.dy;
         size = 0.14 * (1 - t * 0.85);
         opacity = t > 0.9 ? (1 - t) * 10 : 1;
       case PetItemKind.toy:
@@ -1181,6 +1255,108 @@ class _ItemSheet extends StatelessWidget {
             ),
             const SizedBox(height: 16),
             action,
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// One friend in the row under the stage: the one playing now is marked, and
+/// a friend who hasn't come yet is faded with a lock.
+class _FriendTile extends StatelessWidget {
+  const _FriendTile({
+    required this.friend,
+    required this.here,
+    required this.open,
+    required this.onTap,
+  });
+
+  final Friend friend;
+  final bool here;
+  final bool open;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      selected: here,
+      label: open
+          ? '${friend.roman} the ${friend.animal}'
+          : '${friend.roman} the ${friend.animal}, locked',
+      excludeSemantics: true,
+      child: Material(
+        key: Key('friend-${friend.id}'),
+        color: here ? Palette.rightBg : Palette.panel,
+        borderRadius: BorderRadius.circular(20),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(20),
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Opacity(
+                  opacity: open ? 1 : 0.35,
+                  child: Text(
+                    friend.emoji,
+                    style: const TextStyle(fontSize: 26),
+                  ),
+                ),
+                const SizedBox(width: 2),
+                Flexible(
+                  child: open
+                      ? FittedBox(
+                          child: Text(friend.name, style: glyphStyle(15)),
+                        )
+                      : const Icon(
+                          Icons.lock_rounded,
+                          color: Palette.soft,
+                          size: 18,
+                        ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Says who a friend is and how many letters must bloom before it comes.
+class _FriendSheet extends StatelessWidget {
+  const _FriendSheet({required this.friend, required this.bloomed});
+
+  final Friend friend;
+  final int bloomed;
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    return SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(friend.emoji, style: const TextStyle(fontSize: 72)),
+            Text(friend.name, style: glyphStyle(36)),
+            Text(
+              '${friend.roman} · ${friend.animalTamil} · ${friend.animal}',
+              style: text.bodySmall,
+            ),
+            const SizedBox(height: 16),
+            Text(
+              'Bloom ${friend.bloomsNeeded} letters and ${friend.roman} comes '
+              'to play. You have $bloomed. Play the letter games to make them '
+              'bloom.',
+              key: const Key('friend-needs-blooms'),
+              style: text.bodyLarge,
+              textAlign: TextAlign.center,
+            ),
           ],
         ),
       ),

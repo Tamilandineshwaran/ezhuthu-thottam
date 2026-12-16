@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'data/letters.dart';
 import 'data/pet_items.dart';
+import 'data/friends.dart';
 import 'logic/pet.dart';
 import 'logic/progress.dart';
 import 'services/progress_store.dart';
@@ -78,6 +79,18 @@ class AppState extends ChangeNotifier {
     );
     _changed(r == GetResult.got);
     return r;
+  }
+
+  Friend get friend => friendsById[pet.friend] ?? friends.first;
+
+  bool canMeet(Friend f) =>
+      PetState.canMeet(f, bloomed: progress.bloomedLetters);
+
+  /// Plays with [f] if enough letters have bloomed for it to come.
+  bool chooseFriend(Friend f) {
+    final ok = pet.choose(f, bloomed: progress.bloomedLetters);
+    _changed(ok);
+    return ok;
   }
 
   void toggleWear(PetItem item) {
