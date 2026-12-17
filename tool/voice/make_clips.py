@@ -8,7 +8,7 @@ Run from the repo root (the Voice clips workflow does this):
   python tool/voice/make_clips.py --raw-dir /tmp/raw
   python tool/voice/make_clips.py --model ta_IN-rasa_female-medium.onnx
 
-Then ffmpeg trims silence, evens the loudness, raises the pitch for Kutti, and
+Then ffmpeg trims silence, evens the loudness (peak at -1.5 dB), raises the pitch for Kutti, and
 saves mono Ogg Vorbis at 22.05 kHz.
 """
 
@@ -58,6 +58,25 @@ def synth(voice, text, length_scale, path):
             voice.synthesize(text, wav, length_scale=length_scale)
 
 
+def run_ffmpeg(src, dst, chain, *codec):
+    subprocess.run(
+        ["ffmpeg", "-loglevel", "error", "-y", "-i", src, "-af", ",".join(chain),
+         "-ac", "1", "-ar", "22050", *codec, dst],
+        check=True,
+    )
+
+
+def peak_db(path):
+    out = subprocess.run(
+        ["ffmpeg", "-nostats", "-i", path, "-af", "volumedetect", "-f", "null", "-"],
+        check=True, capture_output=True, text=True,
+    ).stderr
+    for line in out.splitlines():
+        if "max_volume:" in line:
+            return float(line.split("max_volume:")[1].split()[0])
+    return 0.0
+
+
 def encode(src, dst, pitch):
     trim = (
         "silenceremove=start_periods=1:start_threshold=-50dB,"
@@ -68,18 +87,17 @@ def encode(src, dst, pitch):
         chain.append(
             f"asetrate=22050*{pitch},aresample=22050,atempo={1 / pitch:.4f}"
         )
-    chain += [
-        "loudnorm=I=-18:TP=-2:LRA=11",
-        "aresample=22050",
-        "adelay=60:all=1",
-        "apad=pad_dur=0.12",
-    ]
+    chain.append("aresample=22050")
     os.makedirs(os.path.dirname(dst), exist_ok=True)
-    subprocess.run(
-        ["ffmpeg", "-loglevel", "error", "-y", "-i", src, "-af", ",".join(chain),
-         "-ac", "1", "-ar", "22050", "-c:a", "libvorbis", "-q:a", "2", dst],
-        check=True,
-    )
+    mid = dst + ".wav"
+    run_ffmpeg(src, mid, chain)
+    # Bring every clip's loudest point to -1.5 dB, so all clips sound about as
+    # loud as each other (loudnorm can't measure clips this short).
+    gain = -1.5 - peak_db(mid)
+    run_ffmpeg(mid, dst,
+               [f"volume={gain:.2f}dB", "adelay=60:all=1", "apad=pad_dur=0.12"],
+               "-c:a", "libvorbis", "-q:a", "2")
+    os.remove(mid)
 
 
 def duration(path):
