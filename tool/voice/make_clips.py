@@ -112,7 +112,9 @@ def duration(path):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", help="a Piper voice, to speak with Piper")
-    ap.add_argument("--raw-dir", help="WAVs from iitm_synth.py, by row number")
+    ap.add_argument("--raw-dir", help="WAVs from iitm_synth.py or parler_synth.py, by row number")
+    ap.add_argument("--keep-pitch", action="store_true",
+                    help="don't raise Kutti's pitch (for voices told how to sound)")
     ap.add_argument("--manifest", default="tool/audio_manifest.csv")
     ap.add_argument("--report", default="tool/voice/report.csv")
     args = ap.parse_args()
@@ -130,6 +132,8 @@ def main():
             kind = row["kind"]
             text = row["say_this_tamil"]
             speed, pitch = STYLE[kind]
+            if args.keep_pitch:
+                pitch = 1.0
             if voice:
                 raw = os.path.join(tmp, "raw.wav")
                 synth(voice, text, speed, raw)
