@@ -8,6 +8,7 @@ import '../data/letters.dart';
 import '../logic/progress.dart';
 import '../logic/quiz.dart';
 import '../services/speech.dart';
+import 'motion.dart';
 import 'theme.dart';
 import 'widgets.dart';
 
@@ -33,6 +34,11 @@ class _PlayScreenState extends State<PlayScreen> {
   String voiceNote = '';
   int bloomsThisRound = 0;
   int correctThisRound = 0;
+  int burst = 0;
+
+  /// Questions already answered this round, so going back to one with a
+  /// swipe never earns a second flower.
+  final Set<int> answered = {};
   Timer? _advance;
 
   @override
@@ -56,6 +62,7 @@ class _PlayScreenState extends State<PlayScreen> {
       index = 0;
       bloomsThisRound = 0;
       correctThisRound = 0;
+      answered.clear();
     });
     _ask();
   }
@@ -90,15 +97,28 @@ class _PlayScreenState extends State<PlayScreen> {
     });
   }
 
+  /// Swipe to the next question (dir 1) or back to the one before (dir -1).
+  void _move(int dir) {
+    final to = index + dir;
+    if (targets.isEmpty || to < 0 || to > targets.length || question == null) {
+      return;
+    }
+    _advance?.cancel();
+    index = to;
+    _ask();
+  }
+
   void _pick(Letter choice) {
     final q = question;
     if (q == null || rightId != null || wrong.contains(choice.id)) return;
     final app = AppScope.read(context);
     if (choice.id == q.answer.id) {
-      final bloomed = app.quizWin(q.answer, round);
+      final fresh = answered.add(index);
+      final bloomed = fresh && app.quizWin(q.answer, round);
       setState(() {
         rightId = choice.id;
-        correctThisRound++;
+        burst++;
+        if (fresh) correctThisRound++;
         if (bloomed) bloomsThisRound++;
         message = bloomed ? 'ஆஹா! A flower bloomed!' : 'சரி! Well done!';
       });
@@ -168,7 +188,7 @@ class _PlayScreenState extends State<PlayScreen> {
                   onPressed: _prompt,
                 ),
                 const SizedBox(height: 8),
-                Text('Which letter did you hear?', style: text.titleMedium),
+                const QuestionText('Which letter did you hear?'),
               ],
             )
           : Column(
@@ -197,56 +217,70 @@ class _PlayScreenState extends State<PlayScreen> {
                       : q.answer.word!.tamil,
                   style: rightId == null ? text.titleMedium : glyphStyle(32),
                 ),
-                Text(
+                QuestionText(
                   q.answer.bed == Bed.uyir
                       ? 'Which letter does it start with?'
                       : 'Which letter is in this word?',
-                  style: text.bodyMedium,
                 ),
               ],
             );
-      body = SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 640),
-            child: Column(
-              children: [
-                ProgressDots(total: targets.length, done: index),
-                const SizedBox(height: 12),
-                prompt,
-                const SizedBox(height: 16),
-                Row(
-                  children: [
-                    for (final c in q.choices) ...[
-                      Expanded(
-                        child: LetterChoice(
-                          key: Key('choice-${c.id}'),
-                          letter: c,
-                          state: c.id == rightId
-                              ? ChoiceState.right
-                              : wrong.contains(c.id)
-                              ? ChoiceState.wrong
-                              : ChoiceState.open,
-                          onTap: () => _pick(c),
-                        ),
+      body = SwipeNav(
+        onNext: () => _move(1),
+        onPrevious: () => _move(-1),
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 640),
+              child: Column(
+                children: [
+                  ProgressDots(total: targets.length, done: index),
+                  const SizedBox(height: 12),
+                  prompt,
+                  const SizedBox(height: 16),
+                  Stack(
+                    alignment: Alignment.center,
+                    clipBehavior: Clip.none,
+                    children: [
+                      Row(
+                        children: [
+                          for (final (i, c) in q.choices.indexed) ...[
+                            Expanded(
+                              child: PopIn(
+                                key: ValueKey('pop-$index-${c.id}'),
+                                delay: i * 90,
+                                child: LetterChoice(
+                                  key: Key('choice-${c.id}'),
+                                  letter: c,
+                                  state: c.id == rightId
+                                      ? ChoiceState.right
+                                      : wrong.contains(c.id)
+                                      ? ChoiceState.wrong
+                                      : ChoiceState.open,
+                                  onTap: () => _pick(c),
+                                ),
+                              ),
+                            ),
+                            if (c != q.choices.last) const SizedBox(width: 12),
+                          ],
+                        ],
                       ),
-                      if (c != q.choices.last) const SizedBox(width: 12),
+                      PetalBurst(play: burst == 0 ? null : burst),
                     ],
-                  ],
-                ),
-                const SizedBox(height: 12),
-                Cheer(
-                  message,
-                  color: rightId != null ? Palette.leaf : Palette.kolam,
-                ),
-                if (voiceNote.isNotEmpty)
-                  Text(
-                    voiceNote,
-                    textAlign: TextAlign.center,
-                    style: text.bodySmall,
                   ),
-              ],
+                  const SizedBox(height: 12),
+                  Cheer(
+                    message,
+                    color: rightId != null ? Palette.leaf : Palette.kolam,
+                  ),
+                  if (voiceNote.isNotEmpty)
+                    Text(
+                      voiceNote,
+                      textAlign: TextAlign.center,
+                      style: text.bodySmall,
+                    ),
+                ],
+              ),
             ),
           ),
         ),
@@ -282,23 +316,27 @@ class LetterChoice extends StatelessWidget {
       button: true,
       label: 'Letter ${letter.roman}',
       excludeSemantics: true,
-      child: Opacity(
-        opacity: state == ChoiceState.wrong ? 0.45 : 1,
-        child: Material(
-          color: state == ChoiceState.right ? Palette.rightBg : Palette.panel,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(24),
-            side: BorderSide(color: border, width: 4),
-          ),
-          child: InkWell(
-            borderRadius: BorderRadius.circular(24),
-            onTap: onTap,
-            child: SizedBox(
-              height: 120,
-              child: Padding(
-                padding: const EdgeInsets.all(8),
-                child: FittedBox(
-                  child: Text(letter.glyph, style: glyphStyle(72)),
+      child: Wiggle(
+        shake: state == ChoiceState.wrong,
+        bounce: state == ChoiceState.right,
+        child: Opacity(
+          opacity: state == ChoiceState.wrong ? 0.45 : 1,
+          child: Material(
+            color: state == ChoiceState.right ? Palette.rightBg : Palette.panel,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(24),
+              side: BorderSide(color: border, width: 4),
+            ),
+            child: InkWell(
+              borderRadius: BorderRadius.circular(24),
+              onTap: onTap,
+              child: SizedBox(
+                height: 120,
+                child: Padding(
+                  padding: const EdgeInsets.all(8),
+                  child: FittedBox(
+                    child: Text(letter.glyph, style: glyphStyle(72)),
+                  ),
                 ),
               ),
             ),

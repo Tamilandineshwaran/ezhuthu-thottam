@@ -4,6 +4,8 @@ import '../app_state.dart';
 import '../data/letters.dart';
 import '../logic/progress.dart';
 import '../services/speech.dart';
+import 'jump_sheet.dart';
+import 'motion.dart';
 import 'theme.dart';
 import 'trace_screen.dart';
 import 'widgets.dart';
@@ -68,6 +70,13 @@ class _LearnScreenState extends State<LearnScreen> {
     _arrive();
   }
 
+  Future<void> _jump() async {
+    final to = await showJumpSheet(context, letter);
+    if (to == null || !mounted || to == letter) return;
+    setState(() => letter = to);
+    _arrive();
+  }
+
   @override
   Widget build(BuildContext context) {
     final app = AppScope.of(context);
@@ -84,7 +93,12 @@ class _LearnScreenState extends State<LearnScreen> {
         child: Panel(
           child: AspectRatio(
             aspectRatio: 1,
-            child: FittedBox(child: Text(letter.glyph, style: glyphStyle(200))),
+            child: PopIn(
+              key: ValueKey('big-${letter.id}'),
+              child: FittedBox(
+                child: Text(letter.glyph, style: glyphStyle(200)),
+              ),
+            ),
           ),
         ),
       ),
@@ -181,6 +195,12 @@ class _LearnScreenState extends State<LearnScreen> {
           label: 'Previous letter',
           onPressed: () => _go(-1),
         ),
+        OutlinedButton.icon(
+          key: const Key('learn-jump'),
+          onPressed: _jump,
+          icon: const Icon(Icons.apps_rounded),
+          label: const Text('Go to'),
+        ),
         RoundIconButton(
           key: const Key('learn-next'),
           icon: Icons.chevron_right_rounded,
@@ -192,45 +212,49 @@ class _LearnScreenState extends State<LearnScreen> {
 
     return KidScaffold(
       title: bedTamilName(letter.bed),
-      body: LayoutBuilder(
-        builder: (context, c) {
-          final wide = c.maxWidth > 640;
-          return SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
-            child: Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 900),
-                child: wide
-                    ? Column(
-                        children: [
-                          Row(
-                            crossAxisAlignment: CrossAxisAlignment.center,
-                            children: [
-                              Expanded(child: big),
-                              const SizedBox(width: 24),
-                              Expanded(child: details),
-                            ],
-                          ),
-                          const SizedBox(height: 12),
-                          arrows,
-                        ],
-                      )
-                    : Column(
-                        children: [
-                          ConstrainedBox(
-                            constraints: const BoxConstraints(maxWidth: 320),
-                            child: big,
-                          ),
-                          const SizedBox(height: 12),
-                          details,
-                          const SizedBox(height: 12),
-                          arrows,
-                        ],
-                      ),
+      body: SwipeNav(
+        onNext: () => _go(1),
+        onPrevious: () => _go(-1),
+        child: LayoutBuilder(
+          builder: (context, c) {
+            final wide = c.maxWidth > 640;
+            return SingleChildScrollView(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 900),
+                  child: wide
+                      ? Column(
+                          children: [
+                            Row(
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              children: [
+                                Expanded(child: big),
+                                const SizedBox(width: 24),
+                                Expanded(child: details),
+                              ],
+                            ),
+                            const SizedBox(height: 12),
+                            arrows,
+                          ],
+                        )
+                      : Column(
+                          children: [
+                            ConstrainedBox(
+                              constraints: const BoxConstraints(maxWidth: 320),
+                              child: big,
+                            ),
+                            const SizedBox(height: 12),
+                            details,
+                            const SizedBox(height: 12),
+                            arrows,
+                          ],
+                        ),
+                ),
               ),
-            ),
-          );
-        },
+            );
+          },
+        ),
       ),
     );
   }

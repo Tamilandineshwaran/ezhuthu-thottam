@@ -48,7 +48,7 @@ class _LettersScreenState extends State<LettersScreen> {
               for (final b in Bed.values)
                 ChoiceChip(
                   key: Key('bed-${b.name}'),
-                  label: Text(bedTamilName(b), style: glyphStyle(18)),
+                  label: Text(bedLabel(b), style: glyphStyle(18)),
                   tooltip: bedEnglishName(b),
                   selected: bed == b,
                   showCheckmark: false,

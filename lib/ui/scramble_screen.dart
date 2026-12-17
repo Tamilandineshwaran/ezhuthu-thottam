@@ -7,6 +7,7 @@ import '../app_state.dart';
 import '../data/game_words.dart';
 import '../logic/word_games.dart';
 import '../services/speech.dart';
+import 'motion.dart';
 import 'theme.dart';
 import 'widgets.dart';
 
@@ -33,6 +34,11 @@ class _ScrambleScreenState extends State<ScrambleScreen> {
   int? wrongTile;
   String message = '';
   int solved = 0;
+  int burst = 0;
+
+  /// Words already made this round, so going back to one with a swipe never
+  /// earns a second flower.
+  final Set<int> answered = {};
   Timer? _advance;
 
   @override
@@ -53,6 +59,7 @@ class _ScrambleScreenState extends State<ScrambleScreen> {
       words = pickWords(rng);
       index = 0;
       solved = 0;
+      answered.clear();
     });
     _ask();
   }
@@ -71,6 +78,15 @@ class _ScrambleScreenState extends State<ScrambleScreen> {
     final p = puzzle;
     if (p == null) return;
     AppScope.read(context).speaker.phrase(p.word.tamil);
+  }
+
+  /// Swipe to the next word (dir 1) or back to the one before (dir -1).
+  void _move(int dir) {
+    final to = index + dir;
+    if (words.isEmpty || puzzle == null || to < 0 || to > words.length) return;
+    _advance?.cancel();
+    index = to;
+    _ask();
   }
 
   void _tap(int tile) {
@@ -94,11 +110,13 @@ class _ScrambleScreenState extends State<ScrambleScreen> {
       message = '';
     });
     if (placed.length < p.letters.length) return;
-    app.wordWin();
+    final fresh = answered.add(index);
+    if (fresh) app.wordWin();
     app.speaker.phrase(p.word.tamil);
     app.speaker.effect(Sfx.chime);
     setState(() {
-      solved++;
+      burst++;
+      if (fresh) solved++;
       message = 'சூப்பர்! A flower for Kutti!';
     });
     _advance = Timer(const Duration(milliseconds: 1600), () {
@@ -123,61 +141,82 @@ class _ScrambleScreenState extends State<ScrambleScreen> {
       );
     } else {
       final done = placed.length == p.letters.length;
-      body = SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 640),
-            child: Column(
-              children: [
-                ProgressDots(total: words.length, done: index),
-                const SizedBox(height: 8),
-                PictureWord(
-                  key: const Key('scramble-picture'),
-                  picture: p.word.picture,
-                  english: p.word.english,
-                  onTap: _sayWord,
-                ),
-                Text(
-                  '${p.word.roman} · ${p.word.english}',
-                  style: text.titleMedium,
-                ),
-                const SizedBox(height: 12),
-                // The word being built, one box per letter.
-                Wrap(
-                  alignment: WrapAlignment.center,
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: [
-                    for (var i = 0; i < p.letters.length; i++)
-                      _Box(
-                        key: Key('slot-$i'),
-                        glyph: i < placed.length ? p.letters[i] : null,
-                        done: done,
+      body = SwipeNav(
+        onNext: () => _move(1),
+        onPrevious: () => _move(-1),
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 640),
+              child: Column(
+                children: [
+                  ProgressDots(total: words.length, done: index),
+                  const SizedBox(height: 8),
+                  PictureWord(
+                    key: const Key('scramble-picture'),
+                    picture: p.word.picture,
+                    english: p.word.english,
+                    onTap: _sayWord,
+                  ),
+                  Text(
+                    '${p.word.roman} · ${p.word.english}',
+                    style: text.titleMedium,
+                  ),
+                  const SizedBox(height: 12),
+                  // The word being built, one box per letter.
+                  Stack(
+                    alignment: Alignment.center,
+                    clipBehavior: Clip.none,
+                    children: [
+                      Wiggle(
+                        bounce: done,
+                        child: Wrap(
+                          alignment: WrapAlignment.center,
+                          spacing: 8,
+                          runSpacing: 8,
+                          children: [
+                            for (var i = 0; i < p.letters.length; i++)
+                              _Box(
+                                key: Key('slot-$i'),
+                                glyph: i < placed.length ? p.letters[i] : null,
+                                done: done,
+                              ),
+                          ],
+                        ),
                       ),
-                  ],
-                ),
-                const SizedBox(height: 20),
-                Text('Tap the letters in order', style: text.bodyMedium),
-                const SizedBox(height: 8),
-                Wrap(
-                  alignment: WrapAlignment.center,
-                  spacing: 12,
-                  runSpacing: 12,
-                  children: [
-                    for (var t = 0; t < p.order.length; t++)
-                      _Tile(
-                        key: Key('tile-$t'),
-                        glyph: p.letters[p.order[t]],
-                        used: placed.contains(t),
-                        wrong: wrongTile == t,
-                        onTap: () => _tap(t),
-                      ),
-                  ],
-                ),
-                const SizedBox(height: 16),
-                Cheer(message, color: done ? Palette.leaf : Palette.kolam),
-              ],
+                      PetalBurst(play: burst == 0 ? null : burst),
+                    ],
+                  ),
+                  const SizedBox(height: 20),
+                  const QuestionText('Tap the letters in order'),
+                  const SizedBox(height: 8),
+                  Wrap(
+                    alignment: WrapAlignment.center,
+                    spacing: 12,
+                    runSpacing: 12,
+                    children: [
+                      for (var t = 0; t < p.order.length; t++)
+                        PopIn(
+                          key: ValueKey('pop-$index-$t'),
+                          delay: t * 70,
+                          child: Wiggle(
+                            shake: wrongTile == t,
+                            child: _Tile(
+                              key: Key('tile-$t'),
+                              glyph: p.letters[p.order[t]],
+                              used: placed.contains(t),
+                              wrong: wrongTile == t,
+                              onTap: () => _tap(t),
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                  const SizedBox(height: 16),
+                  Cheer(message, color: done ? Palette.leaf : Palette.kolam),
+                ],
+              ),
             ),
           ),
         ),
