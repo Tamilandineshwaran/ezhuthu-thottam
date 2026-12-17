@@ -55,9 +55,11 @@ the Build workflow does the same and attaches the APK to each run.
 
 ## Sound
 
-Every line the app says is a clip bundled in the app (437 clips, about 3.3 MB, mono Ogg Vorbis),
-so it works on phones with no Tamil voice installed. The clips were made with the Piper Tamil
-"Rasa female" voice (CC BY 4.0, credited in the grown-up area and `assets/audio/VOICE_CREDITS.md`).
+Every line the app says is a clip bundled in the app (440 clips, about 2.9 MB, mono Ogg Vorbis),
+so it works on phones with no Tamil voice installed. The clips were made with the IIT Madras
+Tamil female voice from the Fastspeech2_HS project (CC BY 4.0, credited in the grown-up area and
+`assets/audio/VOICE_CREDITS.md`). The Voice clips workflow can still make them with the older
+Piper "Rasa female" voice by choosing `piper`.
 The phone's own Tamil voice is used only if a clip is ever missing, and `test/voice_clips_test.dart`
 fails if one is.
 

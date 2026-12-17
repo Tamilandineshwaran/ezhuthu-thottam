@@ -22,8 +22,8 @@ const String privacySummary =
 
 /// The bundled voice is CC BY 4.0, which asks for this credit.
 const String voiceCredit =
-    'Voice: Piper Tamil "Rasa female" voice by tinisoft, trained on the '
-    'AI4Bharat Rasa dataset, licensed CC BY 4.0 '
+    'Voice: Tamil female voice from the Fastspeech2_HS project of the '
+    'Speech Technologies Lab, IIT Madras, licensed CC BY 4.0 '
     '(creativecommons.org/licenses/by/4.0). Clips were made with it and '
     'changed in speed, pitch and loudness.';
 
