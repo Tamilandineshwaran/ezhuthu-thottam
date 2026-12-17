@@ -20,7 +20,8 @@ Requirements: see the "A Aa Poonthottam: product requirements" Claude Doc (writt
 | `lib/logic/` | Progress and garden stages, trace scoring, quiz rounds, the grown-up gate. No Flutter UI code, fully unit tested |
 | `lib/services/` | Saving progress on the device, voice (bundled clips first, the phone's Tamil voice only as backup), Play billing |
 | `lib/ui/` | Screens: home, learn, trace, games (letter quiz, word scramble, fill in the blank), all letters, garden, Kutti's corner, grown-ups |
-| `lib/data/game_words.dart` | Picture words for the word games |
+| `lib/data/game_words.dart` | Words for the word games (about 1,060, with the pool below) |
+| `tool/words/word_pool.txt` | The word games' pool of 1,000+ everyday Tamil words, with English and an emoji where one fits. Written for this app, no outside list copied. Edit here, then run `python3 -I tool/words/build_pool.py`, which checks every word and writes `lib/data/word_pool.dart` and `tool/words/word_pool_review.csv` |
 | `lib/data/kutti_lines.dart` | Kutti's sayings with their meanings, and the rhymes Kutti sings. Only classics free to use; no film dialogues |
 | `lib/data/pet_items.dart` | Kutti's 12 treats, toys and outfits, each named with a Tamil word |
 | `test/` | 83 unit and widget tests, named after the acceptance criteria (AC-1 to AC-17) |

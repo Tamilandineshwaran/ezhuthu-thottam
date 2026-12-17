@@ -56,7 +56,7 @@ class _ScrambleScreenState extends State<ScrambleScreen> {
   void _newRound() {
     if (!mounted) return;
     setState(() {
-      words = pickWords(rng);
+      words = pickWords(rng, where: canScramble);
       index = 0;
       solved = 0;
       answered.clear();
@@ -160,7 +160,9 @@ class _ScrambleScreenState extends State<ScrambleScreen> {
                     onTap: _sayWord,
                   ),
                   Text(
-                    '${p.word.roman} · ${p.word.english}',
+                    p.word.hasPicture
+                        ? '${p.word.roman} · ${p.word.english}'
+                        : p.word.roman,
                     style: text.titleMedium,
                   ),
                   const SizedBox(height: 12),

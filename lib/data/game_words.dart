@@ -1,10 +1,11 @@
-/// Picture words for the word games: the letters' example words, Kutti's
-/// treats and toys, and a few more everyday words children know.
+/// Words for the word games: the letters' example words, Kutti's treats and
+/// toys, a few more picture words, and the big word pool (word_pool.dart).
 library;
 
 import '../logic/tamil_text.dart';
 import 'letters.dart';
 import 'pet_items.dart';
+import 'word_pool.dart';
 
 class GameWord {
   const GameWord(this.tamil, this.roman, this.english, this.picture);
@@ -12,7 +13,11 @@ class GameWord {
   final String tamil;
   final String roman;
   final String english;
+
+  /// An emoji, or empty when the word has no fitting picture.
   final String picture;
+
+  bool get hasPicture => picture.isNotEmpty;
 
   /// The letters of the word, as a child sees them.
   List<String> get letters => splitLetters(tamil);
@@ -62,5 +67,8 @@ final List<GameWord> gameWords = List.unmodifiable(() {
     add(GameWord(i.tamil, i.roman, i.english, i.emoji));
   }
   _extraWords.forEach(add);
+  for (final (tamil, roman, english, picture) in wordPool) {
+    add(GameWord(tamil, roman, english, picture));
+  }
   return out;
 }());
