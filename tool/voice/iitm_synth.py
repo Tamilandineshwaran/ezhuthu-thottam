@@ -48,6 +48,28 @@ def load_vocoder(here, device):
     return gen
 
 
+def teach_single_letters(pre, words, rows):
+    """The project's word parser can't read a one-letter word it hasn't seen
+    (such as ங or ஔ), so work out its sounds from a two-letter form it can
+    read: ஙெ for ங (then e becomes a), and கௌ for ஔ (then k is dropped)."""
+    pre.preprocess("அ", "tamil", "female", words)  # loads the word list
+    known = words["tamil"]
+    for row in rows:
+        text = row["say_this_tamil"]
+        if len(text) != 1 or text in known:
+            continue
+        if text == "ஔ":
+            probe, fix = "கௌ", lambda v: v[1:] if v.startswith("k") else None
+        else:
+            probe, fix = text + "\u0bc6", lambda v: v[:-1] + "a" if v.endswith("e") else None
+        pre.preprocess(probe, "tamil", "female", words)
+        got = known.get(probe)
+        sounds = fix(got) if got else None
+        print(f"taught {text}: {probe} -> {got!r} gives {sounds!r}", flush=True)
+        if sounds:
+            known[text] = sounds
+
+
 def load_model(here, device):
     """The project's Tamil female FastSpeech2 model, as its inference.py loads it."""
     import yaml
@@ -98,6 +120,10 @@ def main():
     os.makedirs(args.out, exist_ok=True)
 
     words = {}  # the project's word-to-phones lists, filled on first use
+    try:
+        teach_single_letters(pre, words, rows)
+    except Exception:
+        traceback.print_exc()
     failed = []
     for n, row in enumerate(rows, 1):
         text = row["say_this_tamil"]
