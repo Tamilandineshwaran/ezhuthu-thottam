@@ -190,7 +190,7 @@ class FeatureGraphic extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: const [
-                Text('அ ஆ பூந்தோட்டம்',
+                Text('தமிழ் எழுத்துகள்',
                     style: TextStyle(fontFamily: 'BalooTamil', fontWeight: FontWeight.w800, fontSize: 56, color: ink)),
                 SizedBox(height: 8),
                 Text('Learn Tamil letters. Grow a garden.',

@@ -1,4 +1,6 @@
-# அ ஆ பூந்தோட்டம் (A Aa Poonthottam)
+# Tamil Alphabets with Kutti (குட்டியுடன் தமிழ் எழுத்துகள்)
+
+Formerly அ ஆ பூந்தோட்டம் (A Aa Poonthottam). The app ID stays `com.dineshwaran.poonthottam`.
 
 A Tamil letter game for children aged 3 to 7, made for families living outside Tamil Nadu.
 Children learn the 247 Tamil letters, trace them with a finger, play short listening and
@@ -8,7 +10,7 @@ laughs when tapped, recites Tamil classics (Aathichoodi, Thirukkural, Bharathiya
 sings traditional rhymes. It works fully offline, has no ads and
 collects no personal data.
 
-Requirements: see the "A Aa Poonthottam: product requirements" Claude Doc.
+Requirements: see the "A Aa Poonthottam: product requirements" Claude Doc (written under the old name).
 
 ## What is in here
 

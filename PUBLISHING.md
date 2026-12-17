@@ -1,4 +1,4 @@
-# Publishing அ ஆ பூந்தோட்டம் (A Aa Poonthottam) on Google Play
+# Publishing Tamil Alphabets with Kutti on Google Play
 
 Everything in the code and the store kit is ready. The steps below are yours, because they
 need your Google account, a payment, your signature on Google's terms, or declarations
@@ -44,7 +44,7 @@ fee, verify your identity and your phone, and accept the developer agreement.
 
 ## 5. Create the app in Play Console
 
-- App name: `A Aa Poonthottam: Tamil ABCs`
+- App name: `Tamil Alphabets with Kutti`
 - Default language: English (you can add Tamil listing text later)
 - App or game: App. Free or paid: Free (subscriptions are added separately).
 - Turn on **Play App Signing** when asked. Google keeps the app signing key; your upload key

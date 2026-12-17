@@ -15,7 +15,7 @@ import 'widgets.dart';
 const String appVersion = '1.0.0';
 
 const String privacySummary =
-    'A Aa Poonthottam collects no personal information. There is no account, '
+    'Tamil Alphabets with Kutti collects no personal information. There is no account, '
     'no ads, no analytics and no tracking. Your child\'s progress is saved only '
     'on this phone and is never sent anywhere. Subscriptions are handled by '
     'Google Play under Google\'s own privacy policy.';
@@ -260,7 +260,7 @@ class _GrownUpArea extends StatelessWidget {
         ]),
         section('About', [
           Text(
-            'A Aa Poonthottam (அ ஆ பூந்தோட்டம்) version $appVersion',
+            'Tamil Alphabets with Kutti (குட்டியுடன் தமிழ் எழுத்துகள்) version $appVersion',
             style: text.bodyMedium,
           ),
           const SizedBox(height: 4),

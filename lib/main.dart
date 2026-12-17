@@ -42,7 +42,7 @@ class PoonthottamApp extends StatelessWidget {
     return AppScope(
       state: state,
       child: MaterialApp(
-        title: 'A Aa Poonthottam',
+        title: 'Tamil Alphabets with Kutti',
         debugShowCheckedModeBanner: false,
         theme: buildTheme(),
         home: const HomeScreen(),

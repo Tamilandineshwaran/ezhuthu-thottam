@@ -1,8 +1,8 @@
-# Privacy policy for A Aa Poonthottam (அ ஆ பூந்தோட்டம்)
+# Privacy policy for Tamil Alphabets with Kutti (குட்டியுடன் தமிழ் எழுத்துகள்)
 
 Last updated: [date you publish]
 
-A Aa Poonthottam is a Tamil alphabet game for young children, published by [your name].
+Tamil Alphabets with Kutti is a Tamil alphabet game for young children, published by [your name].
 
 ## What we collect
 Nothing. The app does not collect, store on any server, or share any personal information
