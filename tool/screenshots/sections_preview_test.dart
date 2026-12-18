@@ -96,13 +96,13 @@ void main() {
   // Frames of a few moving pictures, for a short preview clip.
   for (final (id, english) in [
     ('animals', 'elephant'),
-    ('birds', 'crow'),
+    ('birds', 'peacock'),
     ('animals', 'rabbit'),
-    ('animals', 'fish'),
-    ('vehicles', 'car'),
-    ('fruits', 'mango'),
-    ('animals', 'snake'),
-    ('vegetables', 'carrot'),
+    ('animals', 'whale'),
+    ('vehicles', 'auto rickshaw'),
+    ('fruits', 'custard apple'),
+    ('vegetables', 'brinjal'),
+    ('birds', 'parrot'),
   ]) {
     testWidgets('frames $id $english', (t) async {
       phoneSize(t, size: const Size(1080 / 2.625, 1920 / 2.625));

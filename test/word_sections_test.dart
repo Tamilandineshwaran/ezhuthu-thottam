@@ -277,11 +277,16 @@ void main() {
     final s = section('animals');
     await t.pumpWidget(wrap(makeState(), WordSectionScreen(section: s)));
     await t.pump();
+    // A photo moves inside its frame; an emoji moves as a whole.
     Rect spot() => t.getRect(
-      find.descendant(
-        of: find.byType(AnimatedPicture),
-        matching: find.byType(PictureView),
-      ),
+      find
+          .descendant(
+            of: find.byType(AnimatedPicture),
+            matching: find.byWidgetPredicate(
+              (w) => w is Image || w is PictureView,
+            ),
+          )
+          .first,
     );
     await t.pump(const Duration(milliseconds: 600)); // pop-in done
     final a = spot();

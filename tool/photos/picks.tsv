@@ -1,0 +1,76 @@
+# index	tamil	english	candidate (checked by eye; - = none fits)
+0	யானை	elephant	1
+1	சிங்கம்	lion	1
+2	புலி	tiger	0
+4	நாய்	dog	2
+5	குதிரை	horse	2
+6	முயல்	rabbit	0
+11	ஆடு	goat	2
+15	மீன்	fish	-
+26	புள்ளிமான்	spotted deer	2
+27	குரங்கு	monkey	0
+31	கங்காரு	kangaroo	2
+34	பல்லி	lizard	0
+36	ஓணான்	garden lizard	2
+37	நத்தை	snail	1
+42	யானைக்குட்டி	baby elephant	0
+46	திமிங்கிலம்	whale	0
+47	சுறா	shark	1
+51	கணவாய்	squid	-
+56	கீரி	mongoose	2
+62	வால்	tail	-
+71	மயில்	peacock	2
+72	கிளி	parrot	1
+79	குஞ்சு	chick	2
+83	கழுகு	eagle	0
+84	ஆந்தை	owl	0
+86	பென்குயின்	penguin	0
+88	முட்டை	egg	1
+92	நாரை	stork	1
+94	குயில்	cuckoo	2
+99	காடை	quail	0
+102	மாங்காய்	raw mango	1
+104	ஆப்பிள்	apple	1
+106	திராட்சை	grapes	-
+109	எலுமிச்சை	lemon	0
+113	முலாம்பழம்	melon	1
+114	செர்ரி	cherry	0
+119	பலாப்பழம்	jackfruit	2
+124	நெல்லிக்காய்	gooseberry	2
+126	சீதாப்பழம்	custard apple	2
+129	அத்தி	fig	2
+133	பாதாம்	almond	2
+134	கரும்பு	sugarcane	-
+136	தோல்	skin	0
+137	காய்	unripe fruit	-
+138	கனி	ripe fruit	2
+140	காய்கறி	vegetables	1
+143	பூண்டு	garlic	-
+145	கேரட்	carrot	1
+146	கத்தரி	brinjal	0
+147	பூசணிக்காய்	pumpkin	0
+150	சோளம்	corn	1
+151	மிளகாய்	chilli	0
+152	குடைமிளகாய்	capsicum	1
+157	கோதுமை	wheat	1
+159	முள்ளங்கி	radish	0
+160	பீட்ரூட்	beetroot	1
+163	புடலங்காய்	snake gourd	2
+166	கொத்தமல்லி	coriander	2
+171	வாழைப்பூ	banana flower	-
+176	மிளகு	pepper	1
+179	எள்	sesame	-
+181	பயறு	green gram	0
+186	சுக்கு	dry ginger	-
+196	புழு	worm	-
+200	மின்மினி	firefly	1
+201	தும்பி	dragonfly	0
+202	தேன்கூடு	beehive	2
+205	சக்கரம்	wheel	-
+207	பேருந்து	bus	-
+209	ரயில்	train	0
+211	படகு	boat	1
+212	தோணி	small boat	2
+215	ஆட்டோ	auto rickshaw	1
+220	ஊர்தி	vehicle	2
+221	பயணம்	journey	-
