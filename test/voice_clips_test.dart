@@ -19,18 +19,8 @@ void main() {
     for (final t in sectionOnlyLines()) phraseAsset(t),
   };
 
-  // Letters, the first word for each letter, rhymes and Kutti's lines always
-  // have a clip. The word pool's words get theirs in the next voice run;
-  // until then they use the phone's Tamil voice.
-  final wordPool = <String>{
-    for (final t in gameLines()) phraseAsset(t),
-    for (final t in sectionOnlyLines()) phraseAsset(t),
-  };
-
-  test('every letter, rhyme and Kutti line has a bundled clip', () {
-    final missing = wanted
-        .difference(wordPool)
-        .where((a) => !File('assets/$a').existsSync());
+  test('every spoken line has a bundled clip', () {
+    final missing = wanted.where((a) => !File('assets/$a').existsSync());
     expect(missing, isEmpty);
   });
 

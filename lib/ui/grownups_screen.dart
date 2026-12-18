@@ -35,18 +35,18 @@ const String adFreeOwnedText =
     'Ads are off on this phone. Thank you for supporting the app. Bonus '
     'flowers are now free, up to 3 a day.';
 
-/// The bundled 3D pictures are MIT licensed, which asks for this notice.
+/// Credit for the bundled word photos; each photo's credit is in the licences.
 const String pictureCredit =
     'Photos: Wikimedia Commons contributors, under free licences that '
     'allow this use (CC0, public domain, CC BY, CC BY-SA). Each photo\'s '
     'author and licence are listed with the app\'s licences.';
 
-/// The bundled voice is CC BY 4.0, which asks for this credit.
+/// The bundled voice comes from an Apache 2.0 model, credited here.
 const String voiceCredit =
-    'Voice: Tamil female voice from the Fastspeech2_HS project of the '
-    'Speech Technologies Lab, IIT Madras, licensed CC BY 4.0 '
-    '(creativecommons.org/licenses/by/4.0). Clips were made with it and '
-    'changed in speed, pitch and loudness.';
+    'Voice: "Jaya", a Tamil voice of Indic Parler-TTS by AI4Bharat, '
+    'IIT Madras, licensed Apache 2.0 '
+    '(apache.org/licenses/LICENSE-2.0). Clips were made with it and '
+    'trimmed and evened in loudness.';
 
 /// Tells the grown-up which voice is speaking and why.
 String phoneVoiceNote({required bool hasPhoneVoice, required bool usingPhone}) {
