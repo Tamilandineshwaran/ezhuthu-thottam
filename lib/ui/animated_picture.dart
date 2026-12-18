@@ -21,7 +21,12 @@ class AnimatedPicture extends StatefulWidget {
     required this.color,
     this.size = 150,
     this.fallbackText = '',
+    this.word = '',
   });
+
+  /// The Tamil word. When the app has its real photo, the photo is shown
+  /// with a slow camera move instead of the moving emoji.
+  final String word;
 
   /// An emoji, or empty to show [fallbackText] in a bubble instead.
   final String picture;
@@ -95,8 +100,54 @@ class _AnimatedPictureState extends State<AnimatedPicture>
     super.dispose();
   }
 
+  /// A real photo with a slow, steady camera move that suits the word: it
+  /// follows animals that walk or swim, drifts up with birds, bobs with
+  /// hoppers and swings gently with hanging fruit. The photo always fills
+  /// its frame, and the move loops without a jump.
+  Widget _movingPhoto(BuildContext context, String photo) {
+    final size = widget.size;
+    final still = MediaQuery.disableAnimationsOf(context);
+    final image = Image.asset(
+      photo,
+      fit: BoxFit.cover,
+      width: size,
+      height: size,
+      filterQuality: FilterQuality.medium,
+      gaplessPlayback: true,
+      excludeFromSemantics: true,
+    );
+    return SizedBox(
+      key: const Key('animated-picture'),
+      width: size * 1.5,
+      height: size,
+      child: Center(
+        child: PhotoFrame(
+          size: size,
+          child: AnimatedBuilder(
+            animation: _c,
+            child: image,
+            builder: (context, child) {
+              final m = still
+                  ? const PhotoMove()
+                  : photoMoveFor(widget.motion, _c.value);
+              return Transform.rotate(
+                angle: m.angle,
+                child: Transform.translate(
+                  offset: Offset(m.dx * size, m.dy * size),
+                  child: Transform.scale(scale: m.scale, child: child),
+                ),
+              );
+            },
+          ),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    final photo = photoAsset(widget.word);
+    if (photo != null) return _movingPhoto(context, photo);
     final size = widget.size;
     final hasPicture = widget.picture.isNotEmpty;
     final motion = widget.motion;
@@ -544,4 +595,73 @@ class _StagePainter extends CustomPainter {
   @override
   bool shouldRepaint(_StagePainter old) =>
       old.t != t || old.color != color || old.bubbles != bubbles;
+}
+
+/// Where the camera is on a photo at one moment: how far it has zoomed in,
+/// how far it has moved (as a share of the photo's width) and how far it
+/// has turned.
+class PhotoMove {
+  const PhotoMove({
+    this.scale = photoBaseZoom,
+    this.dx = 0,
+    this.dy = 0,
+    this.angle = 0,
+  });
+
+  final double scale;
+  final double dx;
+  final double dy;
+  final double angle;
+}
+
+/// The photo is always zoomed in at least this much, so moving the camera
+/// never shows the photo's edge.
+const double photoBaseZoom = 1.2;
+
+/// The camera move for a photo of a word that moves like [m], at [t] through
+/// the loop (0 to 1). Every move is made of whole sine waves, so the end of
+/// the loop meets its start.
+PhotoMove photoMoveFor(PictureMotion m, double t) {
+  final a = 2 * pi * t;
+  final breathe = 0.03 * sin(a);
+  switch (m) {
+    case PictureMotion.walk:
+    case PictureMotion.drive:
+    case PictureMotion.swim:
+    case PictureMotion.crawl:
+    case PictureMotion.slither:
+      // Follow it along, side to side, with a slight lift in the middle.
+      return PhotoMove(
+        scale: photoBaseZoom + 0.02 + breathe * 0.5,
+        dx: 0.06 * sin(a),
+        dy: 0.012 * sin(2 * a),
+      );
+    case PictureMotion.fly:
+    case PictureMotion.float:
+      // Drift up and across, as if looking up at it.
+      return PhotoMove(
+        scale: photoBaseZoom + 0.03 + breathe,
+        dx: 0.05 * sin(a),
+        dy: -0.04 * cos(a),
+      );
+    case PictureMotion.hop:
+    case PictureMotion.bounce:
+      // A gentle bob, two little lifts per loop.
+      return PhotoMove(
+        scale: photoBaseZoom + 0.02 + breathe * 0.5,
+        dy: 0.015 - 0.03 * (1 - cos(2 * a)) / 2,
+        dx: 0.02 * sin(a),
+      );
+    case PictureMotion.hang:
+    case PictureMotion.sway:
+      // Swing a little, like a fruit on its stalk.
+      return PhotoMove(
+        scale: photoBaseZoom + 0.04,
+        angle: 0.03 * sin(a),
+        dx: 0.02 * sin(a),
+      );
+    case PictureMotion.pulse:
+      // Slowly come closer and back.
+      return PhotoMove(scale: photoBaseZoom + 0.05 + 0.05 * sin(a));
+  }
 }

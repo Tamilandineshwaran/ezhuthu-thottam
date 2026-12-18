@@ -9,7 +9,6 @@ Run from the repo root: python3 -I tool/words/build_pool.py
 """
 
 import csv
-import os
 import sys
 
 SRC = "tool/words/word_pool.txt"
@@ -124,10 +123,7 @@ def main():
             if tamil in seen:
                 problems.append(f"line {n}: {tamil} is listed twice")
                 continue
-            if "\u200d" in emoji and not os.path.exists(os.path.join(
-                    "assets", "pictures",
-                    "-".join("%x" % ord(c) for c in emoji if c != "\ufe0f") + ".webp")):
-                # The emoji font can't join emoji; a bundled 3D picture can.
+            if "\u200d" in emoji:
                 problems.append(f"line {n}: {tamil} emoji joins several emoji")
                 continue
             seen.add(tamil)

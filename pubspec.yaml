@@ -65,7 +65,7 @@ flutter:
     - assets/audio/rhymes/
     - assets/audio/phrases/
     - assets/audio/kutti/
-    - assets/pictures/
+    - assets/photos/
 
   fonts:
     - family: Baloo

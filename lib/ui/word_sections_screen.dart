@@ -224,6 +224,7 @@ class _WordSectionScreenState extends State<WordSectionScreen> {
                 children: [
                   AnimatedPicture(
                     picture: w.picture,
+                    word: w.tamil,
                     motion: motionFor(w, s),
                     color: s.color,
                     size: (MediaQuery.sizeOf(context).shortestSide * 0.48)

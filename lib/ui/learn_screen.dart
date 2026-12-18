@@ -144,7 +144,7 @@ class _LearnScreenState extends State<LearnScreen> {
                 padding: const EdgeInsets.all(8),
                 child: Column(
                   children: [
-                    PictureView(word.picture, size: 74),
+                    PictureView(word.picture, word: word.tamil, size: 74),
                     FittedBox(child: Text(word.tamil, style: glyphStyle(40))),
                     Text(
                       '${word.roman} · ${word.meaning}',

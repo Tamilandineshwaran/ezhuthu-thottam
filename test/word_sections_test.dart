@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'dart:math';
 
+import 'package:poonthottam/data/word_photos.dart';
 import 'package:poonthottam/data/word_sections.dart';
 import 'package:poonthottam/ui/animated_picture.dart';
 import 'package:poonthottam/ui/home_screen.dart';
@@ -26,31 +27,50 @@ void stillPictures(WidgetTester t) {
 
 void main() {
   group('pictures', () {
-    test('the crow has a crow, not a sparrow', () {
-      final birds = section('birds');
-      final crow = birds.words.firstWhere((w) => w.english == 'crow');
-      final sparrow = birds.words.firstWhere((w) => w.english == 'sparrow');
-      expect(crow.picture, '🐦\u200d⬛');
-      expect(crow.picture, isNot(sparrow.picture));
-      expect(pictureAsset(crow.picture), isNotNull);
+    test('every bundled photo is on disk, for a real word, with a credit', () {
+      final words = {
+        for (final s in wordSections)
+          for (final w in s.words) w.tamil,
+      };
+      for (final e in wordPhotos.entries) {
+        expect(words, contains(e.key), reason: 'photo for unknown word');
+        final asset = photoAsset(e.key)!;
+        expect(File(asset).existsSync(), isTrue, reason: asset);
+        expect(e.value.artist.trim(), isNotEmpty, reason: e.key);
+        expect(
+          e.value.license,
+          matches(RegExp(r'^(CC0|Public domain|PD.*|CC BY(-SA)? [0-9.]+.*)$')),
+          reason: '${e.key}: ${e.value.license}',
+        );
+        expect(e.value.license, isNot(contains('NC')));
+        expect(e.value.license, isNot(contains('ND')));
+        expect(e.value.source, startsWith('https://commons.wikimedia.org/'));
+      }
+      // Every photo file is used, so the app carries no extra weight.
+      final files = Directory('assets/photos')
+          .listSync()
+          .whereType<File>()
+          .map((f) => f.uri.pathSegments.last)
+          .where((n) => n.endsWith('.webp'))
+          .toSet();
+      expect(files, {for (final p in wordPhotos.values) '${p.file}.webp'});
     });
 
-    test('every section picture has a bundled 3D picture on disk', () {
-      final missing = <String>{};
-      for (final s in wordSections) {
-        for (final p in [s.icon, for (final w in s.words) w.picture]) {
-          if (p.isEmpty) continue;
-          final asset = pictureAsset(p);
-          if (asset == null) {
-            missing.add(p);
-          } else {
-            expect(File(asset).existsSync(), isTrue, reason: asset);
-          }
+    test('a photo\'s camera move loops smoothly and never shows its edge', () {
+      for (final m in PictureMotion.values) {
+        final a = photoMoveFor(m, 0), b = photoMoveFor(m, 0.99999);
+        expect((a.dx - b.dx).abs(), lessThan(0.002), reason: '$m');
+        expect((a.dy - b.dy).abs(), lessThan(0.002), reason: '$m');
+        expect((a.scale - b.scale).abs(), lessThan(0.002), reason: '$m');
+        for (var i = 0; i <= 200; i++) {
+          final p = photoMoveFor(m, i / 200);
+          // Zoomed in by s, the photo has (s - 1) / 2 to spare on each side,
+          // less what a small turn takes from the corners.
+          final spare = (p.scale - 1) / 2 - p.angle.abs() * 0.75;
+          expect(p.dx.abs(), lessThan(spare), reason: '$m at $i');
+          expect(p.dy.abs(), lessThan(spare), reason: '$m at $i');
         }
       }
-      // Fluent Emoji has no family picture; the emoji font shows it.
-      expect(missing, {'👪'});
-      expect(File('assets/pictures/CREDITS.txt').existsSync(), isTrue);
     });
 
     test('a walking animal crosses, rests and turns round smoothly', () {

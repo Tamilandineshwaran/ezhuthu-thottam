@@ -205,7 +205,11 @@ class _PlayScreenState extends State<PlayScreen> {
                     borderRadius: BorderRadius.circular(24),
                     child: Padding(
                       padding: const EdgeInsets.all(8),
-                      child: PictureView(q.answer.word!.picture, size: 110),
+                      child: PictureView(
+                        q.answer.word!.picture,
+                        word: q.answer.word!.tamil,
+                        size: 110,
+                      ),
                     ),
                   ),
                 ),

@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app_state.dart';
+import 'data/word_photos.dart';
 import 'services/progress_store.dart';
 import 'services/ad_free.dart';
 import 'services/ads.dart';
@@ -16,11 +17,12 @@ import 'ui/theme.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  // The bundled 3D pictures' MIT licence, shown with the app's licences.
+  // Each bundled photo's author and licence, shown with the app's licences.
   LicenseRegistry.addLicense(() async* {
+    if (wordPhotos.isEmpty) return;
     yield LicenseEntryWithLineBreaks(const [
-      'Fluent Emoji',
-    ], await rootBundle.loadString('assets/pictures/CREDITS.txt'));
+      'Photos from Wikimedia Commons',
+    ], photoCredits());
   });
   final store = ProgressStore(SharedPreferencesAsync());
   final progress = await store.load();

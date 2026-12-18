@@ -37,9 +37,9 @@ const String adFreeOwnedText =
 
 /// The bundled 3D pictures are MIT licensed, which asks for this notice.
 const String pictureCredit =
-    'Pictures: Fluent Emoji by Microsoft, MIT License '
-    '(github.com/microsoft/fluentui-emoji). Copyright (c) Microsoft '
-    'Corporation.';
+    'Photos: Wikimedia Commons contributors, under free licences that '
+    'allow this use (CC0, public domain, CC BY, CC BY-SA). Each photo\'s '
+    'author and licence are listed with the app\'s licences.';
 
 /// The bundled voice is CC BY 4.0, which asks for this credit.
 const String voiceCredit =

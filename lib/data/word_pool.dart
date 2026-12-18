@@ -61,7 +61,7 @@ const List<(String, String, String, String)> wordPool = [
   ('தோகை', 'thoagai', 'peacock\'s tail', ''),
   ('கூண்டு', 'kooNdu', 'cage', ''),
   ('தொழுவம்', 'thozhuvam', 'cow shed', ''),
-  ('காகம்', 'kaagam', 'crow', '🐦‍⬛'),
+  ('காகம்', 'kaagam', 'crow', '🐦'),
   ('குருவி', 'kuruvi', 'sparrow', '🐦'),
   ('புறா', 'puRaa', 'pigeon', '🕊️'),
   ('கோழி', 'koazhi', 'hen', '🐔'),
