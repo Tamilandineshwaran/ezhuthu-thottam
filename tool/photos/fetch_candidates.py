@@ -133,7 +133,7 @@ def main():
     for i, r in enumerate(rows):
         r["index"] = i
         prev = done.get(r["tamil"])
-        if prev and prev.get("index") == i:
+        if prev and prev.get("index") == i and prev.get("query") == r["query"]:
             r["candidates"] = prev["candidates"]
             continue
         titles = search(r["query"], 'incategory:"Quality images"')
@@ -155,6 +155,38 @@ def main():
     json.dump(rows, open(os.path.join(OUT, "meta.json"), "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
     sheets(rows)
+    picked(rows)
+
+
+def picked(rows):
+    """Fetch the photos chosen by eye (tool/photos/picks.tsv) at a size fit
+    for the app, as picked/NNN.jpg."""
+    if not os.path.exists("tool/photos/picks.tsv"):
+        return
+    os.makedirs(os.path.join(OUT, "picked"), exist_ok=True)
+    for line in open("tool/photos/picks.tsv", encoding="utf-8"):
+        if line.startswith("#") or not line.strip():
+            continue
+        idx, tamil, _english, pick = line.rstrip("\n").split("\t")[:4]
+        r = rows[int(idx)]
+        if pick == "-" or r["tamil"] != tamil or int(pick) >= len(r["candidates"]):
+            continue
+        c = r["candidates"][int(pick)]
+        path = os.path.join(OUT, "picked", f"{int(idx):03d}.jpg")
+        if os.path.exists(path) and open(path + ".src").read() == c["title"]:
+            continue
+        url = re.sub(r"/\d+px-", "/960px-", c["thumb"])
+        try:
+            with open(path, "wb") as f:
+                f.write(fetch(url, timeout=60))
+            im = Image.open(path).convert("RGB")
+            im.save(path, "JPEG", quality=90)
+            open(path + ".src", "w").write(c["title"])
+        except Exception as e:  # noqa: BLE001
+            print("picked failed", c["title"], e, file=sys.stderr)
+            if os.path.exists(path):
+                os.remove(path)
+        time.sleep(1)
 
 
 def sheets(rows, per=12, cell=220):

@@ -14,7 +14,7 @@
 எலி	rat	animals	brown rat
 ஒட்டகம்	camel	animals	dromedary camel India
 ஓநாய்	wolf	animals	grey wolf
-மீன்	fish	animals	fish aquarium
+மீன்	fish	animals	goldfish swimming
 பசு	cow	animals	zebu cow India
 மாடு	cattle	animals	Indian cattle zebu
 காளை	bull	animals	zebu bull
@@ -50,7 +50,7 @@
 டால்பின்	dolphin	animals	bottlenose dolphin
 நண்டு	crab	animals	crab
 இறால்	prawn	animals	prawn shrimp
-கணவாய்	squid	animals	squid
+கணவாய்	squid	animals	squid swimming underwater
 சிப்பி	oyster shell	animals	oyster shell
 நீர்நாய்	otter	animals	smooth-coated otter
 டைனோசர்	dinosaur	animals	dinosaur sculpture
@@ -105,7 +105,7 @@
 வாழைப்பழம்	banana	fruits	banana fruit bunch
 ஆப்பிள்	apple	fruits	red apple fruit
 ஆரஞ்சு	orange	fruits	orange fruit
-திராட்சை	grapes	fruits	grapes bunch
+திராட்சை	grapes	fruits	bunch of green grapes fruit
 அன்னாசி	pineapple	fruits	pineapple fruit
 தர்பூசணி	watermelon	fruits	watermelon slice
 எலுமிச்சை	lemon	fruits	lemon fruit
@@ -133,16 +133,16 @@
 நுங்கு	palm fruit	fruits	Borassus flabellifer fruit
 முந்திரி	cashew	fruits	cashew nuts
 பாதாம்	almond	fruits	almonds
-கரும்பு	sugarcane	fruits	sugarcane stalks
+கரும்பு	sugarcane	fruits	sugarcane stalks harvested
 கொட்டை	nut	fruits	mixed nuts
 தோல்	skin	fruits	banana peel
-காய்	unripe fruit	fruits	unripe green bananas
+காய்	unripe fruit	fruits	unripe green mangoes on tree
 கனி	ripe fruit	fruits	ripe mangoes
 தக்காளி	tomato	vegetables	tomato
 காய்கறி	vegetables	vegetables	vegetables market India
 கிழங்கு	root vegetable	vegetables	root vegetables
 வெங்காயம்	onion	vegetables	onion
-பூண்டு	garlic	vegetables	garlic
+பூண்டு	garlic	vegetables	garlic bulbs
 இஞ்சி	ginger	vegetables	ginger root
 கேரட்	carrot	vegetables	carrots
 கத்தரி	brinjal	vegetables	brinjal eggplant
@@ -170,7 +170,7 @@
 புதினா	mint	vegetables	mint leaves
 முருங்கை	drumstick	vegetables	Moringa drumsticks
 வாழைக்காய்	raw banana	vegetables	raw green plantain
-வாழைப்பூ	banana flower	vegetables	banana flower
+வாழைப்பூ	banana flower	vegetables	banana blossom inflorescence
 வாழைத்தண்டு	banana stem	vegetables	banana stem
 சுண்டைக்காய்	turkey berry	vegetables	Solanum torvum
 கோவைக்காய்	ivy gourd	vegetables	Coccinia grandis fruits
@@ -178,14 +178,14 @@
 மிளகு	pepper	vegetables	black peppercorns
 சீரகம்	cumin	vegetables	cumin seeds
 கடுகு	mustard seeds	vegetables	mustard seeds
-எள்	sesame	vegetables	sesame seeds
+எள்	sesame	vegetables	sesame seeds closeup
 பருப்பு	lentils	vegetables	lentils
 பயறு	green gram	vegetables	mung beans
 உளுந்து	black gram	vegetables	black gram urad
 கொள்ளு	horse gram	vegetables	horse gram
 ராகி	ragi	vegetables	finger millet grains
 கம்பு	pearl millet	vegetables	pearl millet grains
-சுக்கு	dry ginger	vegetables	dried ginger
+சுக்கு	dry ginger	vegetables	dried ginger rhizome
 புளி	tamarind	vegetables	tamarind pods
 பூச்சி	insect	small creatures	ladybird
 தேள்	scorpion	small creatures	scorpion
@@ -195,7 +195,7 @@
 சிலந்தி	spider	small creatures	garden spider
 வண்டு	beetle	small creatures	beetle
 வெட்டுக்கிளி	grasshopper	small creatures	grasshopper
-புழு	worm	small creatures	worm
+புழு	worm	small creatures	earthworm on soil
 மண்புழு	earthworm	small creatures	earthworm
 தேன்	honey	small creatures	honey jar
 சிலந்திவலை	spider web	small creatures	spider web dew
@@ -204,9 +204,9 @@
 தேன்கூடு	beehive	small creatures	honeycomb bees
 கார்	car	vehicles	car
 கப்பல்	ship	vehicles	cargo ship
-சக்கரம்	wheel	vehicles	wheel
+சக்கரம்	wheel	vehicles	bullock cart wooden wheel
 மிதிவண்டி	bicycle	vehicles	bicycle
-பேருந்து	bus	vehicles	bus India
+பேருந்து	bus	vehicles	TNSTC bus Tamil Nadu
 தொடர்வண்டி	train	vehicles	Indian Railways train
 ரயில்	train	vehicles	Indian Railways train
 விமானம்	aeroplane	vehicles	airliner
@@ -220,4 +220,4 @@
 மாட்டுவண்டி	bullock cart	vehicles	bullock cart
 கட்டுமரம்	catamaran	vehicles	catamaran fishing boat India
 ஊர்தி	vehicle	vehicles	traffic vehicles road
-பயணம்	journey	vehicles	road trip highway
+பயணம்	journey	vehicles	Indian railways train journey window
