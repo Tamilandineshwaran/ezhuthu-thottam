@@ -97,12 +97,6 @@ const Map<String, WordPhoto> wordPhotos = {
     'CC BY-SA 2.0',
     'https://commons.wikimedia.org/wiki/File:Les_z%C3%A9bus_du_lagon_-_7.jpg',
   ),
-  'காளை': WordPhoto(
-    '018_bull',
-    'Herdaisymione',
-    'CC BY-SA 4.0',
-    'https://commons.wikimedia.org/wiki/File:Local_Malvi-type_zebu_bull_-_02.jpg',
-  ),
   'எருது': WordPhoto(
     '020_ox',
     'Marcin Białek',
