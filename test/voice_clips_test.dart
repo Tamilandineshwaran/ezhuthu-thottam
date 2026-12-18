@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:poonthottam/data/letters.dart';
 import 'package:poonthottam/data/kutti_lines.dart';
 import 'package:poonthottam/data/voice_lines.dart';
+import 'package:poonthottam/data/word_pool.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Every line the app can say has a clip bundled in the app, so it never
@@ -18,9 +19,22 @@ void main() {
     for (final t in gameLines()) phraseAsset(t),
   };
 
+  // Words added from the word pool on Dec 18 2026 wait for the new Tamil
+  // voice; until their clips are made, the phone's own voice reads them.
+  final waitingForVoice = {for (final w in wordPool) phraseAsset(w.$1)};
+
   test('every spoken line has a bundled clip', () {
-    final missing = wanted.where((a) => !File('assets/$a').existsSync());
+    final missing = wanted.where(
+      (a) => !File('assets/$a').existsSync() && !waitingForVoice.contains(a),
+    );
     expect(missing, isEmpty);
+  });
+
+  test('only new word-pool words still wait for their clips', () {
+    final waiting = wanted
+        .where((a) => !File('assets/$a').existsSync())
+        .toSet();
+    expect(waiting.difference(waitingForVoice), isEmpty);
   });
 
   test('the clip list matches what the app says', () {
