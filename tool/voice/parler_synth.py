@@ -150,8 +150,8 @@ def main():
                         input_ids=d.input_ids, attention_mask=d.attention_mask,
                         prompt_input_ids=p.input_ids, prompt_attention_mask=p.attention_mask,
                     )
-                raw = audio.cpu().numpy().squeeze().astype(np.float32)
-                if raw.size == 0:
+                raw = np.atleast_1d(audio.cpu().numpy().squeeze()).astype(np.float32)
+                if raw.size < src_rate // 10:  # nothing or a click: speak again
                     continue
                 cut = pick_letter(raw, src_rate) if letter else trim(raw, src_rate)
                 secs = len(cut) / src_rate

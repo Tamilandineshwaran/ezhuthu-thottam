@@ -11,9 +11,9 @@ on:
         options: [parler, indicf5, iitm, piper]
         default: parler
       mode:
-        description: "Parler or IndicF5: 10 samples to listen to, or every clip"
+        description: "Parler or IndicF5: 10 samples to listen to, or every clip. Parler finish: reuse a run's recordings, speak only the missing lines, make the clips"
         type: choice
-        options: [samples, all]
+        options: [samples, all, finish]
         default: samples
       limit:
         description: "IIT Madras: speak only the first N lines (0 for all)"
@@ -23,9 +23,13 @@ on:
         type: choice
         options: [Jaya, Kavitha]
         default: Jaya
+      from_run:
+        description: "Parler finish: the id of the 'all' run whose recordings to reuse"
+        default: ''
 
 permissions:
   contents: write
+  actions: read
 
 env:
   # Rows of tool/audio_manifest.csv for the Parler samples: three letters, two
@@ -235,6 +239,7 @@ jobs:
       - name: Speak this shard's lines
         run: python tool/voice/parler_synth.py --out /tmp/raw --shard ${{ matrix.shard }} --shards 16 --speaker "${{ inputs.speaker }}"
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: raw-${{ matrix.shard }}
           path: /tmp/raw
@@ -270,6 +275,66 @@ jobs:
           git checkout -B voice-clips
           git add assets/audio tool/voice/report.csv tool/voice/model_revision.txt
           git commit -m "Make bundled Tamil voice clips with Indic Parler-TTS"
+          git push -f origin voice-clips
+
+  parler-finish:
+    if: inputs.voice == 'parler' && inputs.mode == 'finish'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 240
+    env:
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check a run id was given
+        run: |
+          if [ -z "${{ inputs.from_run }}" ]; then echo "::error::Give from_run, the id of the 'all' run"; exit 1; fi
+      - name: Install ffmpeg
+        run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: raw-*
+          path: /tmp/raw
+          merge-multiple: true
+          run-id: ${{ inputs.from_run }}
+          github-token: ${{ github.token }}
+      - name: Find the lines with no recording
+        id: missing
+        run: |
+          rows=$(python3 -c "
+          import csv, os
+          rows = list(csv.DictReader(open('tool/audio_manifest.csv', encoding='utf-8')))
+          print(','.join(str(n) for n in range(1, len(rows) + 1) if not os.path.exists(f'/tmp/raw/{n}.wav')))
+          ")
+          echo "$(ls /tmp/raw | wc -l) recordings found; missing rows: ${rows:-none}"
+          echo "rows=$rows" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-python@v5
+        if: steps.missing.outputs.rows != ''
+        with:
+          python-version: '3.11'
+      - name: Install Parler-TTS
+        if: steps.missing.outputs.rows != ''
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install "torch==2.11.*" "torchaudio==2.11.*" --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install git+https://github.com/huggingface/parler-tts.git soundfile scipy "sentencepiece==0.2.0"
+      - name: Speak the missing lines
+        if: steps.missing.outputs.rows != ''
+        run: python tool/voice/parler_synth.py --out /tmp/raw --rows "${{ steps.missing.outputs.rows }}" --speaker "${{ inputs.speaker }}" || true
+      - name: Record the model revision
+        run: |
+          curl -fsS -H "Authorization: Bearer $HF_TOKEN" \
+            https://huggingface.co/api/models/ai4bharat/indic-parler-tts \
+            | python3 -c "import json,sys; d=json.load(sys.stdin); print('ai4bharat/indic-parler-tts revision', d['sha'])" \
+            | tee tool/voice/model_revision.txt
+      - name: Make the clips
+        run: python3 tool/voice/make_clips.py --raw-dir /tmp/raw --keep-pitch
+      - name: Push to the voice-clips branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B voice-clips
+          git add assets/audio tool/voice/report.csv tool/voice/model_revision.txt
+          git commit -m "Make bundled Tamil voice clips with Indic Parler-TTS (${{ inputs.speaker }})"
           git push -f origin voice-clips
 
   indicf5-samples:

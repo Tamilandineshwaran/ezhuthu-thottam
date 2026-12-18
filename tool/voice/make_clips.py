@@ -145,6 +145,7 @@ def main():
 
     report = [("file", "kind", "seconds", "bytes", "suspect")]
     suspect = 0
+    missing = []
     with tempfile.TemporaryDirectory() as tmp:
         for n, row in enumerate(rows, 1):
             kind = row["kind"]
@@ -157,6 +158,12 @@ def main():
                 synth(voice, text, speed, raw)
             else:
                 raw = os.path.join(args.raw_dir, f"{n}.wav")
+                if not os.path.exists(raw):
+                    # A word-game word with no clip is read by the phone's voice;
+                    # any other line must have one, so the run fails below.
+                    missing.append((n, kind, text))
+                    print(f"row {n} has no recording: {text}", flush=True)
+                    continue
             encode(raw, row["file"], pitch)
             secs = duration(row["file"])
             lo, hi = LIMITS[kind]
@@ -172,7 +179,12 @@ def main():
     with open(args.report, "w", newline="", encoding="utf-8") as f:
         csv.writer(f).writerows(report)
     total = sum(int(r[3]) for r in report[1:])
-    print(f"{len(rows)} clips, {total / 1e6:.2f} MB, {suspect} suspect lengths")
+    print(f"{len(report) - 1} clips, {total / 1e6:.2f} MB, {suspect} suspect lengths, "
+          f"{len(missing)} rows with no recording")
+    must_have = [m for m in missing if m[1] != "game"]
+    if must_have:
+        print(f"{len(must_have)} letter, word, Kutti or rhyme rows have no recording")
+        return 1
     return 0
 
 
