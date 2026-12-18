@@ -58,11 +58,11 @@ the Build workflow does the same and attaches the APK to each run.
 
 ## Sound
 
-Every line the app says is a clip bundled in the app (440 clips, about 2.9 MB, mono Ogg Vorbis),
-so it works on phones with no Tamil voice installed. The clips were made with the IIT Madras
-Tamil female voice from the Fastspeech2_HS project (CC BY 4.0, credited in the grown-up area and
-`assets/audio/VOICE_CREDITS.md`). The Voice clips workflow can still make them with the older
-Piper "Rasa female" voice by choosing `piper`.
+Every line the app says, every word of the word games included, is a clip bundled in the app
+(1,459 clips, mono Ogg Vorbis), so it works on phones with no Tamil voice installed. The clips
+were made with "Jaya", a Tamil voice of AI4Bharat's Indic Parler-TTS (Apache 2.0, credited in the
+grown-up area and `assets/audio/VOICE_CREDITS.md`), by the Voice clips workflow with `parler`.
+It can still make them with the older IIT Madras (`iitm`) or Piper "Rasa female" (`piper`) voices.
 When the phone has its own Tamil text-to-speech voice that works offline (installed, not
 online-only), that voice speaks first and the clips are the backup (`lib/services/tamil_voice.dart`
 picks the voice). On a phone without one, the clips speak, and any Tamil voice the phone has only
