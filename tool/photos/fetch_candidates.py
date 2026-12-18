@@ -15,6 +15,7 @@ import os
 import re
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -27,18 +28,34 @@ PER_WORD = 3
 OK_LICENSE = re.compile(r"^(cc0|pd.*|public domain|cc[- ]by(-sa)?[- ][0-9.]+.*)$", re.I)
 
 
-def get(params):
-    params = dict(params, format="json", formatversion="2")
-    url = API + "?" + urllib.parse.urlencode(params)
-    for attempt in range(4):
+def fetch(url, timeout=40):
+    """Fetch url, waiting and trying again when Commons asks us to slow down."""
+    last = None
+    for attempt in range(7):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": UA})
-            with urllib.request.urlopen(req, timeout=40) as r:
-                return json.load(r)
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return r.read()
+        except urllib.error.HTTPError as e:
+            last = e
+            wait = e.headers.get("Retry-After") if e.headers else None
+            delay = int(wait) if wait and wait.isdigit() else 5 * (attempt + 1)
+            print("retry", attempt, e.code, url[:90], file=sys.stderr)
+            time.sleep(min(delay, 60))
         except Exception as e:  # noqa: BLE001
+            last = e
             print("retry", attempt, e, file=sys.stderr)
-            time.sleep(2 + attempt * 3)
-    return {}
+            time.sleep(3 * (attempt + 1))
+    raise RuntimeError(f"gave up: {last}")
+
+
+def get(params):
+    params = dict(params, format="json", formatversion="2")
+    try:
+        return json.loads(fetch(API + "?" + urllib.parse.urlencode(params)))
+    except Exception as e:  # noqa: BLE001
+        print("api failed", e, file=sys.stderr)
+        return {}
 
 
 def search(q, extra=""):
@@ -91,9 +108,8 @@ def info(titles):
 
 
 def download(url, path):
-    req = urllib.request.Request(url, headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=60) as r, open(path, "wb") as f:
-        f.write(r.read())
+    with open(path, "wb") as f:
+        f.write(fetch(url, timeout=60))
     im = Image.open(path).convert("RGB")
     im.thumbnail((480, 480))
     im.save(path, "JPEG", quality=82)
@@ -107,8 +123,19 @@ def main():
             continue
         tamil, english, section, q = line.rstrip("\n").split("\t")
         rows.append({"tamil": tamil, "english": english, "section": section, "query": q})
+    # Keep what an earlier run already found (the workflow puts it in OUT).
+    done = {}
+    old = os.path.join(OUT, "meta.json")
+    if os.path.exists(old):
+        for r in json.load(open(old, encoding="utf-8")):
+            if r.get("candidates"):
+                done[r["tamil"]] = r
     for i, r in enumerate(rows):
         r["index"] = i
+        prev = done.get(r["tamil"])
+        if prev and prev.get("index") == i:
+            r["candidates"] = prev["candidates"]
+            continue
         titles = search(r["query"], 'incategory:"Quality images"')
         titles += [t for t in search(r["query"]) if t not in titles]
         cands = info(titles[:20])[:PER_WORD]
@@ -122,8 +149,9 @@ def main():
                 continue
             c["file"] = f"c/{i:03d}_{k}.jpg"
             r["candidates"].append(c)
+            time.sleep(1)
         print(i, r["english"], len(r["candidates"]), flush=True)
-        time.sleep(0.3)
+        time.sleep(1)
     json.dump(rows, open(os.path.join(OUT, "meta.json"), "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
     sheets(rows)
