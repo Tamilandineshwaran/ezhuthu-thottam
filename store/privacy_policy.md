@@ -17,7 +17,11 @@ with "Reset progress" in the grown-up area, or by uninstalling the app.
 ## Ads
 The app is free and is paid for by ads from Google AdMob. One small banner, labelled "Ad",
 shows at the bottom of the home, games and garden screens. Ads never show while a child is
-learning, tracing, playing a game or in Kutti's corner, and never when the app opens.
+learning, tracing or playing a game, and never when the app opens.
+
+In Kutti's corner a child can choose to watch a short video ad for a bonus flower, up to 3 a
+day. A screen labelled "Ad" asks first. A grown-up
+can turn bonus flowers off in the grown-up area.
 
 Every ad request is marked as coming from a child. This means:
 - ads are never personalised, and there is no remarketing;
@@ -32,6 +36,12 @@ https://policies.google.com/technologies/partner-sites and https://policies.goog
 We do not receive this data and cannot use it to identify anyone.
 
 Ads load only when the phone is online. The rest of the app works offline.
+
+## Removing ads
+A grown-up can turn off every ad with a one-time purchase in the grown-up area. Payment is
+handled entirely by Google Play under Google's terms and privacy policy. The app never sees
+card or payment details; it only learns from Google Play whether the purchase was made, and
+remembers that on the phone.
 
 ## Voice
 Letters and words are spoken from voice clips bundled in the app. If a clip is missing, the

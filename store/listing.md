@@ -44,8 +44,12 @@ MADE FOR LITTLE ONES
 
 FREE, WITH EVERY LETTER OPEN
 All 247 letters are free. The app is paid for by one small, family-safe ad at the bottom of
-the home, games and garden screens. Ads never show during lessons, tracing, games or Kutti's
-corner, and never when the app opens.
+the home, games and garden screens. Ads never show during lessons, tracing or games, and never
+when the app opens. In Kutti's corner your child can choose to watch a short video ad for a
+bonus flower, up to 3 a day, and a grown-up can turn that off.
+
+Prefer no ads? A grown-up can remove them all with one small purchase, and bonus flowers then
+come free.
 
 PRIVACY
 No account, no analytics and no tracking. Progress is saved only on the phone. Ads come from
@@ -80,9 +84,14 @@ our mapping of that list to Play's form; check them against Google's page when y
 • Do you provide a way for users to request that their data be deleted? Your answer. The
   app's own data is erased with "Reset progress"; the ads data is held by Google.
 
+Purchases: the one-time "Remove ads" product goes through Google Play Billing, and the app
+never sees payment details. I couldn't confirm whether Play wants "Purchase history" declared
+for that; check Play's Data safety help when you fill the form.
+
 ## Content rating questionnaire (IARC)
-No violence, no fear, no user-to-user interaction, no purchases of digital goods.
-Ads: yes (family-safe banners). Expected rating: Everyone / PEGI 3.
+No violence, no fear, no user-to-user interaction. Digital purchases: yes (one "Remove ads"
+purchase, in the grown-up area). Ads: yes (family-safe banners and optional rewarded videos).
+Expected rating: Everyone / PEGI 3.
 
 ## Graphics in this folder
 • play_icon_512.png: 512 x 512 app icon

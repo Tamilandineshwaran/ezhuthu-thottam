@@ -7,6 +7,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../app_state.dart';
 import '../data/letters.dart';
 import '../logic/parent_gate.dart';
+import '../services/ad_free.dart';
 import 'theme.dart';
 import 'widgets.dart';
 
@@ -17,14 +18,22 @@ const String privacySummary =
     'tracking. Your child\'s progress is saved only on this phone. The app is free '
     'and shows family-safe ads from Google AdMob. Every ad request is marked as '
     'coming from a child, so ads are never personalised, and the app does not use '
-    'the phone\'s advertising ID.';
+    'the phone\'s advertising ID. The one-time purchase to remove ads is handled '
+    'by Google Play; the app never sees payment details.';
 
 /// Explains the ads to the grown-up.
 const String adsSummary =
     'The app is free, and every letter is open. It is paid for by one small ad '
     'at the bottom of the home, games and garden screens. Ads never show while '
-    'your child learns, traces, plays a game or looks after Kutti, and never '
-    'when the app opens. Ads are for all ages (rated G) and are not personalised.';
+    'your child learns, traces or plays a game, and never when the app opens. '
+    'In Kutti\'s corner your child can also choose to watch a short video ad '
+    'for a bonus flower, up to 3 a day, after a second screen that says it is '
+    'an ad. Ads are for all ages (rated G) and are not personalised.';
+
+/// Shown once the ad-free version is bought.
+const String adFreeOwnedText =
+    'Ads are off on this phone. Thank you for supporting the app. Bonus '
+    'flowers are now free, up to 3 a day.';
 
 /// The bundled voice is CC BY 4.0, which asks for this credit.
 const String voiceCredit =
@@ -227,11 +236,33 @@ class _GrownUpArea extends StatelessWidget {
           ],
         ]),
         section('Ads', [
-          Text(
-            adsSummary,
-            key: const Key('ads-summary'),
-            style: text.bodyMedium,
+          if (app.adsOff)
+            Text(
+              adFreeOwnedText,
+              key: const Key('ad-free-owned'),
+              style: text.bodyMedium,
+            )
+          else ...[
+            Text(
+              adsSummary,
+              key: const Key('ads-summary'),
+              style: text.bodyMedium,
+            ),
+            const SizedBox(height: 12),
+            _AdFreeBuy(adFree: app.adFree),
+          ],
+          const SizedBox(height: 4),
+          TextButton(
+            key: const Key('ad-free-restore'),
+            onPressed: app.adFree.busy ? null : app.adFree.restore,
+            child: const Text('Restore purchase'),
           ),
+          if (app.adFree.note != null)
+            Text(
+              app.adFree.note!,
+              key: const Key('ad-free-note'),
+              style: text.bodySmall,
+            ),
         ]),
         section('Settings', [
           SwitchListTile(
@@ -273,6 +304,19 @@ class _GrownUpArea extends StatelessWidget {
             ),
             value: app.settings.leftHanded,
             onChanged: (v) => app.updateSettings((s) => s.leftHanded = v),
+          ),
+          SwitchListTile(
+            key: const Key('setting-bonus'),
+            contentPadding: EdgeInsets.zero,
+            title: const Text('Bonus flowers'),
+            subtitle: Text(
+              app.adsOff
+                  ? 'Up to 3 free bonus flowers a day in Kutti\'s corner.'
+                  : 'Up to 3 a day in Kutti\'s corner, each after a short '
+                        'video ad your child chooses to watch.',
+            ),
+            value: app.settings.bonusFlowers,
+            onChanged: (v) => app.updateSettings((s) => s.bonusFlowers = v),
           ),
           const SizedBox(height: 8),
           OutlinedButton.icon(
@@ -338,6 +382,36 @@ class _GrownUpArea extends StatelessWidget {
       ),
     );
     if (ok == true) app.resetProgress();
+  }
+}
+
+/// The one-time purchase that turns ads off. Google Play shows the price in
+/// the buyer's own currency.
+class _AdFreeBuy extends StatelessWidget {
+  const _AdFreeBuy({required this.adFree});
+
+  final AdFree adFree;
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    final price = adFree.price;
+    if (adFree.state != StoreState.ready || price == null) {
+      return Text(
+        adFree.state == StoreState.loading
+            ? 'Checking Google Play for the ad-free version...'
+            : 'The ad-free version can be bought when Google Play is '
+                  'reachable.',
+        key: const Key('ad-free-unavailable'),
+        style: text.bodySmall,
+      );
+    }
+    return FilledButton.icon(
+      key: const Key('ad-free-buy'),
+      onPressed: adFree.busy ? null : adFree.buy,
+      icon: const Icon(Icons.block_rounded),
+      label: Text('Remove ads for $price, one time'),
+    );
   }
 }
 

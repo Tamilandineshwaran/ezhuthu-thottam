@@ -101,8 +101,9 @@ Without `key.properties`, the release build is unsigned and Play won't accept it
 ## Before the first upload
 
 - **App ID** `com.dineshwaran.poonthottam` is a placeholder. It can never change once uploaded.
-- **Ads, not purchases**: the app is free with every letter open, paid for by Google AdMob
-  banners. See "Ads" below.
+- **Ads, and one purchase to remove them**: the app is free with every letter open, paid for by
+  Google AdMob banners and optional bonus videos. A one-time `no_ads` product turns them off.
+  See "Ads" below.
 - **Families policy**: target age 3 to 5 and 6 to 8, Ads "yes", Advertising ID "no", Data
   safety as in `store/listing.md`, and the privacy policy from `store/privacy_policy.md`.
 - **Voice**: bundled clips (see Sound). Swap in recorded clips any time.
@@ -114,6 +115,11 @@ The rules are in `lib/services/ads.dart` and checked by `test/ads_test.dart`:
 
 - One banner per screen, only on the home, games list and garden screens (`AdPlace`). Never on
   learning, tracing, the games themselves, Kutti's corner, the letter grid or the grown-up area.
+- Bonus flowers: in Kutti's corner a "+" button offers a bonus flower, up to 3 a day
+  (`Progress.bonusPerDay`). With ads, it shows only when a rewarded video is loaded, and a second
+  screen labelled "Ad · விளம்பரம்" asks before the video plays (`AdMobBonusVideos`). The flower
+  comes only when the video ends. Nothing in the app is withheld or made sad to push the child
+  to watch. A grown-up can turn bonus flowers off in Settings.
 - No ad at launch: ads start the first time the child opens something from home.
 - The banner sits below a line and a gap, labelled "Ad · விளம்பரம்", and its space is kept
   before it loads so nothing jumps under a finger.
@@ -124,8 +130,15 @@ The rules are in `lib/services/ads.dart` and checked by `test/ads_test.dart`:
 IDs: debug builds always show Google's test ads. A release build shows ads only when it is
 built with real IDs, from two repository variables (Settings > Secrets and variables >
 Actions > Variables): `ADMOB_APP_ID` (with `~`) and `ADMOB_BANNER_ID` (with `/`). Without them
-a release build shows no ads at all. Locally: `flutter build appbundle -PadmobAppId=...
+a release build shows no ads at all. Bonus videos use a third variable, `ADMOB_REWARDED_ID`
+(a rewarded ad unit); without it a release build offers no bonus videos. Locally: `flutter build appbundle -PadmobAppId=...
 --dart-define=ADMOB_BANNER_ID=...` (or set `ADMOB_APP_ID` in the environment).
+
+Ad-free: `lib/services/ad_free.dart` sells one Google Play one-time product, `no_ads`, through
+`in_app_purchase`. The grown-up area (behind the maths question) shows "Remove ads for
+<price>, one time" with Google Play's local price, and "Restore purchase". The purchase is kept
+on the phone so ads stay off offline, and checked with Google Play whenever it can be reached.
+Bought, every banner and video goes away and bonus flowers are given free.
 
 ## Fonts
 

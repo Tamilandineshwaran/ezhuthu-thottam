@@ -1,6 +1,7 @@
 import 'package:poonthottam/app_state.dart';
 import 'package:poonthottam/data/letters.dart';
 import 'package:poonthottam/logic/progress.dart';
+import 'package:poonthottam/services/ad_free.dart';
 import 'package:poonthottam/services/ads.dart';
 import 'package:poonthottam/services/entitlement.dart';
 import 'package:poonthottam/services/speech.dart';
@@ -81,17 +82,78 @@ class FixedEntitlement extends ChangeNotifier implements Entitlement {
   }
 }
 
+/// Bonus videos that play at once and finish or not as the test says.
+class FakeBonusVideos extends ChangeNotifier implements BonusVideos {
+  FakeBonusVideos({this.isReady = true, this.finish = true});
+
+  bool isReady;
+  bool finish;
+  int prepared = 0;
+  int plays = 0;
+
+  @override
+  bool get ready => isReady;
+
+  @override
+  void prepare() => prepared++;
+
+  @override
+  Future<bool> play() async {
+    plays++;
+    return finish;
+  }
+}
+
+/// An ad-free purchase the test controls.
+class FakeAdFree extends ChangeNotifier implements AdFree {
+  FakeAdFree({
+    bool owned = false,
+    this.state = StoreState.ready,
+    this.price = '₹149',
+  }) : _owned = owned; // ignore: prefer_initializing_formals
+
+  bool _owned;
+  @override
+  StoreState state;
+  @override
+  String? price;
+  @override
+  bool busy = false;
+  @override
+  String? note;
+  int buys = 0;
+  int restores = 0;
+
+  @override
+  bool get owned => _owned;
+
+  set owned(bool v) {
+    _owned = v;
+    notifyListeners();
+  }
+
+  @override
+  Future<void> buy() async => buys++;
+
+  @override
+  Future<void> restore() async => restores++;
+}
+
 AppState makeState({
   Progress? progress,
   bool unlocked = false,
   RecordingSpeaker? speaker,
   DateTime Function()? now,
   Ads ads = const NoAds(),
+  BonusVideos? bonusVideos,
+  AdFree? adFree,
 }) => AppState(
   progress: progress ?? Progress(),
   speaker: speaker ?? RecordingSpeaker(),
   entitlement: FixedEntitlement(unlocked),
   ads: ads,
+  bonusVideos: bonusVideos,
+  adFree: adFree,
   now: now ?? () => DateTime(2026, 12, 15, 18),
 );
 

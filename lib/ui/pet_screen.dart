@@ -73,6 +73,7 @@ class _PetScreenState extends State<PetScreen> with TickerProviderStateMixin {
       final app = AppScope.read(context);
       setState(() => bubble = app.friend.hello);
       app.speaker.phrase(app.friend.hello, kutti: true);
+      app.prepareBonus();
     });
   }
 
@@ -244,6 +245,28 @@ class _PetScreenState extends State<PetScreen> with TickerProviderStateMixin {
     );
     if (got == true && mounted) {
       _start(KuttiMood.happy, '${item.tamil}! ${KuttiSays.thanks}');
+      app.speaker.effect(Sfx.bloom);
+    }
+  }
+
+  /// A bonus flower. With ads, a second screen marked as an ad asks first,
+  /// so a video never starts from one tap.
+  Future<void> _tapBonus() async {
+    final app = AppScope.read(context);
+    if (app.bonusNeedsVideo) {
+      final watch = await showModalBottomSheet<bool>(
+        context: context,
+        backgroundColor: Palette.panel,
+        showDragHandle: true,
+        builder: (_) => const _BonusSheet(),
+      );
+      if (watch != true || !mounted) return;
+      if (song != null) _stopSong();
+      await app.speaker.stop();
+    }
+    final got = await app.takeBonus();
+    if (got && mounted) {
+      _start(KuttiMood.happy, 'நன்றி! A bonus flower!');
       app.speaker.effect(Sfx.bloom);
     }
   }
@@ -496,9 +519,22 @@ class _PetScreenState extends State<PetScreen> with TickerProviderStateMixin {
 
     return KidScaffold(
       title: friend.name,
-      trailing: FlowerCount(
-        key: const Key('pet-flowers'),
-        count: app.flowersToSpend,
+      trailing: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (app.bonusOffered) ...[
+            RoundIconButton(
+              key: const Key('bonus-flower'),
+              icon: Icons.add_rounded,
+              label: 'Bonus flower',
+              size: 48,
+              background: Palette.marigold,
+              onPressed: _tapBonus,
+            ),
+            const SizedBox(width: 8),
+          ],
+          FlowerCount(key: const Key('pet-flowers'), count: app.flowersToSpend),
+        ],
       ),
       body: Padding(
         padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
@@ -1356,6 +1392,55 @@ class _FriendSheet extends StatelessWidget {
               key: const Key('friend-needs-blooms'),
               style: text.bodyLarge,
               textAlign: TextAlign.center,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Asks before a bonus video, and says plainly that it is an ad.
+class _BonusSheet extends StatelessWidget {
+  const _BonusSheet();
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    return SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              'Ad · விளம்பரம்',
+              key: const Key('bonus-ad-label'),
+              style: text.labelLarge,
+            ),
+            const SizedBox(height: 8),
+            Text(
+              'Watch a short video ad for a bonus flower?',
+              style: text.titleLarge,
+            ),
+            const SizedBox(height: 4),
+            Text(
+              'The flower comes when the video ends.',
+              style: text.bodyMedium,
+            ),
+            const SizedBox(height: 16),
+            FilledButton.icon(
+              key: const Key('bonus-watch'),
+              onPressed: () => Navigator.of(context).pop(true),
+              icon: const Icon(Icons.play_arrow_rounded),
+              label: const Text('Watch video'),
+            ),
+            const SizedBox(height: 8),
+            OutlinedButton(
+              key: const Key('bonus-no'),
+              onPressed: () => Navigator.of(context).pop(false),
+              child: const Text('No, thank you'),
             ),
           ],
         ),

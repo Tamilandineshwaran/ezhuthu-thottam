@@ -10,6 +10,7 @@ class ProgressStore {
 
   static const String key = 'progress_v1';
   static const String unlockedKey = 'full_garden_unlocked';
+  static const String adFreeKey = 'ad_free_owned';
 
   final SharedPreferencesAsync _prefs;
 
@@ -34,4 +35,10 @@ class ProgressStore {
       await _prefs.getBool(unlockedKey) ?? false;
 
   Future<void> saveUnlocked(bool v) => _prefs.setBool(unlockedKey, v);
+
+  /// Whether the grown-up bought the ad-free version. Kept on the phone so
+  /// ads stay off when the phone is offline.
+  Future<bool> loadAdFree() async => await _prefs.getBool(adFreeKey) ?? false;
+
+  Future<void> saveAdFree(bool v) => _prefs.setBool(adFreeKey, v);
 }

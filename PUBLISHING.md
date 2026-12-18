@@ -66,7 +66,8 @@ Answers are drafted in `store/listing.md`.
 - **Content rating:** fill the IARC questionnaire: no violence, no user interaction, no
   gambling. Expected result: Everyone / PEGI 3.
 - **Target audience:** ages 5 and under, and 6 to 8. This puts the app in the Families
-  programme, so it must follow the Families policy (it does: child-safe AdMob ads only, on menu screens).
+  programme, so it must follow the Families policy (it does: child-safe AdMob ads only, banners
+  on menu screens, and bonus videos only when the child chooses one on a screen marked as an ad).
 - **Data safety:** the ads SDK's data, as listed in `store/listing.md`.
 - **Government app / financial features / health:** No.
 
@@ -83,12 +84,25 @@ the 512 px icon, the 1024 x 500 feature graphic and at least two phone screensho
 2. Apps > Add app > Android. If it isn't public on Play yet, answer "No" to "Is the app
    listed on a supported app store?" and link it to the Play listing once it is public.
 3. In the app: Ad units > Add ad unit > Banner, name it "Bottom banner", and create it.
-4. Copy the App ID (`ca-app-pub-...~...`) and the banner's ad unit ID
-   (`ca-app-pub-.../...`) into two GitHub repository variables: `ADMOB_APP_ID` and
-   `ADMOB_BANNER_ID` (Settings > Secrets and variables > Actions > Variables).
+   Then Add ad unit > Rewarded, name it "Bonus flower", reward amount 1, reward item "flower".
+4. Copy the App ID (`ca-app-pub-...~...`) and both ad unit IDs (`ca-app-pub-.../...`) into
+   three GitHub repository variables: `ADMOB_APP_ID`, `ADMOB_BANNER_ID` and
+   `ADMOB_REWARDED_ID` (Settings > Secrets and variables > Actions > Variables).
 5. Run the Release bundle workflow. That bundle shows real ads. Don't tap ads on your own
    phone: AdMob counts that as invalid activity.
 6. Payments (AdMob > Payments) are only needed once earnings reach the payout threshold.
+
+## 8a. Ad-free purchase (Play Console)
+
+1. Play needs a payments profile before it can sell anything (Settings > Payments profile).
+   Setting it up and accepting its terms are yours.
+2. Upload a bundle built from this version first: Play only lets you add products to an app
+   whose uploaded bundle includes Google Play Billing.
+3. Monetize with Play > Products > One-time products > Create: product ID `no_ads` (it must be
+   exactly this), name "Remove ads", description "Turns off every ad. Bonus flowers become
+   free." Price: US$3.99, then set India to ₹149 by hand; Play converts the rest. Activate it.
+4. Add yourself as a licence tester (Settings > License testing) to buy it in the closed test
+   without being charged.
 
 ## 9. Closed test (required for new personal accounts)
 

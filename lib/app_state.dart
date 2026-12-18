@@ -6,6 +6,7 @@ import 'data/friends.dart';
 import 'logic/pet.dart';
 import 'logic/progress.dart';
 import 'services/progress_store.dart';
+import 'services/ad_free.dart';
 import 'services/ads.dart';
 import 'services/entitlement.dart';
 import 'services/speech.dart';
@@ -17,10 +18,16 @@ class AppState extends ChangeNotifier {
     required this.speaker,
     required this.entitlement,
     this.ads = const NoAds(),
+    BonusVideos? bonusVideos,
+    AdFree? adFree,
     this.store,
     DateTime Function()? now,
-  }) : _now = now ?? DateTime.now {
+  }) : bonusVideos = bonusVideos ?? NoBonusVideos(),
+       adFree = adFree ?? AdFreeNotOnSale(),
+       _now = now ?? DateTime.now {
     entitlement.addListener(notifyListeners);
+    this.bonusVideos.addListener(notifyListeners);
+    this.adFree.addListener(notifyListeners);
     _applySettings();
   }
 
@@ -30,6 +37,12 @@ class AppState extends ChangeNotifier {
 
   /// The banner shown at the bottom of a few menu screens.
   final Ads ads;
+
+  /// Short videos the child may choose to watch for a bonus flower.
+  final BonusVideos bonusVideos;
+
+  /// The one-time purchase that turns every ad off.
+  final AdFree adFree;
 
   /// Null in tests that don't need saving.
   final ProgressStore? store;
@@ -86,6 +99,35 @@ class AppState extends ChangeNotifier {
     return r;
   }
 
+  /// True once the grown-up bought the ad-free version.
+  bool get adsOff => adFree.owned;
+
+  /// Bonus flowers left to pick up today.
+  int get bonusLeft => progress.bonusLeft(now);
+
+  /// Whether Kutti's corner offers a bonus flower now. With ads it needs a
+  /// video ready to play; ad-free, the flower is simply given.
+  bool get bonusOffered =>
+      settings.bonusFlowers && bonusLeft > 0 && (adsOff || bonusVideos.ready);
+
+  /// True when taking the bonus means watching a video ad first.
+  bool get bonusNeedsVideo => !adsOff;
+
+  /// Gets a video ready in the background, if one could be offered.
+  void prepareBonus() {
+    if (!adsOff && settings.bonusFlowers && bonusLeft > 0) {
+      bonusVideos.prepare();
+    }
+  }
+
+  /// Gives a bonus flower: after the video plays to the end, or straight
+  /// away in the ad-free version. Returns true when a flower was added.
+  Future<bool> takeBonus() async {
+    if (!settings.bonusFlowers || bonusLeft == 0) return false;
+    if (!adsOff && !await bonusVideos.play()) return false;
+    return _changed(progress.recordBonus(now));
+  }
+
   Friend get friend => friendsById[pet.friend] ?? friends.first;
 
   bool canMeet(Friend f) =>
@@ -140,6 +182,8 @@ class AppState extends ChangeNotifier {
   @override
   void dispose() {
     entitlement.removeListener(notifyListeners);
+    bonusVideos.removeListener(notifyListeners);
+    adFree.removeListener(notifyListeners);
     super.dispose();
   }
 }

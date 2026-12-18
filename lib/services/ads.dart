@@ -13,10 +13,25 @@ enum AdPlace { home, games, garden }
 /// https://developers.google.com/admob/android/test-ads
 const String testAppId = 'ca-app-pub-3940256099942544~3347511713';
 const String testBannerId = 'ca-app-pub-3940256099942544/6300978111';
+const String testRewardedId = 'ca-app-pub-3940256099942544/5224354917';
 
 /// The real banner id from AdMob, passed in when the release bundle is built:
 /// flutter build appbundle --dart-define=ADMOB_BANNER_ID=ca-app-pub-.../...
 const String _bannerIdFromBuild = String.fromEnvironment('ADMOB_BANNER_ID');
+
+/// The real rewarded video id from AdMob, passed in the same way:
+/// --dart-define=ADMOB_REWARDED_ID=ca-app-pub-.../...
+const String _rewardedIdFromBuild = String.fromEnvironment('ADMOB_REWARDED_ID');
+
+/// Picks the rewarded video id, by the same rule as [bannerIdFor].
+String? rewardedIdFor({
+  required bool release,
+  String fromBuild = _rewardedIdFromBuild,
+}) {
+  if (!release) return testRewardedId;
+  if (fromBuild.isEmpty || fromBuild == testRewardedId) return null;
+  return fromBuild;
+}
 
 /// Picks the banner id. Debug and test builds always use Google's test id.
 /// A release build with no real id shows no ads at all, so test ads never
@@ -90,6 +105,94 @@ class AdMobAds implements Ads {
     adUnitId: bannerId,
     ready: ready,
   );
+}
+
+/// A short video the child can choose to watch for a bonus flower in
+/// Kutti's corner. It is never started by the app, only by the child tapping
+/// it and then saying yes on a second screen marked as an ad.
+abstract class BonusVideos implements Listenable {
+  /// True when a video is loaded and can play now.
+  bool get ready;
+
+  /// Loads a video if none is waiting. Safe to call often.
+  void prepare();
+
+  /// Plays the video. Completes with true when it played to the end and the
+  /// child earned the flower.
+  Future<bool> play();
+}
+
+/// No bonus videos. Used in tests and when no rewarded id is set.
+class NoBonusVideos extends ChangeNotifier implements BonusVideos {
+  @override
+  bool get ready => false;
+
+  @override
+  void prepare() {}
+
+  @override
+  Future<bool> play() async => false;
+}
+
+/// AdMob rewarded videos with the same child settings as the banners.
+class AdMobBonusVideos extends ChangeNotifier implements BonusVideos {
+  AdMobBonusVideos(this.adUnitId, this.ads);
+
+  final String adUnitId;
+  final AdMobAds ads;
+  RewardedAd? _ad;
+  bool _loading = false;
+
+  @override
+  bool get ready => _ad != null;
+
+  @override
+  void prepare() {
+    if (_ad != null || _loading) return;
+    _loading = true;
+    // Asks only once the ads SDK has started with the child settings.
+    ads.ready.then((_) {
+      RewardedAd.load(
+        adUnitId: adUnitId,
+        request: childSafeAdRequest,
+        rewardedAdLoadCallback: RewardedAdLoadCallback(
+          onAdLoaded: (ad) {
+            _loading = false;
+            _ad = ad;
+            notifyListeners();
+          },
+          onAdFailedToLoad: (error) {
+            _loading = false;
+            debugPrint('Bonus video did not load: $error');
+          },
+        ),
+      );
+    });
+  }
+
+  @override
+  Future<bool> play() async {
+    final ad = _ad;
+    if (ad == null) return false;
+    _ad = null;
+    notifyListeners();
+    final done = Completer<bool>();
+    var earned = false;
+    ad.fullScreenContentCallback = FullScreenContentCallback(
+      onAdDismissedFullScreenContent: (ad) {
+        ad.dispose();
+        if (!done.isCompleted) done.complete(earned);
+      },
+      onAdFailedToShowFullScreenContent: (ad, error) {
+        ad.dispose();
+        if (!done.isCompleted) done.complete(false);
+      },
+    );
+    await ad.show(onUserEarnedReward: (_, _) => earned = true);
+    final result = await done.future;
+    prepare();
+    return result;
+  }
 }
 
 /// Starts ads the first time a screen is opened on top of the home screen.

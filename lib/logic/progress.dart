@@ -60,6 +60,7 @@ class Settings {
     this.slowVoice = false,
     this.leftHanded = false,
     this.appVoice = false,
+    this.bonusFlowers = true,
   });
 
   bool soundOn;
@@ -70,11 +71,16 @@ class Settings {
   /// voice. Off by default: the phone's voice speaks when it has one.
   bool appVoice;
 
+  /// Lets the child pick up a few bonus flowers a day in Kutti's corner. A
+  /// grown-up can turn this off.
+  bool bonusFlowers;
+
   Map<String, Object?> toJson() => {
     'sound': soundOn,
     'slow': slowVoice,
     'left': leftHanded,
     'appvoice': appVoice,
+    if (!bonusFlowers) 'bonus': false,
   };
 
   static Settings fromJson(Map<String, Object?>? j) => Settings(
@@ -82,6 +88,7 @@ class Settings {
     slowVoice: j?['slow'] == true,
     leftHanded: j?['left'] == true,
     appVoice: j?['appvoice'] == true,
+    bonusFlowers: j?['bonus'] != false,
   );
 }
 
@@ -92,6 +99,9 @@ class Progress {
     Set<String>? practiceDays,
     this.playRounds = 0,
     this.wordWins = 0,
+    this.bonusTotal = 0,
+    this.bonusDay,
+    this.bonusToday = 0,
     Settings? settings,
     PetState? pet,
   }) : letters = letters ?? {},
@@ -102,12 +112,23 @@ class Progress {
   static const int schemaVersion = 1;
   static const int keepDays = 60;
 
+  /// Bonus flowers a child can pick up in one day.
+  static const int bonusPerDay = 3;
+
   final Map<String, LetterProgress> letters;
   final Set<String> practiceDays;
   int playRounds;
 
   /// Words solved in the word games. Each one is a bonus flower for Kutti.
   int wordWins;
+
+  /// Bonus flowers picked up in Kutti's corner, all time.
+  int bonusTotal;
+
+  /// The day [bonusToday] counts, as [dayKey].
+  String? bonusDay;
+  int bonusToday;
+
   final Settings settings;
   final PetState pet;
 
@@ -122,7 +143,7 @@ class Progress {
   /// Flowers grown, plus bonus flowers from word games, not yet spent on
   /// Kutti.
   int get flowersToSpend {
-    final left = totalFlowers + wordWins - pet.spent;
+    final left = totalFlowers + wordWins + bonusTotal - pet.spent;
     return left < 0 ? 0 : left;
   }
 
@@ -173,6 +194,26 @@ class Progress {
     wordWins++;
   }
 
+  /// Bonus flowers the child may still pick up on [now]'s day.
+  int bonusLeft(DateTime now) {
+    final used = bonusDay == dayKey(now) ? bonusToday : 0;
+    final left = bonusPerDay - used;
+    return left < 0 ? 0 : left;
+  }
+
+  /// Adds one bonus flower. Returns false when today's are used up.
+  bool recordBonus(DateTime now) {
+    if (bonusLeft(now) == 0) return false;
+    final today = dayKey(now);
+    if (bonusDay != today) {
+      bonusDay = today;
+      bonusToday = 0;
+    }
+    bonusToday++;
+    bonusTotal++;
+    return true;
+  }
+
   /// The first letter in teaching order that the child may open and has not
   /// bloomed yet, or null when everything open has bloomed.
   Letter? nextLetter({required bool Function(Letter) canOpen}) {
@@ -220,6 +261,9 @@ class Progress {
     practiceDays.clear();
     playRounds = 0;
     wordWins = 0;
+    bonusTotal = 0;
+    bonusDay = null;
+    bonusToday = 0;
     pet.reset();
   }
 
@@ -245,6 +289,9 @@ class Progress {
     'days': practiceDays.toList()..sort(),
     'rounds': playRounds,
     if (wordWins > 0) 'words': wordWins,
+    if (bonusTotal > 0) 'bonus': bonusTotal,
+    if (bonusDay != null && bonusToday > 0)
+      'bonusDay': {'d': bonusDay, 'n': bonusToday},
     'settings': settings.toJson(),
     if (!pet.isEmpty) 'pet': pet.toJson(),
   };
@@ -268,6 +315,10 @@ class Progress {
     final rawDays = j['days'];
     final rawSettings = j['settings'];
     final rawPet = j['pet'];
+    final rawBonusDay = j['bonusDay'];
+    final bonusDay = rawBonusDay is Map && rawBonusDay['d'] is String
+        ? rawBonusDay['d'] as String
+        : null;
     return Progress(
       letters: letters,
       practiceDays: {
@@ -277,6 +328,11 @@ class Progress {
       },
       playRounds: j['rounds'] is int ? j['rounds'] as int : 0,
       wordWins: _int(j['words']),
+      bonusTotal: _int(j['bonus']),
+      bonusDay: bonusDay,
+      bonusToday: bonusDay == null || rawBonusDay is! Map
+          ? 0
+          : _int(rawBonusDay['n']),
       settings: Settings.fromJson(
         rawSettings is Map ? Map<String, Object?>.from(rawSettings) : null,
       ),

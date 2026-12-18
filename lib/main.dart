@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
@@ -5,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app_state.dart';
 import 'services/progress_store.dart';
+import 'services/ad_free.dart';
 import 'services/ads.dart';
 import 'services/entitlement.dart';
 import 'services/speech.dart';
@@ -20,6 +23,14 @@ Future<void> main() async {
   // The app is free and paid for by family-safe ads, so every letter is open.
   final bannerId = bannerIdFor(release: kReleaseMode);
   final ads = bannerId == null ? const NoAds() : AdMobAds(bannerId);
+  final rewardedId = rewardedIdFor(release: kReleaseMode);
+  final BonusVideos bonusVideos = ads is AdMobAds && rewardedId != null
+      ? AdMobBonusVideos(rewardedId, ads)
+      : NoBonusVideos();
+  // A grown-up can buy a version with no ads. The purchase is remembered on
+  // the phone and checked with Google Play in the background.
+  final adFree = PlayAdFree(store);
+  unawaited(adFree.init());
   await SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
   runApp(
     PoonthottamApp(
@@ -28,6 +39,8 @@ Future<void> main() async {
         speaker: speaker,
         entitlement: EverythingOpen(),
         ads: ads,
+        bonusVideos: bonusVideos,
+        adFree: adFree,
         store: store,
       ),
       // Ads start the first time the child opens something, so no ad shows
