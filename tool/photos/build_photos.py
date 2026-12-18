@@ -16,8 +16,8 @@ import sys
 
 from PIL import Image
 
-SIZE = 600
-QUALITY = 70
+SIZE = 512
+QUALITY = 66
 
 
 def dart(s):

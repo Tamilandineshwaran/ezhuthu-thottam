@@ -67,11 +67,23 @@ const Map<String, WordPhoto> wordPhotos = {
     'CC BY-SA 4.0',
     'https://commons.wikimedia.org/wiki/File:077_Sloth_bear_in_Ranthambore_National_Park_Photo_by_Giles_Laurent.jpg',
   ),
+  'ஆமை': WordPhoto(
+    '008_tortoise',
+    'Malaika the jackal researcher',
+    'CC BY-SA 4.0',
+    'https://commons.wikimedia.org/wiki/File:Indian_star_tortoise_(Geochelone_elegans)_in_Gujarat.jpg',
+  ),
   'தவளை': WordPhoto(
     '009_frog',
     'Ganesh Mohan T',
     'CC BY-SA 4.0',
     'https://commons.wikimedia.org/wiki/File:Indian_Bullfrog_01.jpg',
+  ),
+  'அணில்': WordPhoto(
+    '010_squirrel',
+    'Tisha Mukherjee',
+    'CC BY-SA 4.0',
+    'https://commons.wikimedia.org/wiki/File:Indian_palm_squirrel_in_Mukundapur_February_2024_by_Tisha_Mukherjee_03.jpg',
   ),
   'ஆடு': WordPhoto(
     '011_goat',
@@ -97,6 +109,12 @@ const Map<String, WordPhoto> wordPhotos = {
     'CC BY-SA 2.0',
     'https://commons.wikimedia.org/wiki/File:Les_z%C3%A9bus_du_lagon_-_7.jpg',
   ),
+  'எருமை': WordPhoto(
+    '019_buffalo',
+    'Basile Morin',
+    'CC BY-SA 4.0',
+    'https://commons.wikimedia.org/wiki/File:Bubalus_bubalis_(water_buffalo)_calf,_looking_at_the_viewer,_the_feet_in_a_pond,_in_Laos.jpg',
+  ),
   'எருது': WordPhoto(
     '020_ox',
     'Marcin Białek',
@@ -108,6 +126,12 @@ const Map<String, WordPhoto> wordPhotos = {
     'Basile Morin',
     'CC BY-SA 4.0',
     'https://commons.wikimedia.org/wiki/File:Standing_sand_colored_calf_scratching_its_back_with_teeth_in_the_countryside_of_Don_Det_Laos.jpg',
+  ),
+  'கழுதை': WordPhoto(
+    '022_donkey',
+    'LoMit',
+    'CC BY-SA 4.0',
+    'https://commons.wikimedia.org/wiki/File:Donkey_Franio_nearby_Camaldolese_Church.jpg',
   ),
   'சிறுத்தை': WordPhoto(
     '023_leopard',
@@ -162,6 +186,12 @@ const Map<String, WordPhoto> wordPhotos = {
     'Gzen92',
     'CC BY-SA 4.0',
     'https://commons.wikimedia.org/wiki/File:Panda_g%C3%A9ant_(Ailuropoda_melanoleuca)_(1).jpg',
+  ),
+  'பாம்பு': WordPhoto(
+    '033_snake',
+    'Tisha Mukherjee',
+    'CC BY-SA 4.0',
+    'https://commons.wikimedia.org/wiki/File:Oriental_rat_snake_in_Rabindra_Sarobar_April_2024_by_Tisha_Mukherjee_02.jpg',
   ),
   'பல்லி': WordPhoto(
     '034_lizard',
@@ -235,6 +265,12 @@ const Map<String, WordPhoto> wordPhotos = {
     'CC BY-SA 4.0',
     'https://commons.wikimedia.org/wiki/File:Tibur%C3%B3n_azul_(Prionace_glauca),_canal_Fayal-Pico,_islas_Azores,_Portugal,_2020-07-27,_DD_28.jpg',
   ),
+  'டால்பின்': WordPhoto(
+    '048_dolphin',
+    'Giles Laurent',
+    'CC BY-SA 4.0',
+    'https://commons.wikimedia.org/wiki/File:010_Atlantic_bottlenose_dolphin_jumping_at_Pelican_point_Photo_by_Giles_Laurent.jpg',
+  ),
   'நண்டு': WordPhoto(
     '049_crab',
     'Hans Hillewaert',
@@ -301,6 +337,12 @@ const Map<String, WordPhoto> wordPhotos = {
     'CC BY-SA 4.0',
     'https://commons.wikimedia.org/wiki/File:Delleboersterheide_%E2%80%93_Catspoele_Natuurgebied_van_It_Fryske_Gea._Omgeving_van_het_heideveld_034.jpg',
   ),
+  'தந்தம்': WordPhoto(
+    '063_tusk',
+    'nearsjasmine',
+    'CC BY 2.0',
+    'https://commons.wikimedia.org/wiki/File:Elephant_Tusks.jpg',
+  ),
   'கூண்டு': WordPhoto(
     '069_cage',
     'Chris Murray',
@@ -324,6 +366,12 @@ const Map<String, WordPhoto> wordPhotos = {
     'Charles J. Sharp',
     'CC BY-SA 4.0',
     'https://commons.wikimedia.org/wiki/File:Rose-ringed_parakeet_(Psittacula_krameri_borealis)_male_Jaipur_2.jpg',
+  ),
+  'பறவை': WordPhoto(
+    '073_bird',
+    'Rhododendrites',
+    'CC BY-SA 4.0',
+    'https://commons.wikimedia.org/wiki/File:Mourning_dove_perched_(61179).jpg',
   ),
   'குருவி': WordPhoto(
     '075_sparrow',
@@ -451,6 +499,12 @@ const Map<String, WordPhoto> wordPhotos = {
     'CC BY-SA 4.0',
     'https://commons.wikimedia.org/wiki/File:Black_kite_(Milvus_migrans_affinis)_in_flight_Adelaide_River_2.jpg',
   ),
+  'மீன்கொத்தி': WordPhoto(
+    '098_kingfisher',
+    'Andreas Trepte',
+    'CC BY-SA 2.5',
+    'https://commons.wikimedia.org/wiki/File:Common_Kingfisher_Alcedo_atthis.jpg',
+  ),
   'காடை': WordPhoto(
     '099_quail',
     'Tisha Mukherjee',
@@ -487,6 +541,18 @@ const Map<String, WordPhoto> wordPhotos = {
     'Public domain',
     'https://commons.wikimedia.org/wiki/File:Apples_in_basket_2018_G1.jpg',
   ),
+  'ஆரஞ்சு': WordPhoto(
+    '105_orange',
+    'Joe Ravi',
+    'CC BY-SA 3.0',
+    'https://commons.wikimedia.org/wiki/File:Mandarin_Oranges_(Citrus_Reticulata).jpg',
+  ),
+  'அன்னாசி': WordPhoto(
+    '107_pineapple',
+    'Kritzolina',
+    'CC BY-SA 4.0',
+    'https://commons.wikimedia.org/wiki/File:Pineapple_on_the_Arruda_Plantation_in_Ponta_Delgada_04.jpg',
+  ),
   'எலுமிச்சை': WordPhoto(
     '109_lemon',
     'André Karwath aka Aka',
@@ -498,6 +564,12 @@ const Map<String, WordPhoto> wordPhotos = {
     'Ivar Leidus',
     'CC BY-SA 4.0',
     'https://commons.wikimedia.org/wiki/File:Coconuts_-_single_and_cracked_open.jpg',
+  ),
+  'பேரிக்காய்': WordPhoto(
+    '112_pear',
+    'Rhododendrites',
+    'CC BY-SA 4.0',
+    'https://commons.wikimedia.org/wiki/File:D%27anjou_pear.jpg',
   ),
   'முலாம்பழம்': WordPhoto(
     '113_melon',
@@ -511,6 +583,12 @@ const Map<String, WordPhoto> wordPhotos = {
     'CC BY-SA 3.0',
     'https://commons.wikimedia.org/wiki/File:Cherry_Stella444.jpg',
   ),
+  'வேர்க்கடலை': WordPhoto(
+    '115_peanut',
+    'Sanjay Acharya',
+    'CC BY-SA 4.0',
+    'https://commons.wikimedia.org/wiki/File:Roasted_Peanuts_with_shell.jpg',
+  ),
   'பழம்': WordPhoto(
     '118_fruit',
     'Suyash Dwivedi',
@@ -522,6 +600,12 @@ const Map<String, WordPhoto> wordPhotos = {
     'This Photo was taken by Timothy A. Gonsalves. Feel free to use my photos, but please mention me as the author. I would much appreciate if you send me an email tagooty@yahoo.com or write on my talk p',
     'CC BY-SA 4.0',
     'https://commons.wikimedia.org/wiki/File:Jackfruit_Ripe_Tree_Balamuri_Coorg_Feb24_D72_25699.jpg',
+  ),
+  'பலா': WordPhoto(
+    '120_jackfruit_tree',
+    'Mashkawat.ahsan',
+    'CC BY-SA 4.0',
+    'https://commons.wikimedia.org/wiki/File:Jackfruit_Tree_from_Bangladesh3.jpg',
   ),
   'கொய்யா': WordPhoto(
     '121_guava',
@@ -559,6 +643,12 @@ const Map<String, WordPhoto> wordPhotos = {
     'CC BY-SA 4.0',
     'https://commons.wikimedia.org/wiki/File:Annona_squamosa_(_Annonaceae_).jpg',
   ),
+  'பேரீச்சை': WordPhoto(
+    '127_dates',
+    'Ayshamarjana',
+    'CC BY-SA 4.0',
+    'https://commons.wikimedia.org/wiki/File:Dates_2.jpg',
+  ),
   'அத்தி': WordPhoto(
     '129_fig',
     'BenAveling',
@@ -583,11 +673,23 @@ const Map<String, WordPhoto> wordPhotos = {
     'CC BY-SA 3.0',
     'https://commons.wikimedia.org/wiki/File:Mandorle_sgusciate.jpg',
   ),
+  'கொட்டை': WordPhoto(
+    '135_nut',
+    'HaJunkiyada',
+    'CC BY-SA 4.0',
+    'https://commons.wikimedia.org/wiki/File:Liat_Portal_for_Foodie_Disorder_-_Mixed_nuts_and_dried_fruit.jpg',
+  ),
   'தோல்': WordPhoto(
     '136_skin',
     'Priwo',
     'Public domain',
     'https://commons.wikimedia.org/wiki/File:Banane-A-05_cropped.jpg',
+  ),
+  'காய்': WordPhoto(
+    '137_unripe_fruit',
+    'Kod B',
+    'CC BY-SA 4.0',
+    'https://commons.wikimedia.org/wiki/File:View_of_unripe_green_mangoes_on_a_mango_tree_at_Bocabo_-_Dimbokro_01.jpg',
   ),
   'கனி': WordPhoto(
     '138_ripe_fruit',
@@ -606,6 +708,24 @@ const Map<String, WordPhoto> wordPhotos = {
     'pratts',
     'CC BY-SA 2.0',
     'https://commons.wikimedia.org/wiki/File:Little_India_market_vegetables_Singapore.jpg',
+  ),
+  'கிழங்கு': WordPhoto(
+    '141_root_vegetable',
+    'Hubertl',
+    'CC BY-SA 4.0',
+    'https://commons.wikimedia.org/wiki/File:Radieschen_-_Stadtmarkt_Augsburg_Juni_2015_8613.jpg',
+  ),
+  'வெங்காயம்': WordPhoto(
+    '142_onion',
+    'Adoscam',
+    'CC BY-SA 4.0',
+    'https://commons.wikimedia.org/wiki/File:Texture_d%27oignons_dans_un_panier_au_B%C3%A9nin.jpg',
+  ),
+  'பூண்டு': WordPhoto(
+    '143_garlic',
+    'Thamizhpparithi Maari',
+    'CC BY-SA 4.0',
+    'https://commons.wikimedia.org/wiki/File:Garlic_bulbs_of_Salem.jpg',
   ),
   'இஞ்சி': WordPhoto(
     '144_ginger',
@@ -636,6 +756,12 @@ const Map<String, WordPhoto> wordPhotos = {
     'Jason Zhang',
     'CC BY-SA 3.0',
     'https://commons.wikimedia.org/wiki/File:Ryerson_Market_cucumbers_on_sale.jpg',
+  ),
+  'பட்டாணி': WordPhoto(
+    '149_peas',
+    'Steffen Bauer SaatPilot',
+    'CC BY 4.0',
+    'https://commons.wikimedia.org/wiki/File:Pisum_sativum_Early_Onward_(garden_pea),_harvested_pods_(SaatPilot).jpg',
   ),
   'சோளம்': WordPhoto(
     '150_corn',
@@ -697,6 +823,12 @@ const Map<String, WordPhoto> wordPhotos = {
     'CC0',
     'https://commons.wikimedia.org/wiki/File:Okra_in_Margarita_Island.jpg',
   ),
+  'பாகற்காய்': WordPhoto(
+    '162_bitter_gourd',
+    'Fred Hsu (Wikipedia:User:Fred Hsu on en.wikipedia)',
+    'CC BY-SA 3.0',
+    'https://commons.wikimedia.org/wiki/File:Taiwan_2009_Tainan_City_Organic_Farm_Bitter_Gourd_FRD_7956.jpg',
+  ),
   'புடலங்காய்': WordPhoto(
     '163_snake_gourd',
     'Augustus Binu : flickr : Instagram',
@@ -715,11 +847,35 @@ const Map<String, WordPhoto> wordPhotos = {
     'CC BY 4.0',
     'https://commons.wikimedia.org/wiki/File:20260317_Murraya_koenigii_02.jpg',
   ),
+  'புதினா': WordPhoto(
+    '168_mint',
+    'Fernando Losada Rodríguez',
+    'CC BY-SA 4.0',
+    'https://commons.wikimedia.org/wiki/File:Mentha_sp.001_-_A_Pobra_do_Carami%C3%B1al.JPG',
+  ),
   'வாழைக்காய்': WordPhoto(
     '170_raw_banana',
     'Barkave Balusamy',
     'CC BY-SA 4.0',
     'https://commons.wikimedia.org/wiki/File:Plantain_-_raw_banana.jpg',
+  ),
+  'வாழைப்பூ': WordPhoto(
+    '171_banana_flower',
+    'Victorpeter001',
+    'CC BY 4.0',
+    'https://commons.wikimedia.org/wiki/File:Banana_blossom_(Musa_paradisiaca).jpg',
+  ),
+  'வாழைத்தண்டு': WordPhoto(
+    '172_banana_stem',
+    'Habsah Alwi, Juferi Idris, Mohibah Musa, Ku Halim Ku Hamid',
+    'CC BY 4.0',
+    'https://commons.wikimedia.org/wiki/File:Pith-of-banana-stem-after-separated-with-foliage.jpg',
+  ),
+  'மரவள்ளி': WordPhoto(
+    '175_tapioca',
+    'Denis kasozi',
+    'CC BY-SA 4.0',
+    'https://commons.wikimedia.org/wiki/File:Harvested_cassava_roots_06.jpg',
   ),
   'மிளகு': WordPhoto(
     '176_pepper',
@@ -732,6 +888,12 @@ const Map<String, WordPhoto> wordPhotos = {
     'Fumikas Sagisavas',
     'CC0',
     'https://commons.wikimedia.org/wiki/File:Dried_cumin_seeds.jpg',
+  ),
+  'பருப்பு': WordPhoto(
+    '180_lentils',
+    'User:Justinc',
+    'CC BY-SA 2.0',
+    'https://commons.wikimedia.org/wiki/File:3_types_of_lentil.jpg',
   ),
   'பயறு': WordPhoto(
     '181_green_gram',
@@ -757,11 +919,23 @@ const Map<String, WordPhoto> wordPhotos = {
     'CC BY-SA 3.0',
     'https://commons.wikimedia.org/wiki/File:Food_grain_finger_millet.jpg',
   ),
+  'கம்பு': WordPhoto(
+    '185_pearl_millet',
+    'Shikoha Tautiko',
+    'CC BY-SA 4.0',
+    'https://commons.wikimedia.org/wiki/File:Pearl_millet_crops_with_grains_in_the_Northern_part_of_Namibia_2.jpg',
+  ),
   'பூச்சி': WordPhoto(
     '188_insect',
     'Stephan Sprinz',
     'CC BY 4.0',
     'https://commons.wikimedia.org/wiki/File:Siebenpunkt-Marienk%C3%A4fer_(Coccinella_septempunctata)_auf_Bl%C3%BCte_im_FFH-Gebiet_%22Viernheimer_Waldheide_und_angrenzende_Fl%C3%A4chen%22.jpg',
+  ),
+  'தேள்': WordPhoto(
+    '189_scorpion',
+    'Mario Modesto Mata',
+    'CC BY-SA 4.0',
+    'https://commons.wikimedia.org/wiki/File:Buthus_ibericus.jpg',
   ),
   'எறும்பு': WordPhoto(
     '190_ant',
@@ -780,6 +954,30 @@ const Map<String, WordPhoto> wordPhotos = {
     'Alvesgaspar',
     'CC BY-SA 3.0',
     'https://commons.wikimedia.org/wiki/File:Mosquito_2007-2.jpg',
+  ),
+  'சிலந்தி': WordPhoto(
+    '193_spider',
+    'The Cosmonaut',
+    'CC BY-SA 2.5 ca',
+    'https://commons.wikimedia.org/wiki/File:Argiope_aurantia_-_ventral_view.jpg',
+  ),
+  'வண்டு': WordPhoto(
+    '194_beetle',
+    'Chrumps',
+    'CC BY-SA 3.0',
+    'https://commons.wikimedia.org/wiki/File:Cetonia-aurata.jpg',
+  ),
+  'வெட்டுக்கிளி': WordPhoto(
+    '195_grasshopper',
+    'Charles J. Sharp',
+    'CC BY-SA 4.0',
+    'https://commons.wikimedia.org/wiki/File:Siberian_grasshopper_(Gomphocerus_sibiricus)_female.jpg',
+  ),
+  'தேன்': WordPhoto(
+    '198_honey',
+    'Cindy Shebley',
+    'CC BY 2.0',
+    'https://commons.wikimedia.org/wiki/File:Antique_Glass_Honey_Jar_With_Rusted_Metal_Cap_(31009798197).jpg',
   ),
   'சிலந்திவலை': WordPhoto(
     '199_spider_web',
@@ -810,6 +1008,12 @@ const Map<String, WordPhoto> wordPhotos = {
     'Ezarate This is a retouched picture, which means that it has been digitally altered from its original version. Modifications: rebuild from raw fixing light compensation in shadows and lights, W',
     'CC BY-SA 4.0',
     'https://commons.wikimedia.org/wiki/File:AvMalecon-LaHabanaCuba-04735.jpg',
+  ),
+  'கப்பல்': WordPhoto(
+    '204_ship',
+    'Agnes Monkelbaan',
+    'CC BY-SA 4.0',
+    'https://commons.wikimedia.org/wiki/File:Cargo_ship_RUDAN-D,_ENI_-_MMSI,_02324191._15-07-2024._(actm.)_02.jpg',
   ),
   'தொடர்வண்டி': WordPhoto(
     '208_train',
@@ -853,11 +1057,29 @@ const Map<String, WordPhoto> wordPhotos = {
     'CC BY-SA 3.0',
     'https://commons.wikimedia.org/wiki/File:Auto_rickshaw_in_Ahmedabad.jpg',
   ),
+  'உலங்கூர்தி': WordPhoto(
+    '216_helicopter',
+    'Vyacheslav Argenberg',
+    'CC BY 4.0',
+    'https://commons.wikimedia.org/wiki/File:Tengboche,_Helicopter_in_flight,_Mountains_of_Nepal.jpg',
+  ),
+  'வண்டி': WordPhoto(
+    '217_cart',
+    'Matti Blume',
+    'CC BY-SA 4.0',
+    'https://commons.wikimedia.org/wiki/File:Carts,_Sokpoe_(P1090939).jpg',
+  ),
   'மாட்டுவண்டி': WordPhoto(
     '218_bullock_cart',
     'Yann (talk)',
     'CC BY-SA 4.0',
     'https://commons.wikimedia.org/wiki/File:Girl_on_bullock_cart,_Umaria_district,_MP,_India.jpg',
+  ),
+  'கட்டுமரம்': WordPhoto(
+    '219_catamaran',
+    'cincoutprabu',
+    'CC BY-SA 3.0',
+    'https://commons.wikimedia.org/wiki/File:Retro-Style_Catamaran_at_Pulicat-Lake-South-India.jpg',
   ),
   'ஊர்தி': WordPhoto(
     '220_vehicle',
