@@ -1,7 +1,8 @@
 import 'package:poonthottam/app_state.dart';
 import 'package:poonthottam/data/letters.dart';
 import 'package:poonthottam/logic/progress.dart';
-import 'package:poonthottam/services/purchases.dart';
+import 'package:poonthottam/services/ads.dart';
+import 'package:poonthottam/services/entitlement.dart';
 import 'package:poonthottam/services/speech.dart';
 import 'package:poonthottam/ui/theme.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -74,10 +75,12 @@ AppState makeState({
   bool unlocked = false,
   RecordingSpeaker? speaker,
   DateTime Function()? now,
+  Ads ads = const NoAds(),
 }) => AppState(
   progress: progress ?? Progress(),
   speaker: speaker ?? RecordingSpeaker(),
   entitlement: FixedEntitlement(unlocked),
+  ads: ads,
   now: now ?? () => DateTime(2026, 12, 15, 18),
 );
 

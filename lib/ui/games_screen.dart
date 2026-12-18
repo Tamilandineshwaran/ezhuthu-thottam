@@ -1,5 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../services/ads.dart';
+import 'ad_strip.dart';
+
 import 'blank_screen.dart';
 import 'play_screen.dart';
 import 'scramble_screen.dart';
@@ -43,6 +46,7 @@ class GamesScreen extends StatelessWidget {
     ];
     return KidScaffold(
       title: 'விளையாடுவோம்',
+      bottom: const AdStrip(place: AdPlace.games),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
         children: [

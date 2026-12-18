@@ -18,6 +18,11 @@ on:
       limit:
         description: "IIT Madras: speak only the first N lines (0 for all)"
         default: '0'
+      speaker:
+        description: "Parler: which Tamil speaker"
+        type: choice
+        options: [Jaya, Kavitha]
+        default: Jaya
 
 permissions:
   contents: write
@@ -163,8 +168,13 @@ jobs:
       - name: Install Parler-TTS
         run: |
           python -m pip install --upgrade pip
-          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
-          python -m pip install git+https://github.com/huggingface/parler-tts.git soundfile scipy
+          # torch and torchaudio must be a matching CPU pair: a lone torchaudio
+          # looks for CUDA, and torch 2.16 dropped torch.jit.script that the
+          # audio codec still uses, so both stay on 2.11. The audio codec also
+          # holds protobuf at 4.x, which newer sentencepiece can't read.
+          python -m pip install "torch==2.11.*" "torchaudio==2.11.*" --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install git+https://github.com/huggingface/parler-tts.git soundfile scipy "sentencepiece==0.2.0"
+          python -c "import torch, torchaudio; print('torch', torch.__version__, 'torchaudio', torchaudio.__version__)"
           python -m pip freeze | grep -iE "parler|transformers|torch"
       - name: Record the model revision
         run: |
@@ -173,7 +183,7 @@ jobs:
             | python -c "import json,sys; d=json.load(sys.stdin); print('ai4bharat/indic-parler-tts revision', d['sha'])" \
             | tee tool/voice/model_revision.txt
       - name: Speak the sample lines
-        run: python tool/voice/parler_synth.py --out /tmp/raw --rows "$SAMPLE_ROWS"
+        run: python tool/voice/parler_synth.py --out /tmp/raw --rows "$SAMPLE_ROWS" --speaker "${{ inputs.speaker }}"
       - name: Make MP3 samples (play on any phone)
         run: |
           mkdir -p voice-samples
@@ -190,10 +200,10 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -B voice-samples
+          git checkout -B "voice-samples-${{ inputs.speaker }}"
           git add voice-samples tool/voice/model_revision.txt
-          git commit -m "Parler-TTS voice samples"
-          git push -f origin voice-samples
+          git commit -m "Parler-TTS voice samples (${{ inputs.speaker }})"
+          git push -f origin "voice-samples-${{ inputs.speaker }}"
 
   parler-speak:
     if: inputs.voice == 'parler' && inputs.mode == 'all'
@@ -213,10 +223,15 @@ jobs:
       - name: Install Parler-TTS
         run: |
           python -m pip install --upgrade pip
-          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
-          python -m pip install git+https://github.com/huggingface/parler-tts.git soundfile scipy
+          # torch and torchaudio must be a matching CPU pair: a lone torchaudio
+          # looks for CUDA, and torch 2.16 dropped torch.jit.script that the
+          # audio codec still uses, so both stay on 2.11. The audio codec also
+          # holds protobuf at 4.x, which newer sentencepiece can't read.
+          python -m pip install "torch==2.11.*" "torchaudio==2.11.*" --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install git+https://github.com/huggingface/parler-tts.git soundfile scipy "sentencepiece==0.2.0"
+          python -c "import torch, torchaudio; print('torch', torch.__version__, 'torchaudio', torchaudio.__version__)"
       - name: Speak this shard's lines
-        run: python tool/voice/parler_synth.py --out /tmp/raw --shard ${{ matrix.shard }} --shards 8
+        run: python tool/voice/parler_synth.py --out /tmp/raw --shard ${{ matrix.shard }} --shards 8 --speaker "${{ inputs.speaker }}"
       - uses: actions/upload-artifact@v4
         with:
           name: raw-${{ matrix.shard }}

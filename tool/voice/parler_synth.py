@@ -29,16 +29,13 @@ QUALITY = (
     " clear and very close up, and no background noise."
 )
 DESCRIPTION = {
-    "letter": "Jaya speaks slowly and very clearly in a warm, friendly voice,"
-              " like a kind teacher saying one letter to a small child.",
-    "word": "Jaya speaks slowly and clearly in a warm, cheerful voice, like a"
-            " kind teacher reading a word to a small child.",
-    "game": "Jaya speaks slowly and clearly in a warm, cheerful voice, like a"
-            " kind teacher reading a word to a small child.",
-    "kutti": "Jaya speaks at a moderate pace in a bright, playful and very"
-             " expressive voice, happy and full of warmth, talking to a small child.",
-    "sung": "Jaya speaks slowly in a sing-song, very expressive and cheerful"
-            " voice, reciting a children's rhyme with a gentle rhythm.",
+    "letter": "Jaya speaks slowly and very clearly in a bold, bright and"
+              " cheerful voice, saying one letter with energy to a small child.",
+    "word": "Jaya speaks slowly and clearly in a bold, bright, cheerful and very expressive voice, like a happy kindergarten teacher reading a word to her class.",
+    "game": "Jaya speaks slowly and clearly in a bold, bright, cheerful and very expressive voice, like a happy kindergarten teacher reading a word to her class.",
+    "kutti": "Jaya speaks slowly in a bold, bright, cheerful and very expressive voice, like a happy kindergarten teacher talking to her class of small children.",
+    "sung": "Jaya speaks slowly in a sing-song, bold, bright and cheerful voice,"
+            " like a happy kindergarten teacher singing a rhyme with her class.",
 }
 
 
@@ -46,6 +43,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--manifest", default="tool/audio_manifest.csv")
     ap.add_argument("--out", required=True)
+    ap.add_argument("--speaker", default="Jaya", help="Jaya or Kavitha, the Tamil speakers")
     ap.add_argument("--rows", default="", help="only these row numbers, comma separated")
     ap.add_argument("--shard", type=int, default=0)
     ap.add_argument("--shards", type=int, default=1)
@@ -80,7 +78,7 @@ def main():
         kind = row["kind"]
         try:
             torch.manual_seed(n)  # same line, same take
-            d = desc_tok(DESCRIPTION[kind] + QUALITY, return_tensors="pt")
+            d = desc_tok(DESCRIPTION[kind].replace("Jaya", args.speaker, 1) + QUALITY, return_tensors="pt")
             p = tok(text, return_tensors="pt")
             with torch.inference_mode():
                 audio = model.generate(

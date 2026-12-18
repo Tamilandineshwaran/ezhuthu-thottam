@@ -49,3 +49,4 @@ app.*.map.json
 
 # Screenshot renders (copies live in store/)
 /tool/screenshots/out/
+/tool/stroke_guide/out/

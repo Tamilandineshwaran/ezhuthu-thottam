@@ -46,7 +46,7 @@ fee, verify your identity and your phone, and accept the developer agreement.
 
 - App name: `Tamil Alphabets with Kutti`
 - Default language: English (you can add Tamil listing text later)
-- App or game: App. Free or paid: Free (subscriptions are added separately).
+- App or game: App. Free or paid: Free (the app shows family-safe ads).
 - Turn on **Play App Signing** when asked. Google keeps the app signing key; your upload key
   from step 1 only proves uploads are yours.
 
@@ -59,14 +59,15 @@ Answers are drafted in `store/listing.md`.
 
 - **Privacy policy:** host `store/privacy_policy.md` on a public page (for example a Google
   Site or a public GitHub Gist), fill in your name, contact email and date, and paste the URL.
-- **Ads:** No.
+- **Ads:** Yes, my app contains ads.
+- **Advertising ID:** No (the app removes the AD_ID permission).
 - **App access:** All functionality available without special access (the grown-up area is a
   simple maths question; give reviewers the hint "answer the multiplication").
 - **Content rating:** fill the IARC questionnaire: no violence, no user interaction, no
   gambling. Expected result: Everyone / PEGI 3.
 - **Target audience:** ages 5 and under, and 6 to 8. This puts the app in the Families
-  programme, so it must follow the Families policy (it does: no ads, no data collected).
-- **Data safety:** No data collected, no data shared.
+  programme, so it must follow the Families policy (it does: child-safe AdMob ads only, on menu screens).
+- **Data safety:** the ads SDK's data, as listed in `store/listing.md`.
 - **Government app / financial features / health:** No.
 
 ## 7. Store listing
@@ -75,11 +76,19 @@ Copy the short and full descriptions from `store/listing.md`, and upload from `s
 the 512 px icon, the 1024 x 500 feature graphic and at least two phone screenshots
 (`store/screenshots/`). Category: Education.
 
-## 8. Subscriptions (optional at launch)
+## 8. Ads (AdMob)
 
-Monetize > Subscriptions: create `full_garden_monthly` and `full_garden_yearly`, set prices,
-and activate them. Until they exist the app works with the 43 free letters and the grown-up
-area shows "Plans are not set up yet." You'll also need a payments profile for this.
+1. At admob.google.com, sign in with the Google account that owns the Play developer account
+   and create the AdMob account (accepting AdMob's terms is yours).
+2. Apps > Add app > Android. If it isn't public on Play yet, answer "No" to "Is the app
+   listed on a supported app store?" and link it to the Play listing once it is public.
+3. In the app: Ad units > Add ad unit > Banner, name it "Bottom banner", and create it.
+4. Copy the App ID (`ca-app-pub-...~...`) and the banner's ad unit ID
+   (`ca-app-pub-.../...`) into two GitHub repository variables: `ADMOB_APP_ID` and
+   `ADMOB_BANNER_ID` (Settings > Secrets and variables > Actions > Variables).
+5. Run the Release bundle workflow. That bundle shows real ads. Don't tap ads on your own
+   phone: AdMob counts that as invalid activity.
+6. Payments (AdMob > Payments) are only needed once earnings reach the payout threshold.
 
 ## 9. Closed test (required for new personal accounts)
 
