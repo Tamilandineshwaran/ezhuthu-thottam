@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter/services.dart';
@@ -5,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../app_state.dart';
 import '../data/letters.dart';
+import '../logic/stroke_guide.dart';
 import '../logic/trace_scorer.dart';
 import '../services/speech.dart';
 import 'learn_screen.dart';
@@ -63,15 +65,18 @@ void paintInk(Canvas canvas, List<List<Offset>> strokes, double side) {
   }
 }
 
-Future<Uint8List> _mask(void Function(Canvas canvas, double side) draw) async {
+Future<Uint8List> _mask(
+  void Function(Canvas canvas, double side) draw, {
+  int size = traceGrid,
+}) async {
   final recorder = ui.PictureRecorder();
   final canvas = Canvas(recorder);
-  draw(canvas, traceGrid.toDouble());
-  final image = await recorder.endRecording().toImage(traceGrid, traceGrid);
+  draw(canvas, size.toDouble());
+  final image = await recorder.endRecording().toImage(size, size);
   final bytes = await image.toByteData(format: ui.ImageByteFormat.rawRgba);
   image.dispose();
   final rgba = bytes!.buffer.asUint8List();
-  final alpha = Uint8List(traceGrid * traceGrid);
+  final alpha = Uint8List(size * size);
   for (var i = 0; i < alpha.length; i++) {
     alpha[i] = rgba[i * 4 + 3];
   }
@@ -100,6 +105,101 @@ Future<TraceScore> scoreStrokes(
   );
 }
 
+/// Grid the guide arrows are worked out on; finer than the scoring grid
+/// so the centre line follows the letter closely.
+const int guideGrid = 160;
+
+final Map<String, List<List<GuidePoint>>> _guideCache = {};
+
+/// Arrow paths that show which way to trace [glyph], in 0 to 1 pad
+/// coordinates, first stroke first.
+Future<List<List<GuidePoint>>> guideFor(String glyph) async {
+  final cached = _guideCache[glyph];
+  if (cached != null) return cached;
+  final alpha = await _mask((canvas, side) {
+    final g = layoutGlyph(glyph, side);
+    g.painter.paint(canvas, g.offset);
+  }, size: guideGrid);
+  return _guideCache[glyph] = strokeGuide(alpha, guideGrid);
+}
+
+/// Draws a numbered start dot and arrows along each guide stroke.
+void paintGuide(Canvas canvas, List<List<GuidePoint>> guide, double side) {
+  final line = Paint()
+    ..color = Palette.leaf.withValues(alpha: 0.35)
+    ..strokeWidth = side * 0.012
+    ..strokeCap = StrokeCap.round
+    ..style = PaintingStyle.stroke;
+  final arrow = Paint()
+    ..color = Palette.leaf
+    ..strokeWidth = side * 0.014
+    ..strokeCap = StrokeCap.round
+    ..strokeJoin = StrokeJoin.round
+    ..style = PaintingStyle.stroke;
+  final spacing = side * 0.11;
+  final head = side * 0.03;
+  final starts = <Offset>[];
+  for (var i = 0; i < guide.length; i++) {
+    final pts = [for (final p in guide[i]) Offset(p.x * side, p.y * side)];
+    if (pts.length < 2) continue;
+    final path = Path()..moveTo(pts.first.dx, pts.first.dy);
+    for (final p in pts.skip(1)) {
+      path.lineTo(p.dx, p.dy);
+    }
+    canvas.drawPath(path, line);
+
+    // Arrows every [spacing] along the stroke, past the start dot.
+    var travelled = 0.0;
+    var nextAt = spacing * 0.9;
+    for (var j = 1; j < pts.length; j++) {
+      final seg = (pts[j] - pts[j - 1]).distance;
+      travelled += seg;
+      if (travelled < nextAt) continue;
+      nextAt += spacing;
+      final back = pts[math.max(0, j - 4)];
+      final dir = pts[j] - back;
+      if (dir.distance == 0) continue;
+      final a = math.atan2(dir.dy, dir.dx);
+      final tip = pts[j];
+      final chevron = Path()
+        ..moveTo(
+          tip.dx - head * math.cos(a - 0.6),
+          tip.dy - head * math.sin(a - 0.6),
+        )
+        ..lineTo(tip.dx, tip.dy)
+        ..lineTo(
+          tip.dx - head * math.cos(a + 0.6),
+          tip.dy - head * math.sin(a + 0.6),
+        );
+      canvas.drawPath(chevron, arrow);
+    }
+
+    // Start dot with the stroke's number, left out where an earlier
+    // stroke's dot already sits, so the numbers don't pile up.
+    final r = side * 0.035;
+    if (starts.any((s) => (s - pts.first).distance < r * 2.2)) continue;
+    starts.add(pts.first);
+    canvas.drawCircle(pts.first, r, Paint()..color = Palette.leaf);
+    final number = TextPainter(
+      text: TextSpan(
+        text: '${i + 1}',
+        style: TextStyle(
+          fontFamily: fontLatin,
+          fontWeight: FontWeight.w800,
+          fontSize: r * 1.3,
+          height: 1,
+          color: Palette.panel,
+        ),
+      ),
+      textDirection: TextDirection.ltr,
+    )..layout();
+    number.paint(
+      canvas,
+      pts.first - Offset(number.width / 2, number.height / 2),
+    );
+  }
+}
+
 class TraceScreen extends StatefulWidget {
   const TraceScreen({super.key, required this.letter});
 
@@ -116,6 +216,11 @@ class _TraceScreenState extends State<TraceScreen> {
   Color messageColor = Palette.leaf;
   bool checking = false;
 
+  /// Arrows that show which way to trace; on unless a grown-up turns
+  /// them off with the arrows button.
+  bool showArrows = true;
+  List<List<GuidePoint>> guide = const [];
+
   /// Tracing opens full screen: no title bar, and the phone's status and
   /// navigation bars hidden, so the pad is as big as it can be.
   bool full = true;
@@ -124,6 +229,7 @@ class _TraceScreenState extends State<TraceScreen> {
   void initState() {
     super.initState();
     _applyFull();
+    _loadGuide();
   }
 
   @override
@@ -141,6 +247,12 @@ class _TraceScreenState extends State<TraceScreen> {
     _applyFull();
   }
 
+  Future<void> _loadGuide() async {
+    final glyph = letter.glyph;
+    final g = await guideFor(glyph);
+    if (mounted && letter.glyph == glyph) setState(() => guide = g);
+  }
+
   void _clear() => setState(() {
     strokes.clear();
     message = '';
@@ -153,7 +265,9 @@ class _TraceScreenState extends State<TraceScreen> {
       letter = next;
       strokes.clear();
       message = '';
+      guide = const [];
     });
+    _loadGuide();
   }
 
   Future<void> _done() async {
@@ -218,6 +332,7 @@ class _TraceScreenState extends State<TraceScreen> {
                       letter.glyph,
                       strokes,
                       strokes.fold(0, (n, s) => n + s.length),
+                      showArrows ? guide : const [],
                     ),
                   ),
                 ),
@@ -265,6 +380,15 @@ class _TraceScreenState extends State<TraceScreen> {
               icon: Icons.chevron_right_rounded,
               label: 'Next letter',
               onPressed: () => _go(1),
+            ),
+            RoundIconButton(
+              size: 56,
+              key: const Key('trace-arrows'),
+              icon: showArrows
+                  ? Icons.timeline_rounded
+                  : Icons.trending_flat_rounded,
+              label: showArrows ? 'Hide the arrows' : 'Show the arrows',
+              onPressed: () => setState(() => showArrows = !showArrows),
             ),
             RoundIconButton(
               size: 56,
@@ -341,10 +465,11 @@ class _TraceScreenState extends State<TraceScreen> {
 }
 
 class _PadPainter extends CustomPainter {
-  _PadPainter(this.glyph, this.strokes, this.points);
+  _PadPainter(this.glyph, this.strokes, this.points, this.guide);
 
   final String glyph;
   final List<List<Offset>> strokes;
+  final List<List<GuidePoint>> guide;
 
   /// Point count, so the pad repaints as the child draws.
   final int points;
@@ -359,10 +484,11 @@ class _PadPainter extends CustomPainter {
     );
     g.painter.paint(canvas, g.offset);
     canvas.restore();
+    paintGuide(canvas, guide, side);
     paintInk(canvas, strokes, side);
   }
 
   @override
   bool shouldRepaint(_PadPainter old) =>
-      old.glyph != glyph || old.points != points;
+      old.glyph != glyph || old.points != points || old.guide != guide;
 }

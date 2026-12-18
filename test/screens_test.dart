@@ -330,6 +330,28 @@ void main() {
     expect(padFull.width, greaterThanOrEqualTo(padSmall.width));
   });
 
+  testWidgets('tracing shows arrows that a grown-up can hide', (tester) async {
+    phoneSize(tester);
+    final state = makeState();
+    await tester.pumpWidget(wrap(state, TraceScreen(letter: Alphabet.mei[0])));
+    await tester.pumpAndSettle();
+    final arrows = find.byKey(const Key('trace-arrows'));
+    expect(arrows, findsOneWidget);
+    expect(find.bySemanticsLabel('Hide the arrows'), findsOneWidget);
+    await tester.tap(arrows);
+    await tester.pumpAndSettle();
+    expect(find.bySemanticsLabel('Show the arrows'), findsOneWidget);
+  });
+
+  test('every letter gets a tracing guide that starts on its left half', () async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    for (final l in Alphabet.all) {
+      final g = await guideFor(l.glyph);
+      expect(g, isNotEmpty, reason: l.roman);
+      expect(g.first.first.x, lessThan(0.55), reason: l.roman);
+    }
+  });
+
   test('AC-5: strokes that follow the letter pass the real renderer', () async {
     TestWidgetsFlutterBinding.ensureInitialized();
     for (final l in [
