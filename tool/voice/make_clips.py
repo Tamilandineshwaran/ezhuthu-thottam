@@ -77,6 +77,20 @@ def peak_db(path):
     return 0.0
 
 
+def rms_db(path):
+    out = subprocess.run(
+        ["ffmpeg", "-nostats", "-i", path, "-af", "astats=measure_perchannel=none", "-f", "null", "-"],
+        check=True, capture_output=True, text=True,
+    ).stderr
+    for line in out.splitlines():
+        if "RMS level dB:" in line:
+            try:
+                return float(line.split("RMS level dB:")[1].split()[0])
+            except ValueError:
+                pass
+    return None
+
+
 def encode(src, dst, pitch):
     trim = (
         "silenceremove=start_periods=1:start_threshold=-50dB,"
@@ -91,9 +105,13 @@ def encode(src, dst, pitch):
     os.makedirs(os.path.dirname(dst), exist_ok=True)
     mid = dst + ".wav"
     run_ffmpeg(src, mid, chain)
-    # Bring every clip's loudest point to -1.5 dB, so all clips sound about as
-    # loud as each other (loudnorm can't measure clips this short).
-    gain = -1.5 - peak_db(mid)
+    # Bring every clip to the same average loudness (-20 dB RMS over the
+    # trimmed speech), so all clips sound as loud as each other, without
+    # letting the loudest point go above -1.5 dB (loudnorm can't measure clips
+    # this short).
+    peak_gain = -1.5 - peak_db(mid)
+    rms = rms_db(mid)
+    gain = peak_gain if rms is None else min(-20.0 - rms, peak_gain)
     run_ffmpeg(mid, dst,
                [f"volume={gain:.2f}dB", "adelay=60:all=1", "apad=pad_dur=0.12"],
                "-c:a", "libvorbis", "-q:a", "2")
