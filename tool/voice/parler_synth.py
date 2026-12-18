@@ -29,16 +29,17 @@ QUALITY = (
     " clear and very close up, and no background noise."
 )
 DESCRIPTION = {
-    "letter": "Jaya speaks slowly and very clearly in a warm, friendly voice,"
-              " like a kind teacher saying one letter to a small child.",
-    "word": "Jaya speaks slowly and clearly in a warm, cheerful voice, like a"
-            " kind teacher reading a word to a small child.",
-    "game": "Jaya speaks slowly and clearly in a warm, cheerful voice, like a"
-            " kind teacher reading a word to a small child.",
-    "kutti": "Jaya speaks at a moderate pace in a bright, playful and very"
-             " expressive voice, happy and full of warmth, talking to a small child.",
-    "sung": "Jaya speaks slowly in a sing-song, very expressive and cheerful"
-            " voice, reciting a children's rhyme with a gentle rhythm.",
+    "letter": "Jaya speaks very slowly in a cheerful, warm and very expressive"
+              " voice, like a happy storyteller saying one letter to a small child.",
+    "word": "Jaya speaks very slowly in a cheerful, warm and very expressive"
+            " voice, like a happy storyteller reading a word to a small child.",
+    "game": "Jaya speaks very slowly in a cheerful, warm and very expressive"
+            " voice, like a happy storyteller reading a word to a small child.",
+    "kutti": "Jaya speaks slowly in a bright, cheerful and very expressive voice,"
+             " like a happy storyteller telling a story to a small child.",
+    "sung": "Jaya speaks slowly in a sing-song, cheerful and very expressive"
+            " voice, like a happy storyteller reciting a children's rhyme with a"
+            " gentle rhythm.",
 }
 
 
