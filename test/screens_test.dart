@@ -207,13 +207,15 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('grownup-area')), findsOneWidget);
       await tester.scrollUntilVisible(
-        find.textContaining('collects no personal information'),
+        find.byKey(const Key('ads-summary')),
         300,
       );
-      expect(
-        find.textContaining('collects no personal information'),
-        findsOneWidget,
+      expect(find.textContaining('every letter is open'), findsOneWidget);
+      await tester.scrollUntilVisible(
+        find.textContaining('no account, no sign-in'),
+        300,
       );
+      expect(find.textContaining('not use'), findsOneWidget);
       await tester.scrollUntilVisible(
         find.byKey(const Key('privacy-policy-link')),
         300,
@@ -343,14 +345,17 @@ void main() {
     expect(find.bySemanticsLabel('Show the arrows'), findsOneWidget);
   });
 
-  test('every letter gets a tracing guide that starts on its left half', () async {
-    TestWidgetsFlutterBinding.ensureInitialized();
-    for (final l in Alphabet.all) {
-      final g = await guideFor(l.glyph);
-      expect(g, isNotEmpty, reason: l.roman);
-      expect(g.first.first.x, lessThan(0.55), reason: l.roman);
-    }
-  });
+  test(
+    'every letter gets a tracing guide that starts on its left half',
+    () async {
+      TestWidgetsFlutterBinding.ensureInitialized();
+      for (final l in Alphabet.all) {
+        final g = await guideFor(l.glyph);
+        expect(g, isNotEmpty, reason: l.roman);
+        expect(g.first.first.x, lessThan(0.55), reason: l.roman);
+      }
+    },
+  );
 
   test('AC-5: strokes that follow the letter pass the real renderer', () async {
     TestWidgetsFlutterBinding.ensureInitialized();

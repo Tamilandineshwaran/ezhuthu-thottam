@@ -1,24 +1,30 @@
 import 'dart:async';
 
 import 'package:flutter/services.dart';
-import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../app_state.dart';
 import '../data/letters.dart';
 import '../logic/parent_gate.dart';
-import '../services/purchases.dart';
 import 'theme.dart';
 import 'widgets.dart';
 
 const String appVersion = '1.0.0';
 
 const String privacySummary =
-    'Tamil Alphabets with Kutti collects no personal information. There is no account, '
-    'no ads, no analytics and no tracking. Your child\'s progress is saved only '
-    'on this phone and is never sent anywhere. Subscriptions are handled by '
-    'Google Play under Google\'s own privacy policy.';
+    'Tamil Alphabets with Kutti has no account, no sign-in, no analytics and no '
+    'tracking. Your child\'s progress is saved only on this phone. The app is free '
+    'and shows family-safe ads from Google AdMob. Every ad request is marked as '
+    'coming from a child, so ads are never personalised, and the app does not use '
+    'the phone\'s advertising ID.';
+
+/// Explains the ads to the grown-up.
+const String adsSummary =
+    'The app is free, and every letter is open. It is paid for by one small ad '
+    'at the bottom of the home, games and garden screens. Ads never show while '
+    'your child learns, traces, plays a game or looks after Kutti, and never '
+    'when the app opens. Ads are for all ages (rated G) and are not personalised.';
 
 /// The bundled voice is CC BY 4.0, which asks for this credit.
 const String voiceCredit =
@@ -202,16 +208,13 @@ class _GrownUpArea extends StatelessWidget {
             ),
           ],
         ]),
-        if (app.entitlement case final PlayPurchases store)
-          section('Full garden', [_Subscription(store: store)])
-        else
-          section('Full garden', [
-            Text(
-              app.unlocked
-                  ? 'Every letter is open.'
-                  : 'Subscriptions are not available here.',
-            ),
-          ]),
+        section('Ads', [
+          Text(
+            adsSummary,
+            key: const Key('ads-summary'),
+            style: text.bodyMedium,
+          ),
+        ]),
         section('Settings', [
           SwitchListTile(
             key: const Key('setting-sound'),
@@ -348,89 +351,6 @@ class _BedBars extends StatelessWidget {
           bar('Bloomed', c.bloomed),
         ],
       ),
-    );
-  }
-}
-
-class _Subscription extends StatelessWidget {
-  const _Subscription({required this.store});
-
-  final PlayPurchases store;
-
-  @override
-  Widget build(BuildContext context) {
-    return ListenableBuilder(
-      listenable: store,
-      builder: (context, _) {
-        final text = Theme.of(context).textTheme;
-        final children = <Widget>[];
-        if (store.unlocked) {
-          children.add(
-            Text('Active. Every letter is open.', style: text.bodyLarge),
-          );
-          children.add(const SizedBox(height: 4));
-          children.add(
-            Text(
-              'To change or cancel, open Google Play, tap your profile, then Payments & subscriptions.',
-              style: text.bodySmall,
-            ),
-          );
-        } else {
-          children.add(
-            Text(
-              'The free garden has 43 letters. The full garden opens all 247 letters, '
-              'including every உயிர்மெய் family.',
-              style: text.bodyMedium,
-            ),
-          );
-          children.add(const SizedBox(height: 8));
-          switch (store.state) {
-            case StoreState.loading:
-              children.add(const LinearProgressIndicator());
-            case StoreState.unavailable:
-              children.add(
-                Text(
-                  'Google Play is not reachable right now. Connect to the internet to see plans.',
-                  style: text.bodySmall,
-                ),
-              );
-            case StoreState.ready:
-              if (store.products.isEmpty) {
-                children.add(
-                  Text('Plans are not set up yet.', style: text.bodySmall),
-                );
-              }
-              for (final ProductDetails pd in store.products) {
-                children.add(
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 8),
-                    child: FilledButton(
-                      key: Key('buy-${pd.id}'),
-                      onPressed: store.busy ? null : () => store.buy(pd),
-                      child: Text('${pd.title.split(' (').first}  ${pd.price}'),
-                    ),
-                  ),
-                );
-              }
-          }
-        }
-        children.add(const SizedBox(height: 8));
-        children.add(
-          OutlinedButton(
-            key: const Key('restore'),
-            onPressed: store.busy ? null : store.restore,
-            child: const Text('Restore purchases'),
-          ),
-        );
-        if (store.note != null) {
-          children.add(const SizedBox(height: 8));
-          children.add(Text(store.note!, style: text.bodyMedium));
-        }
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: children,
-        );
-      },
     );
   }
 }

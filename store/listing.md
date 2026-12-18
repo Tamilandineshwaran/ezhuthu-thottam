@@ -38,18 +38,18 @@ ALL 247 LETTERS
 
 MADE FOR LITTLE ONES
 • No reading needed to get around: big pictures and big buttons
-• No ads, no chat, no links out of the app
+• No chat, no links out of the app, and no ads while your child learns or plays
 • Works fully offline once installed
 • A grown-up area behind a simple maths question, with sound, slow voice and reset settings
 
-FREE TO START
-All vowels, consonants, ஆய்தம் and the whole க family are free, 43 letters in all.
-A subscription opens the other 17 letter families. Grown-ups manage it in the grown-up area;
-children never see a price.
+FREE, WITH EVERY LETTER OPEN
+All 247 letters are free. The app is paid for by one small, family-safe ad at the bottom of
+the home, games and garden screens. Ads never show during lessons, tracing, games or Kutti's
+corner, and never when the app opens.
 
 PRIVACY
-Tamil Alphabets with Kutti collects no personal information. There is no account, no ads, no analytics
-and no tracking. Progress is saved only on the phone.
+No account, no analytics and no tracking. Progress is saved only on the phone. Ads come from
+Google AdMob, are rated for all ages and are never personalised.
 
 ## Category and tags
 • Category: Education
@@ -58,17 +58,31 @@ and no tracking. Progress is saved only on the phone.
 ## Target audience (Families programme)
 • Target age groups: Ages 5 and under, Ages 6 to 8
 • Appeals to children: Yes
-• Ads: No ads
+• Ads: Yes, the app contains ads (Google AdMob, a Families self-certified ads SDK)
+
+## Ads and advertising ID
+• App content > Ads: Yes, my app contains ads.
+• App content > Advertising ID: No. The app removes the AD_ID permission, as the Families
+  policy asks for children's apps.
 
 ## Data safety form
-• Does the app collect or share any of the required user data types? No
-• Is all user data encrypted in transit? Not applicable (no data leaves the device)
-• Do you provide a way for users to request that their data be deleted? Progress can be
-  erased on the phone with "Reset progress" in the grown-up area.
+The app itself still collects nothing. The Google Mobile Ads SDK collects and shares the data
+below (Google's own list, "Google Play data disclosure" for the Mobile Ads SDK). Categories are
+our mapping of that list to Play's form; check them against Google's page when you fill it in.
+• Does the app collect or share any of the required user data types? Yes
+• Location > Approximate location (from the IP address): collected and shared
+• App activity > App interactions (ad views and taps): collected and shared
+• App info and performance > Crash logs, Diagnostics: collected and shared
+• Device or other IDs (app set ID; not the advertising ID): collected and shared
+• For each: processed ephemerally: No. Required (users can't turn it off): Yes.
+  Purposes: Advertising or marketing, Analytics, Fraud prevention, security and compliance.
+• Is all user data encrypted in transit? Yes (Google says the SDK uses TLS)
+• Do you provide a way for users to request that their data be deleted? Your answer. The
+  app's own data is erased with "Reset progress"; the ads data is held by Google.
 
 ## Content rating questionnaire (IARC)
-No violence, no fear, no user-to-user interaction, no purchases of digital goods by children
-without a gate. Expected rating: Everyone / PEGI 3.
+No violence, no fear, no user-to-user interaction, no purchases of digital goods.
+Ads: yes (family-safe banners). Expected rating: Everyone / PEGI 3.
 
 ## Graphics in this folder
 • play_icon_512.png: 512 x 512 app icon

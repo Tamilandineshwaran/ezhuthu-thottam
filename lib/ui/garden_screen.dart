@@ -1,5 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../services/ads.dart';
+import 'ad_strip.dart';
+
 import '../app_state.dart';
 import '../data/letters.dart';
 import '../logic/progress.dart';
@@ -100,6 +103,7 @@ class GardenScreen extends StatelessWidget {
     final total = p.totalFlowers;
     return KidScaffold(
       title: 'என் தோட்டம்',
+      bottom: const AdStrip(place: AdPlace.garden),
       trailing: FlowerCount(count: total),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),

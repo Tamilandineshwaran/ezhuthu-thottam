@@ -2,30 +2,46 @@
 
 Last updated: [date you publish]
 
-Tamil Alphabets with Kutti is a Tamil alphabet game for young children, published by [your name].
+Tamil Alphabets with Kutti is a free Tamil alphabet game for young children, published by
+[your name or DBS Ventures].
 
-## What we collect
-Nothing. The app does not collect, store on any server, or share any personal information
-about children or adults. It has no account, no sign-in, no ads, no analytics, no crash
-reporting and no tracking of any kind.
+## What the app itself collects
+Nothing. The app has no account, no sign-in, no analytics, no crash reporting of its own and
+no tracking. We, the publisher, never receive any information about children or adults.
 
 ## What stays on the phone
 The app saves your child's progress (which letters were seen, traced and practised) and the
 grown-up settings on the phone itself. This never leaves the phone. You can erase it at any time
 with "Reset progress" in the grown-up area, or by uninstalling the app.
 
-## Voice
-If no recorded clip is available, letters are spoken by the Tamil text-to-speech voice
-installed on the phone. The app passes it only the Tamil letter or word to say.
+## Ads
+The app is free and is paid for by ads from Google AdMob. One small banner, labelled "Ad",
+shows at the bottom of the home, games and garden screens. Ads never show while a child is
+learning, tracing, playing a game or in Kutti's corner, and never when the app opens.
 
-## Purchases
-Subscriptions are bought and managed through Google Play. Google handles the payment under its
-own privacy policy. The app only learns whether a subscription is active, so it can open the
-extra letters.
+Every ad request is marked as coming from a child. This means:
+- ads are never personalised, and there is no remarketing;
+- only ads rated for general audiences (G) are shown;
+- the app does not use the phone's advertising ID (the permission is removed from the app).
+
+To show and count ads, and to prevent fraud, Google's Mobile Ads SDK collects and shares with
+Google the phone's IP address (which can show a rough location), ad views and taps, crash and
+performance information, and an app-specific device identifier (the app set ID). This data is
+encrypted in transit. Google handles it under its own policies:
+https://policies.google.com/technologies/partner-sites and https://policies.google.com/privacy.
+We do not receive this data and cannot use it to identify anyone.
+
+Ads load only when the phone is online. The rest of the app works offline.
+
+## Voice
+Letters and words are spoken from voice clips bundled in the app. If a clip is missing, the
+Tamil text-to-speech voice installed on the phone is used, and the app passes it only the Tamil
+letter or word to say.
 
 ## Children
-The app is designed for children and follows Google Play's Families policy. Because no
-personal information is collected, none is collected from children under 13 (US COPPA) or under
+The app is designed for children and follows Google Play's Families policy. It uses only ads
+from a Families self-certified ads SDK (Google AdMob), with child treatment on every request.
+We do not knowingly collect personal information from children under 13 (US COPPA) or under
 18 (India's Digital Personal Data Protection Act, 2023).
 
 ## Changes

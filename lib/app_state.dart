@@ -6,7 +6,8 @@ import 'data/friends.dart';
 import 'logic/pet.dart';
 import 'logic/progress.dart';
 import 'services/progress_store.dart';
-import 'services/purchases.dart';
+import 'services/ads.dart';
+import 'services/entitlement.dart';
 import 'services/speech.dart';
 
 /// The one place screens read and change the child's progress.
@@ -15,6 +16,7 @@ class AppState extends ChangeNotifier {
     required this.progress,
     required this.speaker,
     required this.entitlement,
+    this.ads = const NoAds(),
     this.store,
     DateTime Function()? now,
   }) : _now = now ?? DateTime.now {
@@ -25,6 +27,9 @@ class AppState extends ChangeNotifier {
   final Progress progress;
   final Speaker speaker;
   final Entitlement entitlement;
+
+  /// The banner shown at the bottom of a few menu screens.
+  final Ads ads;
 
   /// Null in tests that don't need saving.
   final ProgressStore? store;

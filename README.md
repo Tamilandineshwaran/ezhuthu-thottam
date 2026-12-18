@@ -97,12 +97,31 @@ Without `key.properties`, the release build is unsigned and Play won't accept it
 ## Before the first upload
 
 - **App ID** `com.dineshwaran.poonthottam` is a placeholder. It can never change once uploaded.
-- **In-app products**: create two subscriptions in Play Console with IDs `full_garden_monthly`
-  and `full_garden_yearly`. Until they exist, the grown-up area shows no plans to buy.
-  The first 43 letters (all uyir, mei, aytham and the க family) are always free.
-- **Families policy**: target age 3 to 5 and 6 to 8, Data safety "no data collected", host the
-  privacy policy and add its link in Play Console.
+- **Ads, not purchases**: the app is free with every letter open, paid for by Google AdMob
+  banners. See "Ads" below.
+- **Families policy**: target age 3 to 5 and 6 to 8, Ads "yes", Advertising ID "no", Data
+  safety as in `store/listing.md`, and the privacy policy from `store/privacy_policy.md`.
 - **Voice**: bundled clips (see Sound). Swap in recorded clips any time.
+
+## Ads
+
+Family-safe banners from Google AdMob (`google_mobile_ads`, a Families self-certified ads SDK).
+The rules are in `lib/services/ads.dart` and checked by `test/ads_test.dart`:
+
+- One banner per screen, only on the home, games list and garden screens (`AdPlace`). Never on
+  learning, tracing, the games themselves, Kutti's corner, the letter grid or the grown-up area.
+- No ad at launch: ads start the first time the child opens something from home.
+- The banner sits below a line and a gap, labelled "Ad · விளம்பரம்", and its space is kept
+  before it loads so nothing jumps under a finger.
+- Every request uses child age treatment, maximum content rating G and non-personalised ads.
+- The AD_ID and Ad Services permissions are removed in `AndroidManifest.xml`; the Build
+  workflow fails if the merged manifest asks for them.
+
+IDs: debug builds always show Google's test ads. A release build shows ads only when it is
+built with real IDs, from two repository variables (Settings > Secrets and variables >
+Actions > Variables): `ADMOB_APP_ID` (with `~`) and `ADMOB_BANNER_ID` (with `/`). Without them
+a release build shows no ads at all. Locally: `flutter build appbundle -PadmobAppId=...
+--dart-define=ADMOB_BANNER_ID=...` (or set `ADMOB_APP_ID` in the environment).
 
 ## Fonts
 

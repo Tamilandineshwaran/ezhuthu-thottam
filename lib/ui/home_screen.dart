@@ -2,6 +2,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../app_state.dart';
 import '../data/letters.dart';
+import '../services/ads.dart';
+import 'ad_strip.dart';
 import 'garden_screen.dart';
 import 'grownups_screen.dart';
 import 'learn_screen.dart';
@@ -61,6 +63,7 @@ class HomeScreen extends StatelessWidget {
     ];
 
     return Scaffold(
+      bottomNavigationBar: const AdStrip(place: AdPlace.home),
       body: SafeArea(
         child: LayoutBuilder(
           builder: (context, c) {

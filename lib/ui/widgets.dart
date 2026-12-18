@@ -41,6 +41,7 @@ class KidScaffold extends StatelessWidget {
     this.title,
     this.trailing,
     this.showBack = true,
+    this.bottom,
   });
 
   final Widget body;
@@ -48,9 +49,13 @@ class KidScaffold extends StatelessWidget {
   final Widget? trailing;
   final bool showBack;
 
+  /// Pinned below the body, such as the ad strip on menu screens.
+  final Widget? bottom;
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      bottomNavigationBar: bottom,
       body: SafeArea(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,

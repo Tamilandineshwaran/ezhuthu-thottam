@@ -36,6 +36,16 @@ jobs:
       - name: Build debug APK
         run: flutter build apk --debug
 
+      - name: Check the app does not ask for the advertising ID
+        run: |
+          m=$(find build/app/intermediates -path '*debug*' -name AndroidManifest.xml | xargs grep -l 'android.intent.action.MAIN' | head -1)
+          echo "Merged manifest: $m"
+          if grep -E 'permission.AD_ID|ACCESS_ADSERVICES' "$m"; then
+            echo "The merged manifest asks for the advertising ID. A children's app must not."
+            exit 1
+          fi
+          grep -q 'com.google.android.gms.ads.APPLICATION_ID' "$m"
+
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:

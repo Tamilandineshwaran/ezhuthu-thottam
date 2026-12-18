@@ -60,8 +60,17 @@ jobs:
           } > android/key.properties
           echo "signed=true" >> "$GITHUB_OUTPUT"
 
+      # AdMob IDs come from repository variables (Settings > Secrets and
+      # variables > Actions > Variables): ADMOB_APP_ID and ADMOB_BANNER_ID.
+      # Without them the bundle uses Google's test app ID and shows no ads.
       - name: Build app bundle
-        run: flutter build appbundle --release --build-number=${{ github.run_number }}
+        env:
+          ADMOB_APP_ID: ${{ vars.ADMOB_APP_ID }}
+          ADMOB_BANNER_ID: ${{ vars.ADMOB_BANNER_ID }}
+        run: >
+          flutter build appbundle --release
+          --build-number=${{ github.run_number }}
+          --dart-define=ADMOB_BANNER_ID="$ADMOB_BANNER_ID"
 
       - name: Remove signing files
         if: always()
