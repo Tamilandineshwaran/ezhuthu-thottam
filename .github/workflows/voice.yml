@@ -165,9 +165,10 @@ jobs:
           python -m pip install --upgrade pip
           # torch and torchaudio must be a matching CPU pair: a lone torchaudio
           # looks for CUDA, and torch 2.16 dropped torch.jit.script that the
-          # audio codec still uses, so both stay on 2.11.
+          # audio codec still uses, so both stay on 2.11. The audio codec also
+          # holds protobuf at 4.x, which newer sentencepiece can't read.
           python -m pip install "torch==2.11.*" "torchaudio==2.11.*" --index-url https://download.pytorch.org/whl/cpu
-          python -m pip install git+https://github.com/huggingface/parler-tts.git soundfile scipy
+          python -m pip install git+https://github.com/huggingface/parler-tts.git soundfile scipy "sentencepiece==0.2.0"
           python -c "import torch, torchaudio; print('torch', torch.__version__, 'torchaudio', torchaudio.__version__)"
           python -m pip freeze | grep -iE "parler|transformers|torch"
       - name: Record the model revision
@@ -219,9 +220,10 @@ jobs:
           python -m pip install --upgrade pip
           # torch and torchaudio must be a matching CPU pair: a lone torchaudio
           # looks for CUDA, and torch 2.16 dropped torch.jit.script that the
-          # audio codec still uses, so both stay on 2.11.
+          # audio codec still uses, so both stay on 2.11. The audio codec also
+          # holds protobuf at 4.x, which newer sentencepiece can't read.
           python -m pip install "torch==2.11.*" "torchaudio==2.11.*" --index-url https://download.pytorch.org/whl/cpu
-          python -m pip install git+https://github.com/huggingface/parler-tts.git soundfile scipy
+          python -m pip install git+https://github.com/huggingface/parler-tts.git soundfile scipy "sentencepiece==0.2.0"
           python -c "import torch, torchaudio; print('torch', torch.__version__, 'torchaudio', torchaudio.__version__)"
       - name: Speak this shard's lines
         run: python tool/voice/parler_synth.py --out /tmp/raw --shard ${{ matrix.shard }} --shards 8
