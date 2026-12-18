@@ -18,6 +18,11 @@ on:
       limit:
         description: "IIT Madras: speak only the first N lines (0 for all)"
         default: '0'
+      speaker:
+        description: "Parler: which Tamil speaker"
+        type: choice
+        options: [Jaya, Kavitha]
+        default: Jaya
 
 permissions:
   contents: write
@@ -178,7 +183,7 @@ jobs:
             | python -c "import json,sys; d=json.load(sys.stdin); print('ai4bharat/indic-parler-tts revision', d['sha'])" \
             | tee tool/voice/model_revision.txt
       - name: Speak the sample lines
-        run: python tool/voice/parler_synth.py --out /tmp/raw --rows "$SAMPLE_ROWS"
+        run: python tool/voice/parler_synth.py --out /tmp/raw --rows "$SAMPLE_ROWS" --speaker "${{ inputs.speaker }}"
       - name: Make MP3 samples (play on any phone)
         run: |
           mkdir -p voice-samples
@@ -226,7 +231,7 @@ jobs:
           python -m pip install git+https://github.com/huggingface/parler-tts.git soundfile scipy "sentencepiece==0.2.0"
           python -c "import torch, torchaudio; print('torch', torch.__version__, 'torchaudio', torchaudio.__version__)"
       - name: Speak this shard's lines
-        run: python tool/voice/parler_synth.py --out /tmp/raw --shard ${{ matrix.shard }} --shards 8
+        run: python tool/voice/parler_synth.py --out /tmp/raw --shard ${{ matrix.shard }} --shards 8 --speaker "${{ inputs.speaker }}"
       - uses: actions/upload-artifact@v4
         with:
           name: raw-${{ matrix.shard }}

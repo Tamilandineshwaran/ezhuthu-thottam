@@ -46,6 +46,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--manifest", default="tool/audio_manifest.csv")
     ap.add_argument("--out", required=True)
+    ap.add_argument("--speaker", default="Jaya", help="Jaya or Kavitha, the Tamil speakers")
     ap.add_argument("--rows", default="", help="only these row numbers, comma separated")
     ap.add_argument("--shard", type=int, default=0)
     ap.add_argument("--shards", type=int, default=1)
@@ -80,7 +81,7 @@ def main():
         kind = row["kind"]
         try:
             torch.manual_seed(n)  # same line, same take
-            d = desc_tok(DESCRIPTION[kind] + QUALITY, return_tensors="pt")
+            d = desc_tok(DESCRIPTION[kind].replace("Jaya", args.speaker, 1) + QUALITY, return_tensors="pt")
             p = tok(text, return_tensors="pt")
             with torch.inference_mode():
                 audio = model.generate(
