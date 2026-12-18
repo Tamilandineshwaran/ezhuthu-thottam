@@ -100,7 +100,7 @@ the 512 px icon, the 1024 x 500 feature graphic and at least two phone screensho
    whose uploaded bundle includes Google Play Billing.
 3. Monetize with Play > Products > One-time products > Create: product ID `no_ads` (it must be
    exactly this), name "Remove ads", description "Turns off every ad. Bonus flowers become
-   free." Price: US$3.99, then set India to ₹149 by hand; Play converts the rest. Activate it.
+   free." Price: US$4.99, then set India to ₹199 by hand; Play converts the rest. Activate it.
 4. Add yourself as a licence tester (Settings > License testing) to buy it in the closed test
    without being charged.
 
