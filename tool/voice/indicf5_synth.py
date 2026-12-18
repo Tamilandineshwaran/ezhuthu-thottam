@@ -26,6 +26,9 @@ import traceback
 MODEL = "ai4bharat/IndicF5"
 MODEL_RATE = 24000
 RATE = 22050
+# IndicF5 guesses a line's length from its number of characters, which gives
+# a single letter about a tenth of a second. Short lines get at least this.
+MIN_SECONDS = 1.1
 REFERENCE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "reference")
 
 
@@ -36,6 +39,8 @@ def main():
     ap.add_argument("--ref-audio", default=os.path.join(REFERENCE, "speaker.wav"))
     ap.add_argument("--ref-text", default=os.path.join(REFERENCE, "speaker.txt"))
     ap.add_argument("--speaker", default="", help="ignored; kept so the workflow can call every voice alike")
+    ap.add_argument("--steps", type=int, default=16,
+                    help="sampling steps; 16 takes half the time of the model's 32")
     ap.add_argument("--rows", default="", help="only these row numbers, comma separated")
     ap.add_argument("--shard", type=int, default=0)
     ap.add_argument("--shards", type=int, default=1)
@@ -63,6 +68,24 @@ def main():
 
     torch.set_num_threads(os.cpu_count() or 2)
     model = AutoModel.from_pretrained(MODEL, trust_remote_code=True)
+
+    # The model's own call takes no length or step count, so they are set
+    # where it hands each line to F5-TTS's sampler.
+    import f5_tts.infer.utils_infer as ui
+    sample = ui.infer_batch_process
+    calls = {"n": 0}
+
+    def sample_with_length(ref_audio, ref_text, batches, *a, **kw):
+        calls["n"] += 1
+        audio, sr = ref_audio
+        ref_seconds = audio.shape[-1] / sr
+        guess = ref_seconds / len(ref_text.encode("utf-8")) * len("".join(batches).encode("utf-8"))
+        if guess < MIN_SECONDS:
+            kw["fix_duration"] = ref_seconds + MIN_SECONDS
+        kw["nfe_step"] = args.steps
+        return sample(ref_audio, ref_text, batches, *a, **kw)
+
+    ui.infer_batch_process = sample_with_length
     print(f"{len(todo)} lines to speak", flush=True)
 
     os.makedirs(args.out, exist_ok=True)
@@ -84,6 +107,8 @@ def main():
             wav = resample_poly(wav, RATE // g, MODEL_RATE // g).astype(np.float32)
             sf.write(os.path.join(args.out, f"{n}.wav"), wav, RATE, subtype="PCM_16")
             print(f"{i}/{len(todo)} row {n} {kind} {len(wav) / RATE:.2f}s {text}", flush=True)
+            if i == 1 and calls["n"] == 0:
+                print("warning: short lines are not lengthened, the model bypassed F5-TTS's sampler", flush=True)
         except Exception:
             failed += 1
             print(f"row {n} failed: {text}", flush=True)
