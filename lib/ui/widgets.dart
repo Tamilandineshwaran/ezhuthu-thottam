@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/letters.dart';
 import '../logic/progress.dart';
+import 'picture_view.dart';
 import 'theme.dart';
 
 /// A rounded cream panel with the soft marigold shadow from the prototype.
@@ -472,9 +473,13 @@ class PictureWord extends StatelessWidget {
     required this.english,
     required this.onTap,
     this.size = 96,
+    this.word = '',
   });
 
   final String picture;
+
+  /// The Tamil word, to show its real photo when the app has one.
+  final String word;
   final String english;
   final VoidCallback onTap;
   final double size;
@@ -491,7 +496,7 @@ class PictureWord extends StatelessWidget {
         padding: const EdgeInsets.all(8),
         child: picture.isEmpty
             ? _WordCard(english: english, height: size * 1.2)
-            : Text(picture, style: TextStyle(fontSize: size)),
+            : PictureView(picture, word: word, size: size * 1.15),
       ),
     ),
   );

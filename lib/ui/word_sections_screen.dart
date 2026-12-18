@@ -5,6 +5,7 @@ import '../data/game_words.dart';
 import '../data/word_sections.dart';
 import '../services/speech.dart';
 import 'animated_picture.dart';
+import 'picture_view.dart';
 import 'letters_screen.dart';
 import 'motion.dart';
 import 'theme.dart';
@@ -38,10 +39,7 @@ class WordSectionsScreen extends StatelessWidget {
           english: s.english,
           color: s.color,
           count: s.words.length,
-          face: Text(
-            s.icon,
-            style: const TextStyle(fontSize: 44, fontFamily: fontEmoji),
-          ),
+          face: PictureView(s.icon, size: 54),
           onTap: () => go(WordSectionScreen(section: s)),
         ),
     ];
@@ -226,6 +224,7 @@ class _WordSectionScreenState extends State<WordSectionScreen> {
                 children: [
                   AnimatedPicture(
                     picture: w.picture,
+                    word: w.tamil,
                     motion: motionFor(w, s),
                     color: s.color,
                     size: (MediaQuery.sizeOf(context).shortestSide * 0.48)

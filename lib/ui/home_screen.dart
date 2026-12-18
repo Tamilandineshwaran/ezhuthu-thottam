@@ -12,6 +12,7 @@ import 'letters_screen.dart';
 import 'games_screen.dart';
 import 'theme.dart';
 import 'trace_screen.dart';
+import 'picture_view.dart';
 import 'word_sections_screen.dart';
 import 'widgets.dart';
 
@@ -309,12 +310,11 @@ class _WordsCard extends StatelessWidget {
                   const SizedBox(width: 10),
                   Flexible(
                     child: FittedBox(
-                      child: Text(
-                        _faces.join(),
-                        style: const TextStyle(
-                          fontSize: 34,
-                          fontFamily: fontEmoji,
-                        ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          for (final f in _faces) PictureView(f, size: 40),
+                        ],
                       ),
                     ),
                   ),

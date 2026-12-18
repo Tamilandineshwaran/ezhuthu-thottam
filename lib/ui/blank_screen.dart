@@ -158,6 +158,7 @@ class _BlankScreenState extends State<BlankScreen> {
                   PictureWord(
                     key: const Key('blank-picture'),
                     picture: p.word.picture,
+                    word: p.word.tamil,
                     english: p.word.english,
                     onTap: _sayWord,
                   ),

@@ -1,8 +1,13 @@
+import 'dart:io';
+import 'dart:math';
+
+import 'package:poonthottam/data/word_photos.dart';
 import 'package:poonthottam/data/word_sections.dart';
 import 'package:poonthottam/ui/animated_picture.dart';
 import 'package:poonthottam/ui/home_screen.dart';
 import 'package:poonthottam/ui/letters_screen.dart';
 import 'package:poonthottam/ui/motion.dart';
+import 'package:poonthottam/ui/picture_view.dart';
 import 'package:poonthottam/ui/word_sections_screen.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -21,6 +26,94 @@ void stillPictures(WidgetTester t) {
 }
 
 void main() {
+  group('pictures', () {
+    test('every bundled photo is on disk, for a real word, with a credit', () {
+      final words = {
+        for (final s in wordSections)
+          for (final w in s.words) w.tamil,
+      };
+      for (final e in wordPhotos.entries) {
+        expect(words, contains(e.key), reason: 'photo for unknown word');
+        final asset = photoAsset(e.key)!;
+        expect(File(asset).existsSync(), isTrue, reason: asset);
+        expect(e.value.artist.trim(), isNotEmpty, reason: e.key);
+        expect(
+          e.value.license,
+          matches(RegExp(r'^(CC0|Public domain|PD.*|CC BY(-SA)? [0-9.]+.*)$')),
+          reason: '${e.key}: ${e.value.license}',
+        );
+        expect(e.value.license, isNot(contains('NC')));
+        expect(e.value.license, isNot(contains('ND')));
+        expect(e.value.source, startsWith('https://commons.wikimedia.org/'));
+      }
+      // Every photo file is used, so the app carries no extra weight.
+      final files = Directory('assets/photos')
+          .listSync()
+          .whereType<File>()
+          .map((f) => f.uri.pathSegments.last)
+          .where((n) => n.endsWith('.webp'))
+          .toSet();
+      expect(files, {for (final p in wordPhotos.values) '${p.file}.webp'});
+    });
+
+    test('a photo\'s camera move loops smoothly and never shows its edge', () {
+      for (final m in PictureMotion.values) {
+        final a = photoMoveFor(m, 0), b = photoMoveFor(m, 0.99999);
+        expect((a.dx - b.dx).abs(), lessThan(0.002), reason: '$m');
+        expect((a.dy - b.dy).abs(), lessThan(0.002), reason: '$m');
+        expect((a.scale - b.scale).abs(), lessThan(0.002), reason: '$m');
+        for (var i = 0; i <= 200; i++) {
+          final p = photoMoveFor(m, i / 200);
+          // Zoomed in by s, the photo has (s - 1) / 2 to spare on each side,
+          // less what a small turn takes from the corners.
+          final spare = (p.scale - 1) / 2 - p.angle.abs() * 0.75;
+          expect(p.dx.abs(), lessThan(spare), reason: '$m at $i');
+          expect(p.dy.abs(), lessThan(spare), reason: '$m at $i');
+        }
+      }
+    });
+
+    test('a walking animal crosses, rests and turns round smoothly', () {
+      final xs = <double>[], faces = <double>[];
+      for (var i = 0; i <= 400; i++) {
+        final p = poseFor(PictureMotion.walk, i / 400, Facing.left);
+        xs.add(p.dx);
+        faces.add(p.facing);
+      }
+      expect(xs.reduce(min), lessThan(-0.2));
+      expect(xs.reduce(max), greaterThan(0.2));
+      expect(faces.any((f) => f > 0.99), isTrue);
+      expect(faces.any((f) => f < -0.99), isTrue);
+      expect(faces.any((f) => f.abs() < 0.2), isTrue); // mid-turn
+      for (var i = 1; i < xs.length; i++) {
+        expect((xs[i] - xs[i - 1]).abs(), lessThan(0.02), reason: 'jump at $i');
+        expect((faces[i] - faces[i - 1]).abs(), lessThan(0.1), reason: '$i');
+      }
+    });
+
+    test('every motion loops without a jump', () {
+      for (final m in PictureMotion.values) {
+        for (final look in Facing.values) {
+          final a = poseFor(m, 0, look), b = poseFor(m, 0.99999, look);
+          expect((a.dx - b.dx).abs(), lessThan(0.01), reason: '$m $look dx');
+          expect((a.dy - b.dy).abs(), lessThan(0.01), reason: '$m $look dy');
+          expect((a.turn - b.turn).abs(), lessThan(0.01), reason: '$m $look');
+          expect((a.facing - b.facing).abs(), lessThan(0.05), reason: '$m');
+        }
+      }
+    });
+
+    test('animals that look at us move in place', () {
+      for (var i = 0; i <= 50; i++) {
+        final p = poseFor(PictureMotion.walk, i / 50, Facing.front);
+        expect(p.dx.abs(), lessThan(0.05));
+        expect(p.facing, -1);
+      }
+      expect(pictureFacing('🦁'), Facing.front);
+      expect(pictureFacing('🐘'), Facing.left);
+    });
+  });
+
   group('sections data', () {
     test('there are fruits, vegetables, animals, birds and vehicles', () {
       final ids = wordSections.map((s) => s.id).toSet();
@@ -81,7 +174,14 @@ void main() {
       final fish = animals.words.firstWhere((w) => w.english == 'fish');
       expect(motionFor(fish, animals), PictureMotion.swim);
       final lion = animals.words.firstWhere((w) => w.english == 'lion');
-      expect(motionFor(lion, animals), PictureMotion.hop);
+      expect(motionFor(lion, animals), PictureMotion.walk);
+      final rabbit = animals.words.firstWhere((w) => w.english == 'rabbit');
+      expect(motionFor(rabbit, animals), PictureMotion.hop);
+      final snake = animals.words.firstWhere((w) => w.english == 'snake');
+      expect(motionFor(snake, animals), PictureMotion.slither);
+      final mango = section('fruits').words
+          .firstWhere((w) => w.english == 'mango');
+      expect(motionFor(mango, section('fruits')), PictureMotion.hang);
       final birds = section('birds');
       final crow = birds.words.firstWhere((w) => w.english == 'crow');
       expect(motionFor(crow, birds), PictureMotion.fly);
@@ -177,11 +277,16 @@ void main() {
     final s = section('animals');
     await t.pumpWidget(wrap(makeState(), WordSectionScreen(section: s)));
     await t.pump();
-    Offset spot() => t.getTopLeft(
-      find.descendant(
-        of: find.byType(AnimatedPicture),
-        matching: find.text(s.words.first.picture),
-      ),
+    // A photo moves inside its frame; an emoji moves as a whole.
+    Rect spot() => t.getRect(
+      find
+          .descendant(
+            of: find.byType(AnimatedPicture),
+            matching: find.byWidgetPredicate(
+              (w) => w is Image || w is PictureView,
+            ),
+          )
+          .first,
     );
     await t.pump(const Duration(milliseconds: 600)); // pop-in done
     final a = spot();

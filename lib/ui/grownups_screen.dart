@@ -35,6 +35,12 @@ const String adFreeOwnedText =
     'Ads are off on this phone. Thank you for supporting the app. Bonus '
     'flowers are now free, up to 3 a day.';
 
+/// The bundled photos come from Wikimedia Commons under free licences.
+const String pictureCredit =
+    'Photos: Wikimedia Commons contributors, under free licences that '
+    'allow this use (CC0, public domain, CC BY, CC BY-SA). Each photo\'s '
+    'author and licence are listed with the app\'s licences.';
+
 /// The bundled voice comes from an Apache 2.0 model, credited here.
 const String voiceCredit =
     'Voice: "Jaya", a Tamil voice of Indic Parler-TTS by AI4Bharat, '
@@ -347,6 +353,12 @@ class _GrownUpArea extends StatelessWidget {
           const SizedBox(height: 4),
           Text(
             'Font: Baloo Thambi 2, SIL Open Font License 1.1.',
+            style: text.bodySmall,
+          ),
+          const SizedBox(height: 4),
+          Text(
+            pictureCredit,
+            key: const Key('picture-credit'),
             style: text.bodySmall,
           ),
           const SizedBox(height: 4),

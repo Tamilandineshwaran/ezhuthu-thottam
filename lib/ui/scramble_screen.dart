@@ -156,6 +156,7 @@ class _ScrambleScreenState extends State<ScrambleScreen> {
                   PictureWord(
                     key: const Key('scramble-picture'),
                     picture: p.word.picture,
+                    word: p.word.tamil,
                     english: p.word.english,
                     onTap: _sayWord,
                   ),

@@ -10,8 +10,23 @@ import 'letters.dart';
 import 'pet_items.dart';
 import 'word_pool.dart';
 
-/// How a picture moves in a section. Each one loops gently.
-enum PictureMotion { hop, fly, swim, crawl, drive, bounce, sway, float, pulse }
+/// How a picture moves in a section. Each one loops gently, the way the real
+/// thing moves: animals walk, rabbits hop, birds flap and glide, fish swim,
+/// snakes slither, fruit hangs and swings, vegetables drop and bounce.
+enum PictureMotion {
+  walk,
+  hop,
+  fly,
+  swim,
+  crawl,
+  slither,
+  drive,
+  hang,
+  bounce,
+  sway,
+  float,
+  pulse,
+}
 
 class WordSection {
   const WordSection({
@@ -63,7 +78,7 @@ const List<WordSection> wordSections = [
     tamil: 'விலங்குகள்',
     english: 'Animals',
     color: Color(0xFFFB8500),
-    motion: PictureMotion.hop,
+    motion: PictureMotion.walk,
     themes: ['animals'],
     extra: [
       'யானை', 'சிங்கம்', 'புலி', 'பூனை', 'நாய்', 'குதிரை', 'முயல்', //
@@ -85,7 +100,7 @@ const List<WordSection> wordSections = [
     tamil: 'பழங்கள்',
     english: 'Fruits',
     color: Color(0xFFE63946),
-    motion: PictureMotion.bounce,
+    motion: PictureMotion.hang,
     themes: ['fruits'],
   ),
   WordSection(
@@ -151,7 +166,7 @@ const List<WordSection> wordSections = [
     tamil: 'குடும்பம்',
     english: 'Family',
     color: Color(0xFFEF476F),
-    motion: PictureMotion.bounce,
+    motion: PictureMotion.pulse,
     themes: ['family and people'],
     extra: ['ஔவையார்'],
     tileIcon: '👩',
@@ -292,7 +307,7 @@ const Set<String> _swimmers = {
   'hippopotamus', 'duck', 'swan',
 };
 const Set<String> _crawlers = {
-  'snake', 'snail', 'lizard', 'garden lizard', 'worm', 'earthworm', 'ant', //
+  'snail', 'lizard', 'garden lizard', 'ant', //
   'spider', 'beetle', 'scorpion', 'tortoise', 'insect', 'caterpillar',
 };
 const Set<String> _fliers = {
@@ -302,8 +317,13 @@ const Set<String> _fliers = {
 };
 const Set<String> _walkers = {
   'hen', 'rooster', 'chick', 'baby chick', 'penguin', 'ostrich', 'turkey', //
-  'peacock', 'quail', 'grasshopper', 'frog', 'rabbit', 'kangaroo',
+  'peacock', 'quail', 'goose',
 };
+const Set<String> _hoppers = {
+  'rabbit', 'frog', 'kangaroo', 'grasshopper', 'sparrow', 'squirrel', //
+  'toad',
+};
+const Set<String> _slitherers = {'snake', 'worm', 'earthworm', 'eel'};
 const Set<String> _still = {'egg', 'nest', 'beehive', 'spider web', 'honey'};
 const Set<String> _floaters = {
   'boat', 'small boat', 'catamaran', 'ship', 'cloud', 'moon', 'star', //
@@ -316,7 +336,9 @@ PictureMotion motionFor(GameWord w, WordSection s) {
   if (_crawlers.contains(e)) return PictureMotion.crawl;
   if (_fliers.contains(e)) return PictureMotion.fly;
   if (_floaters.contains(e)) return PictureMotion.float;
-  if (_walkers.contains(e)) return PictureMotion.hop;
+  if (_slitherers.contains(e)) return PictureMotion.slither;
+  if (_hoppers.contains(e)) return PictureMotion.hop;
+  if (_walkers.contains(e)) return PictureMotion.walk;
   if (_still.contains(e)) return PictureMotion.pulse;
   return s.motion;
 }
