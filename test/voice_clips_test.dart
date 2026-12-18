@@ -16,6 +16,7 @@ void main() {
       for (var i = 0; i < r.lines.length; i++) r.lineAsset(i),
     for (final t in kuttiLines()) phraseAsset(t, kutti: true),
     for (final t in gameLines()) phraseAsset(t),
+    for (final t in sectionOnlyLines()) phraseAsset(t),
   };
 
   test('every spoken line has a bundled clip', () {

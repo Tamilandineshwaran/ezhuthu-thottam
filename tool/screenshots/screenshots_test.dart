@@ -8,6 +8,7 @@ import 'package:poonthottam/ui/garden_screen.dart';
 import 'package:poonthottam/ui/home_screen.dart';
 import 'package:poonthottam/ui/learn_screen.dart';
 import 'package:poonthottam/ui/letters_screen.dart';
+
 import 'dart:math';
 
 import 'package:poonthottam/ui/blank_screen.dart';
@@ -31,25 +32,38 @@ Future<void> _loadFonts() async {
     await loader.load();
   }
 
-  final flutterRoot = Platform.environment['FLUTTER_ROOT'] ??
+  final flutterRoot =
+      Platform.environment['FLUTTER_ROOT'] ??
       File(Platform.resolvedExecutable).parent.parent.parent.parent.parent.path;
-  final icons = File('$flutterRoot/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf');
+  final icons = File(
+    '$flutterRoot/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
+  );
   if (icons.existsSync()) {
     final loader = FontLoader('MaterialIcons')
       ..addFont(Future.value(ByteData.view(icons.readAsBytesSync().buffer)));
     await loader.load();
   }
 
-  await load('Baloo', ['BalooThambi2Latin-700.ttf', 'BalooThambi2Latin-800.ttf']);
-  await load('BalooTamil', ['BalooThambi2Tamil-700.ttf', 'BalooThambi2Tamil-800.ttf']);
+  await load('Baloo', [
+    'BalooThambi2Latin-700.ttf',
+    'BalooThambi2Latin-800.ttf',
+  ]);
+  await load('BalooTamil', [
+    'BalooThambi2Tamil-700.ttf',
+    'BalooThambi2Tamil-800.ttf',
+  ]);
   await load('KidEmoji', ['KidEmoji.ttf']);
 }
 
 void main() {
   setUpAll(_loadFonts);
 
-  Future<void> shot(WidgetTester tester, Widget screen, String name,
-      {void Function(dynamic state)? prepare}) async {
+  Future<void> shot(
+    WidgetTester tester,
+    Widget screen,
+    String name, {
+    void Function(dynamic state)? prepare,
+  }) async {
     // 1080 x 1920: Play phone screenshots must be no longer than 2:1.
     phoneSize(tester, size: const Size(1080 / 2.625, 1920 / 2.625));
     final state = makeState();
@@ -59,14 +73,29 @@ void main() {
     }
     await tester.pumpWidget(wrap(state, screen));
     await tester.pumpAndSettle();
-    await expectLater(find.byType(MaterialApp), matchesGoldenFile('out/$name.png'));
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('out/$name.png'),
+    );
   }
 
   testWidgets('home', (t) => shot(t, const HomeScreen(), '1_home'));
-  testWidgets('learn uyir', (t) => shot(t, LearnScreen(letter: Alphabet.uyir[0]), '2_learn_uyir'));
-  testWidgets('learn uyirmei',
-      (t) => shot(t, LearnScreen(letter: Alphabet.uyirmeiFamilies[0][1]), '3_learn_uyirmei'));
-  testWidgets('letters', (t) => shot(t, const LettersScreen(initialBed: Bed.uyirmei), '4_letters'));
+  testWidgets(
+    'learn uyir',
+    (t) => shot(t, LearnScreen(letter: Alphabet.uyir[0]), '2_learn_uyir'),
+  );
+  testWidgets(
+    'learn uyirmei',
+    (t) => shot(
+      t,
+      LearnScreen(letter: Alphabet.uyirmeiFamilies[0][1]),
+      '3_learn_uyirmei',
+    ),
+  );
+  testWidgets(
+    'letters',
+    (t) => shot(t, const LettersScreen(initialBed: Bed.uyirmei), '4_letters'),
+  );
   testWidgets('garden', (t) => shot(t, const GardenScreen(), '5_garden'));
 
   testWidgets('kutti', (tester) async {
@@ -84,7 +113,10 @@ void main() {
     }
     await tester.tap(find.byKey(const Key('pet-item-banana')));
     await tester.pump(const Duration(milliseconds: 500));
-    await expectLater(find.byType(MaterialApp), matchesGoldenFile('out/6_kutti.png'));
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('out/6_kutti.png'),
+    );
   });
 
   testWidgets('home with kutti', (t) async {
@@ -98,7 +130,10 @@ void main() {
     await t.pumpAndSettle();
     await t.drag(find.byType(Scrollable).first, const Offset(0, -400));
     await t.pumpAndSettle();
-    await expectLater(find.byType(MaterialApp), matchesGoldenFile('out/7_home_scrolled.png'));
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('out/7_home_scrolled.png'),
+    );
   });
 
   testWidgets('games', (t) => shot(t, const GamesScreen(), '8_games'));
@@ -116,7 +151,10 @@ void main() {
     final second = order.indexWhere((i) => i != 0 && letters[i] != letters[1]);
     if (second >= 0) await t.tap(find.byKey(Key('tile-$second')));
     await t.pump(const Duration(milliseconds: 300));
-    await expectLater(find.byType(MaterialApp), matchesGoldenFile('out/9_scramble.png'));
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('out/9_scramble.png'),
+    );
   });
 
   testWidgets('blank', (t) async {
@@ -124,7 +162,10 @@ void main() {
     await t.pumpWidget(wrap(makeState(), BlankScreen(random: Random(6))));
     await t.pump();
     await t.pump(const Duration(milliseconds: 300));
-    await expectLater(find.byType(MaterialApp), matchesGoldenFile('out/10_blank.png'));
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('out/10_blank.png'),
+    );
   });
 
   testWidgets('kutti sings', (t) async {
@@ -143,7 +184,10 @@ void main() {
     }
     await t.pump(const Duration(milliseconds: 1500));
     await t.pump(const Duration(milliseconds: 700));
-    await expectLater(find.byType(MaterialApp), matchesGoldenFile('out/11_kutti_sings.png'));
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('out/11_kutti_sings.png'),
+    );
     // Let the song finish so no timer is left running.
     await t.pump(const Duration(seconds: 10));
   });
@@ -154,7 +198,10 @@ void main() {
     await t.pump(const Duration(milliseconds: 500));
     await t.tap(find.byKey(const Key('kutti-talk')));
     await t.pump(const Duration(milliseconds: 600));
-    await expectLater(find.byType(MaterialApp), matchesGoldenFile('out/12_kutti_talks.png'));
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('out/12_kutti_talks.png'),
+    );
     await t.pump(const Duration(seconds: 6));
   });
 
@@ -163,13 +210,20 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     await tester.runAsync(() async {
-      await tester.pumpWidget(const Directionality(
-          textDirection: TextDirection.ltr, child: FeatureGraphic()));
+      await tester.pumpWidget(
+        const Directionality(
+          textDirection: TextDirection.ltr,
+          child: FeatureGraphic(),
+        ),
+      );
       final img = tester.widget<Image>(find.byType(Image));
       await precacheImage(img.image, tester.element(find.byType(Image)));
     });
     await tester.pump();
-    await expectLater(find.byType(FeatureGraphic), matchesGoldenFile('out/feature_graphic.png'));
+    await expectLater(
+      find.byType(FeatureGraphic),
+      matchesGoldenFile('out/feature_graphic.png'),
+    );
   });
 }
 
@@ -190,14 +244,35 @@ class FeatureGraphic extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: const [
-                Text('தமிழ் எழுத்துகள்',
-                    style: TextStyle(fontFamily: 'BalooTamil', fontWeight: FontWeight.w800, fontSize: 56, color: ink)),
+                Text(
+                  'தமிழ் எழுத்துகள்',
+                  style: TextStyle(
+                    fontFamily: 'BalooTamil',
+                    fontWeight: FontWeight.w800,
+                    fontSize: 56,
+                    color: ink,
+                  ),
+                ),
                 SizedBox(height: 8),
-                Text('Learn Tamil letters. Grow a garden.',
-                    style: TextStyle(fontFamily: 'Baloo', fontWeight: FontWeight.w800, fontSize: 34, color: Color(0xFF207052))),
+                Text(
+                  'Learn Tamil letters. Grow a garden.',
+                  style: TextStyle(
+                    fontFamily: 'Baloo',
+                    fontWeight: FontWeight.w800,
+                    fontSize: 34,
+                    color: Color(0xFF207052),
+                  ),
+                ),
                 SizedBox(height: 16),
-                Text('அ  ஆ  க  கா  கி',
-                    style: TextStyle(fontFamily: 'BalooTamil', fontWeight: FontWeight.w800, fontSize: 54, color: Color(0xFFE63946))),
+                Text(
+                  'அ  ஆ  க  கா  கி',
+                  style: TextStyle(
+                    fontFamily: 'BalooTamil',
+                    fontWeight: FontWeight.w800,
+                    fontSize: 54,
+                    color: Color(0xFFE63946),
+                  ),
+                ),
               ],
             ),
           ),
@@ -207,4 +282,3 @@ class FeatureGraphic extends StatelessWidget {
     );
   }
 }
-

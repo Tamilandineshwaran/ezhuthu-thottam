@@ -148,6 +148,21 @@ def main():
     for t, r, e, p, _, _ in words:
         lines.append(f"  ({q(t)}, {q(r)}, {q(e)}, {q(p)}),")
     lines.append("];")
+    lines += [
+        "",
+        "/// The theme each word sits under in word_pool.txt, in the file's order.",
+        "/// The picture word sections are built from these groups.",
+        "const Map<String, List<String>> wordPoolThemes = {",
+    ]
+    themes = {}
+    for t, _, _, _, th, _ in words:
+        themes.setdefault(th, []).append(t)
+    for th, ts in themes.items():
+        lines.append(f"  {q(th)}: [")
+        for t in ts:
+            lines.append(f"    {q(t)},")
+        lines.append("  ],")
+    lines.append("};")
     with open(DART, "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
 
