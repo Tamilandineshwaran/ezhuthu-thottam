@@ -29,7 +29,7 @@ void main() {
   });
 
   test('there are enough game words, each once', () {
-    expect(gameWords.length, greaterThanOrEqualTo(40));
+    expect(gameWords.length, greaterThanOrEqualTo(1000));
     expect(gameWords.map((w) => w.tamil).toSet().length, gameWords.length);
     for (final w in gameWords) {
       expect(w.letters.length, inInclusiveRange(2, 6));
@@ -39,7 +39,7 @@ void main() {
   group('word scramble', () {
     test('tiles never spell the word, and tapping in order solves it', () {
       final rng = Random(3);
-      for (final w in gameWords) {
+      for (final w in gameWords.where(canScramble)) {
         final p = makeScramble(w, rng);
         expect(p.order.toSet().length, w.letters.length);
         expect(
@@ -61,6 +61,12 @@ void main() {
       }
     });
 
+    test('words made of one repeated letter are left out', () {
+      final w = gameWords.firstWhere((w) => w.tamil == 'மாமா');
+      expect(canScramble(w), isFalse);
+      expect(gameWords.where(canScramble).length, greaterThan(1000));
+    });
+
     test('a wrong letter does not fit', () {
       final w = gameWords.firstWhere((w) => w.tamil == 'சக்கரம்');
       final p = makeScramble(w, Random(1));
@@ -76,6 +82,44 @@ void main() {
   });
 
   group('fill in the blank', () {
+    for (final (name, canOpen) in [('free', free), ('full', all)]) {
+      test(
+        '$name: rounds hide letters all over the word, not just the end',
+        () {
+          final rng = Random(11);
+          final places = <BlankPlace, int>{};
+          var lastPulli = 0;
+          for (var r = 0; r < 200; r++) {
+            final round = makeBlankRound(rng, canOpen: canOpen);
+            expect(round, hasLength(wordsPerRound));
+            expect(round.map((p) => p.word.tamil).toSet(), hasLength(5));
+            final ends = round.where((p) => p.place == BlankPlace.end).length;
+            expect(ends, lessThanOrEqualTo(1));
+            for (final p in round) {
+              places.update(p.place, (n) => n + 1, ifAbsent: () => 1);
+              if (p.place == BlankPlace.end && p.answer.bed == Bed.mei) {
+                lastPulli++;
+              }
+            }
+          }
+          // 1000 blanks: about 2 in 5 at the start, 2 in 5 inside, 1 in 5 at
+          // the end.
+          expect(places[BlankPlace.start]!, greaterThan(300));
+          expect(places[BlankPlace.middle]!, greaterThan(300));
+          expect(places[BlankPlace.end]!, lessThanOrEqualTo(200));
+          expect(lastPulli, lessThanOrEqualTo(200));
+        },
+      );
+    }
+
+    test('a single word asks inside letters before the last one', () {
+      final w = gameWords.firstWhere((w) => w.tamil == 'மரம்');
+      for (var seed = 0; seed < 20; seed++) {
+        final p = makeBlank(w, Random(seed), canOpen: all)!;
+        expect(p.place, isNot(BlankPlace.end));
+      }
+    });
+
     test('the answer is the missing letter and choices differ', () {
       final rng = Random(5);
       var made = 0;

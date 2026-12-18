@@ -1,0 +1,1060 @@
+# Word pool for the word games: tamil|english|emoji (emoji may be empty).
+# Lines starting with "## " name the theme of the words under them.
+# Written for this app from everyday Tamil; no outside word list was copied.
+# Spellings need a check by a Tamil reader before release.
+# Build: python3 tool/words/build_pool.py (writes lib/data/word_pool.dart).
+
+## animals
+பசு|cow|🐄
+மாடு|cattle|🐄
+காளை|bull|🐂
+எருமை|buffalo|🐃
+எருது|ox|🐂
+கன்று|calf|🐄
+குட்டி|baby animal|
+கழுதை|donkey|🫏
+சிறுத்தை|leopard|🐆
+நரி|fox|🦊
+மான்|deer|🦌
+புள்ளிமான்|spotted deer|🦌
+குரங்கு|monkey|🐒
+பன்றி|pig|🐖
+நீர்யானை|hippopotamus|🦛
+வரிக்குதிரை|zebra|🦓
+கங்காரு|kangaroo|🦘
+பாண்டா|panda|🐼
+கீரி|mongoose|
+பாம்பு|snake|🐍
+பல்லி|lizard|🦎
+முதலை|crocodile|🐊
+ஓணான்|garden lizard|🦎
+நத்தை|snail|🐌
+வௌவால்|bat (animal)|🦇
+செம்மறி|sheep|🐑
+பூனைக்குட்டி|kitten|🐈
+நாய்க்குட்டி|puppy|🐶
+யானைக்குட்டி|baby elephant|🐘
+புலிக்குட்டி|tiger cub|🐯
+காட்டெருமை|bison|🦬
+விலங்கு|animal|🐾
+மிருகம்|wild animal|
+திமிங்கிலம்|whale|🐋
+சுறா|shark|🦈
+டால்பின்|dolphin|🐬
+நண்டு|crab|🦀
+இறால்|prawn|🦐
+கணவாய்|squid|🦑
+சிப்பி|oyster shell|🦪
+கடல்குதிரை|seahorse|
+தேவாங்கு|slow loris|
+நீர்நாய்|otter|🦦
+டைனோசர்|dinosaur|🦕
+கழுதைப்புலி|hyena|
+கொம்பு|horn|
+வால்|tail|
+தந்தம்|tusk|
+துதிக்கை|trunk of an elephant|
+பிடரி|mane|
+குளம்பு|hoof|
+செதில்|fish scale|
+தோகை|peacock's tail|
+கூண்டு|cage|
+தொழுவம்|cow shed|
+
+## birds
+காகம்|crow|🐦
+குருவி|sparrow|🐦
+புறா|pigeon|🕊️
+கோழி|hen|🐔
+சேவல்|rooster|🐓
+குஞ்சு|chick|🐥
+கோழிக்குஞ்சு|baby chick|🐤
+வாத்து|duck|🦆
+அன்னம்|swan|🦢
+கழுகு|eagle|🦅
+ஆந்தை|owl|🦉
+கொக்கு|heron|
+நாரை|stork|
+மைனா|myna bird|
+குயில்|cuckoo|
+மரங்கொத்தி|woodpecker|
+தீக்கோழி|ostrich|
+பருந்து|kite (bird)|
+வான்கோழி|turkey|🦃
+பென்குயின்|penguin|🐧
+மீன்கொத்தி|kingfisher|
+காடை|quail|
+கூடு|nest|🪺
+முட்டை|egg|🥚
+இறகு|feather|🪶
+சிறகு|wing|🪽
+அலகு|beak|
+
+## small creatures
+எறும்பு|ant|🐜
+தேனீ|bee|🐝
+கொசு|mosquito|🦟
+சிலந்தி|spider|🕷️
+வண்டு|beetle|🪲
+வெட்டுக்கிளி|grasshopper|🦗
+மின்மினி|firefly|
+தும்பி|dragonfly|
+புழு|worm|🪱
+மண்புழு|earthworm|🪱
+தேன்|honey|🍯
+தேன்கூடு|beehive|
+சிலந்திவலை|spider web|🕸️
+
+## fruits
+பழம்|fruit|
+மாம்பழம்|mango|🥭
+மாங்காய்|raw mango|🥭
+வாழைப்பழம்|banana|🍌
+பலாப்பழம்|jackfruit|
+பலா|jackfruit tree|
+ஆப்பிள்|apple|🍎
+ஆரஞ்சு|orange|🍊
+திராட்சை|grapes|🍇
+அன்னாசி|pineapple|🍍
+தர்பூசணி|watermelon|🍉
+கொய்யா|guava|
+பப்பாளி|papaya|
+மாதுளை|pomegranate|
+எலுமிச்சை|lemon|🍋
+தேங்காய்|coconut|🥥
+இளநீர்|tender coconut|🥥
+நெல்லிக்காய்|gooseberry|
+சப்போட்டா|sapota|
+சீதாப்பழம்|custard apple|
+பேரிக்காய்|pear|🍐
+பேரீச்சை|dates|
+நாவல்பழம்|jamun fruit|
+முலாம்பழம்|melon|🍈
+செர்ரி|cherry|🍒
+அத்தி|fig|
+இலந்தை|jujube fruit|
+நுங்கு|palm fruit|
+முந்திரி|cashew|
+வேர்க்கடலை|peanut|🥜
+கடலை|groundnut|🥜
+பாதாம்|almond|
+கரும்பு|sugarcane|
+விதை|seed|🌱
+கொட்டை|nut|
+தோல்|skin|
+காய்|unripe fruit|
+கனி|ripe fruit|
+
+## vegetables
+காய்கறி|vegetables|🥕
+கிழங்கு|root vegetable|🥔
+வெங்காயம்|onion|🧅
+பூண்டு|garlic|🧄
+இஞ்சி|ginger|🫚
+கேரட்|carrot|🥕
+முள்ளங்கி|radish|
+பீட்ரூட்|beetroot|
+கத்தரி|brinjal|🍆
+வெண்டைக்காய்|ladies' finger|
+பாகற்காய்|bitter gourd|
+புடலங்காய்|snake gourd|
+சுரைக்காய்|bottle gourd|
+பூசணிக்காய்|pumpkin|🎃
+வெள்ளரி|cucumber|🥒
+அவரைக்காய்|broad beans|
+பட்டாணி|peas|🫛
+சோளம்|corn|🌽
+மிளகாய்|chilli|🌶️
+குடைமிளகாய்|capsicum|🫑
+கீரை|greens|🥬
+கொத்தமல்லி|coriander|
+கறிவேப்பிலை|curry leaves|
+புதினா|mint|
+முருங்கை|drumstick|
+வாழைக்காய்|raw banana|
+வாழைப்பூ|banana flower|
+வாழைத்தண்டு|banana stem|
+காளான்|mushroom|🍄
+சுண்டைக்காய்|turkey berry|
+கோவைக்காய்|ivy gourd|
+மரவள்ளி|tapioca|
+மிளகு|pepper|
+சீரகம்|cumin|
+கடுகு|mustard seeds|
+எள்|sesame|
+பருப்பு|lentils|
+பயறு|green gram|
+உளுந்து|black gram|
+கொள்ளு|horse gram|
+அரிசி|rice grains|🍚
+நெல்|paddy|🌾
+கோதுமை|wheat|🌾
+ராகி|ragi|
+கம்பு|pearl millet|
+தானியம்|grain|🌾
+சுக்கு|dry ginger|
+புளி|tamarind|
+
+## food
+சாதம்|cooked rice|🍚
+சோறு|rice|🍚
+இட்லி|idli|
+தோசை|dosai|
+வடை|vadai|
+சாம்பார்|sambar|🍲
+ரசம்|rasam|🍲
+சட்னி|chutney|
+பூரி|poori|
+சப்பாத்தி|chapati|🫓
+உப்புமா|upma|
+பணியாரம்|paniyaram|
+ஆப்பம்|appam|
+இடியாப்பம்|idiyappam|
+புட்டு|puttu|
+கொழுக்கட்டை|kozhukattai|
+பாயசம்|payasam|
+லட்டு|laddu|
+முறுக்கு|murukku|
+அதிரசம்|adhirasam|
+அல்வா|halwa|
+கேசரி|kesari|
+போளி|poli|
+போண்டா|bonda|
+பக்கோடா|pakoda|
+சேவை|sevai|
+ஊத்தப்பம்|uthappam|
+தயிர்சாதம்|curd rice|
+சுண்டல்|sundal|
+சமோசா|samosa|
+பிரியாணி|biryani|
+குழம்பு|kuzhambu|🍛
+கறி|curry|🍛
+பொரியல்|poriyal|
+அப்பளம்|appalam|
+ஊறுகாய்|pickle|
+சாப்பாடு|meal|🍱
+உணவு|food|🍽️
+சிற்றுண்டி|snack|
+மிட்டாய்|sweets|🍬
+தேன்மிட்டாய்|honey sweet|🍬
+இனிப்பு|sweet|🍭
+கேக்|cake|🎂
+ரொட்டி|bread|🍞
+வெண்ணெய்|butter|🧈
+நெய்|ghee|
+தயிர்|curd|
+மோர்|buttermilk|
+பாலாடை|milk cream|
+தேநீர்|tea|🍵
+காபி|coffee|☕
+சர்க்கரை|sugar|
+வெல்லம்|jaggery|
+எண்ணெய்|oil|
+நல்லெண்ணெய்|sesame oil|
+தண்ணீர்|water|💧
+நீர்|water|💧
+சாறு|juice|🧃
+பழச்சாறு|fruit juice|🧃
+பனிக்கூழ்|ice cream|🍦
+கஞ்சி|rice porridge|🥣
+பொரி|puffed rice|
+அவல்|flattened rice|
+மாவு|flour|
+வத்தல்|sun-dried vegetables|
+
+## home
+அறை|room|🚪
+கதவு|door|🚪
+சன்னல்|window|🪟
+சுவர்|wall|🧱
+கூரை|roof|🏠
+தரை|floor|
+படிக்கட்டு|stairs|
+மாடி|upstairs|
+சமையலறை|kitchen|
+குளியலறை|bathroom|🛁
+குளியல்|bath|🛁
+தோட்டம்|garden|🌻
+முற்றம்|courtyard|
+வாசல்|doorway|
+திண்ணை|front porch|
+நாற்காலி|chair|🪑
+மேசை|table|
+கட்டில்|cot|🛏️
+படுக்கை|bed|🛏️
+தலையணை|pillow|
+போர்வை|blanket|
+மெத்தை|mattress|
+பாய்|mat|
+விளக்கு|lamp|🪔
+மின்விளக்கு|electric light|💡
+மின்விசிறி|electric fan|
+விசிறி|hand fan|🪭
+கடிகாரம்|clock|⏰
+கண்ணாடி|mirror|🪞
+சீப்பு|comb|
+சோப்பு|soap|🧼
+பற்பசை|toothpaste|
+பல்துலக்கி|toothbrush|🪥
+துண்டு|towel|
+வாளி|bucket|🪣
+குவளை|mug|
+குடம்|water pot|🏺
+பானை|clay pot|🏺
+பாத்திரம்|vessel|
+தட்டு|plate|🍽️
+கிண்ணம்|bowl|🥣
+கரண்டி|spoon|🥄
+அகப்பை|ladle|
+டம்ளர்|tumbler|🥛
+தாம்பாளம்|tray|
+அடுப்பு|stove|
+சட்டி|frying pan|🍳
+தோசைக்கல்|dosai pan|
+அம்மி|grinding stone|
+உரல்|mortar|
+உலக்கை|pestle|
+பெட்டி|box|📦
+கைப்பை|handbag|👜
+பணப்பை|purse|👛
+புட்டி|bottle|🍼
+மூடி|lid|
+கூடை|basket|🧺
+சாவி|key|🔑
+பூட்டு|lock|🔒
+கயிறு|rope|🪢
+குடை|umbrella|☂️
+செருப்பு|sandals|🩴
+காலணி|shoe|👟
+தொலைபேசி|telephone|☎️
+கைபேசி|mobile phone|📱
+தொலைக்காட்சி|television|📺
+வானொலி|radio|📻
+கணினி|computer|💻
+புகைப்படம்|photograph|🖼️
+படம்|picture|🖼️
+பொம்மை|doll|🧸
+குப்பை|rubbish|🗑️
+துடைப்பம்|broom|🧹
+தொட்டில்|cradle|
+ஊஞ்சல்|swing|
+அலமாரி|cupboard|
+பீரோ|wardrobe|
+திரைச்சீலை|curtain|
+மணி|bell|🔔
+மின்சாரம்|electricity|⚡
+ஆணி|nail (metal)|
+சுத்தியல்|hammer|🔨
+நூல்|thread|🧵
+பொத்தான்|button|
+குழாய்|tap|🚰
+கிணறு|well|
+கம்பி|wire|
+குச்சி|stick|
+தடி|walking stick|
+பலகை|plank|🪵
+கொசுவலை|mosquito net|
+சாக்கு|sack|
+கோணி|gunny bag|
+நீராவி|steam|
+வாசனை|fragrance|
+
+## body
+உடல்|body|
+தலை|head|
+முடி|hair|
+காது|ear|👂
+மூக்கு|nose|👃
+வாய்|mouth|👄
+உதடு|lips|👄
+நாக்கு|tongue|👅
+முகம்|face|🙂
+கன்னம்|cheek|
+நெற்றி|forehead|
+புருவம்|eyebrow|
+இமை|eyelid|
+கழுத்து|neck|
+தோள்|shoulder|
+விரல்|finger|☝️
+நகம்|fingernail|💅
+கட்டைவிரல்|thumb|👍
+முழங்கை|elbow|
+மணிக்கட்டு|wrist|
+உள்ளங்கை|palm|
+வயிறு|tummy|
+முதுகு|back|
+நெஞ்சு|chest|
+கால்|leg|🦵
+பாதம்|foot|🦶
+முழங்கால்|knee|
+குதிகால்|heel|
+இதயம்|heart|❤️
+மூளை|brain|🧠
+எலும்பு|bone|🦴
+கண்ணீர்|tears|
+சிரிப்பு|laughter|😄
+மீசை|moustache|
+தாடி|beard|🧔
+குரல்|voice|🗣️
+மூச்சு|breath|
+
+## family and people
+அம்மா|mother|👩
+அப்பா|father|👨
+தாய்|mother|👩
+தந்தை|father|👨
+தாத்தா|grandfather|👴
+பாட்டி|grandmother|👵
+அண்ணன்|elder brother|👦
+அண்ணா|elder brother|👦
+அக்கா|elder sister|👧
+தம்பி|younger brother|👦
+தங்கை|younger sister|👧
+மாமா|uncle|
+அத்தை|aunt|
+சித்தி|aunt|
+சித்தப்பா|uncle|
+பெரியப்பா|uncle|
+பெரியம்மா|aunt|
+குழந்தை|child|👶
+பாப்பா|baby|👶
+மகன்|son|
+மகள்|daughter|
+பேரன்|grandson|
+பேத்தி|granddaughter|
+குடும்பம்|family|👪
+இரட்டையர்|twins|
+நண்பன்|friend|
+நண்பர்|friend|
+தோழி|girl's friend|
+பையன்|boy|👦
+சிறுவன்|little boy|👦
+சிறுமி|little girl|👧
+பெண்|woman|👩
+ஆண்|man|👨
+மனிதர்|person|
+மக்கள்|people|👥
+முதியவர்|elderly person|
+ஆசிரியர்|teacher|
+மாணவன்|student|
+மாணவி|student|
+மருத்துவர்|doctor|
+செவிலியர்|nurse|
+விவசாயி|farmer|
+மீனவர்|fisherman|
+தச்சர்|carpenter|
+குயவர்|potter|
+தையல்காரர்|tailor|
+காவலர்|police officer|👮
+ஓட்டுநர்|driver|
+விமானி|pilot|
+தபால்காரர்|postman|
+கடைக்காரர்|shopkeeper|
+பாடகர்|singer|🎤
+ஓவியர்|artist|🎨
+அரசன்|king|🤴
+அரசி|queen|👸
+இளவரசி|princess|👸
+இளவரசன்|prince|🤴
+கோமாளி|clown|🤡
+விருந்தினர்|guest|
+தலைவர்|leader|
+வீரர்|player|
+நடுவர்|referee|
+கூட்டாளி|partner|
+
+## clothes and jewels
+உடை|clothes|👕
+சட்டை|shirt|👕
+பாவாடை|skirt|👗
+சேலை|saree|🥻
+வேட்டி|veshti|
+கால்சட்டை|trousers|👖
+குல்லா|cap|🧢
+தொப்பி|hat|👒
+காலுறை|socks|🧦
+கையுறை|gloves|🧤
+கம்பளி|wool|🧶
+துப்பட்டா|dupatta|
+தாவணி|half saree|
+கைக்குட்டை|handkerchief|
+பொட்டு|bindi|
+வளையல்|bangle|
+மோதிரம்|ring|💍
+கம்மல்|earring|
+கொலுசு|anklet|
+சங்கிலி|chain|
+மாலை|garland|
+பூமாலை|flower garland|
+கிரீடம்|crown|👑
+பட்டு|silk|
+பருத்தி|cotton|
+முத்து|pearl|
+தங்கம்|gold|🥇
+வைரம்|diamond|💎
+தையல்|stitching|
+
+## school and play
+பள்ளி|school|🏫
+வகுப்பு|class|
+நோட்டு|notebook|📓
+எழுதுகோல்|pen|🖊️
+பேனா|pen|🖊️
+பென்சில்|pencil|✏️
+அழிப்பான்|eraser|
+அளவுகோல்|ruler|📏
+புத்தகப்பை|school bag|🎒
+கரும்பலகை|blackboard|
+பாடம்|lesson|
+பாட்டு|song|🎵
+கதை|story|
+கவிதை|poem|
+ஓவியம்|painting|🎨
+வண்ணம்|colour|🌈
+நிறம்|colour|🌈
+தூரிகை|paintbrush|🖌️
+காகிதம்|paper|📄
+கடிதம்|letter (post)|✉️
+எழுத்து|letter (alphabet)|
+சொல்|word|
+வாக்கியம்|sentence|
+எண்|number|🔢
+கணக்கு|sum|➕
+விடை|answer|
+பதில்|reply|
+கேள்வி|question|❓
+தேர்வு|exam|📝
+மதிப்பெண்|marks|
+பரிசு|prize|🎁
+விளையாட்டு|game|
+பம்பரம்|spinning top|
+கோலிக்குண்டு|marbles|
+பல்லாங்குழி|pallanguzhi game|
+கண்ணாமூச்சி|hide and seek|
+கபடி|kabaddi|
+சதுரங்கம்|chess|♟️
+தாயம்|dice game|🎲
+சறுக்கு|slide|
+பலூன்|balloon|🎈
+மேளம்|drum|🥁
+குழல்|flute|🪈
+வீணை|veena|
+யாழ்|harp|
+நடனம்|dance|💃
+ஆட்டம்|dancing|💃
+ஓட்டம்|race|🏃
+நீச்சல்|swimming|🏊
+மட்டை|bat (cricket)|🏏
+கிரிக்கெட்|cricket|🏏
+கால்பந்து|football|⚽
+வலை|net|
+புதிர்|puzzle|🧩
+விடுமுறை|holiday|
+நூலகம்|library|📚
+அட்டை|card|
+முத்திரை|stamp|
+பசை|glue|
+போட்டி|competition|
+வெற்றி|victory|🏆
+தோல்வி|defeat|
+பயிற்சி|practice|
+முயற்சி|effort|
+கல்வி|education|
+அறிவு|knowledge|
+
+## nature
+இயற்கை|nature|
+வானம்|sky|
+விண்மீன்|star|⭐
+வானவில்|rainbow|🌈
+இடி|thunder|⛈️
+மின்னல்|lightning|⚡
+காற்று|wind|🌬️
+தென்றல்|breeze|
+புயல்|storm|🌀
+சூறாவளி|cyclone|🌀
+பனி|snow|❄️
+பனிமனிதன்|snowman|⛄
+பனிக்கட்டி|ice|🧊
+பனிமலை|snowy mountain|🏔️
+வெயில்|sunshine|☀️
+குளிர்|cold|🥶
+வெப்பம்|heat|🥵
+வெள்ளம்|flood|🌊
+பகல்|daytime|
+இரவு|night|🌃
+காலை|morning|🌅
+மதியம்|noon|
+அந்தி|dusk|
+அலை|wave|🌊
+கரை|shore|
+மணல்|sand|
+கடற்கரை|beach|🏖️
+ஆறு|six|
+நதி|river|
+குளம்|pond|
+ஏரி|lake|
+அருவி|waterfall|
+ஆற்றங்கரை|riverbank|
+மலை|mountain|⛰️
+குன்று|hill|
+காடு|forest|🌲
+செடி|plant|🪴
+தாவரம்|plant|🪴
+கொடி|flag|🚩
+மலர்|flower|🌸
+தாமரை|lotus|🪷
+மல்லிகை|jasmine|
+சூரியகாந்தி|sunflower|🌻
+செம்பருத்தி|hibiscus|🌺
+அல்லி|water lily|
+பூச்செடி|flowering plant|
+பூந்தோட்டம்|flower garden|🌷
+பூங்கொத்து|bouquet|💐
+புல்|grass|🌱
+வேர்|root|
+கிளை|branch|
+மரக்கிளை|tree branch|
+தண்டு|stem|
+மொட்டு|bud|
+முள்|thorn|
+பாசி|moss|
+வயல்|field|🌾
+தென்னைமரம்|coconut tree|🌴
+பனைமரம்|palm tree|🌴
+ஆலமரம்|banyan tree|
+வேப்பமரம்|neem tree|
+அரசமரம்|peepal tree|
+புளியமரம்|tamarind tree|
+மாமரம்|mango tree|
+தேக்கு|teak|
+சந்தனம்|sandalwood|
+துளசி|tulsi|
+வேம்பு|neem|
+மூங்கில்|bamboo|🎋
+கல்|stone|🪨
+பாறை|rock|🪨
+மண்|soil|
+சேறு|mud|
+தூசி|dust|
+நெருப்பு|fire|🔥
+புகை|smoke|
+ஒளி|light|💡
+நிழல்|shadow|
+உலகம்|world|🌍
+பூமி|earth|🌏
+கோள்|planet|🪐
+தீவு|island|🏝️
+பாலைவனம்|desert|🏜️
+எரிமலை|volcano|🌋
+குகை|cave|
+பள்ளம்|pit|
+பவளம்|coral|🪸
+மீன்தொட்டி|fish tank|
+பருவம்|season|
+கோடை|summer|
+மழைக்காலம்|rainy season|
+குளிர்காலம்|winter|
+வசந்தம்|spring|
+பிறை|crescent moon|🌙
+சந்திரன்|moon|🌙
+விண்வெளி|space|🚀
+ராக்கெட்|rocket|🚀
+பசுமை|greenery|
+
+## places
+ஊர்|hometown|
+கிராமம்|village|
+நகரம்|city|🏙️
+தெரு|street|
+சாலை|road|🛣️
+பாலம்|bridge|🌉
+கடை|shop|🏪
+சந்தை|market|
+கோயில்|temple|🛕
+தேவாலயம்|church|⛪
+பள்ளிவாசல்|mosque|🕌
+பூங்கா|park|🏞️
+அஞ்சலகம்|post office|🏤
+வங்கி|bank|🏦
+அலுவலகம்|office|🏢
+தொழிற்சாலை|factory|🏭
+அரண்மனை|palace|🏰
+கோட்டை|fort|🏯
+கூடாரம்|tent|⛺
+குடிசை|hut|🛖
+மாளிகை|mansion|
+உணவகம்|restaurant|
+நிலையம்|station|
+துறைமுகம்|harbour|
+பண்ணை|farm|
+மைதானம்|playground|
+நாடு|country|
+இந்தியா|India|
+தமிழ்நாடு|Tamil Nadu|
+தமிழ்|Tamil|
+சென்னை|Chennai|
+மதுரை|Madurai|
+வழி|way|
+சுரங்கம்|tunnel|
+கோபுரம்|temple tower|
+சிலை|statue|
+
+## vehicles
+வண்டி|cart|
+மாட்டுவண்டி|bullock cart|
+மிதிவண்டி|bicycle|🚲
+பேருந்து|bus|🚌
+தொடர்வண்டி|train|🚆
+ரயில்|train|🚆
+விமானம்|aeroplane|✈️
+படகு|boat|⛵
+தோணி|small boat|🛶
+கட்டுமரம்|catamaran|
+மகிழுந்து|motor car|🚗
+லாரி|lorry|🚚
+ஆட்டோ|auto rickshaw|🛺
+உலங்கூர்தி|helicopter|🚁
+ஊர்தி|vehicle|
+பயணம்|journey|
+
+## colours shapes numbers time
+சிவப்பு|red|🔴
+பச்சை|green|🟢
+நீலம்|blue|🔵
+வெள்ளை|white|⚪
+கருப்பு|black|⚫
+ஊதா|purple|🟣
+பழுப்பு|brown|🟤
+சாம்பல்|grey|
+வட்டம்|circle|⭕
+சதுரம்|square|🟦
+முக்கோணம்|triangle|🔺
+செவ்வகம்|rectangle|
+புள்ளி|dot|
+கோடு|line|
+ஒன்று|one|
+இரண்டு|two|
+மூன்று|three|
+நான்கு|four|
+ஏழு|seven|
+எட்டு|eight|
+ஒன்பது|nine|
+பத்து|ten|🔟
+நூறு|hundred|💯
+ஆயிரம்|thousand|
+சுழியம்|zero|
+முதல்|first|🥇
+கடைசி|last|
+பாதி|half|
+நேரம்|time|⏰
+நாள்|day|
+வாரம்|week|
+மாதம்|month|🗓️
+ஆண்டு|year|
+இன்று|today|
+நேற்று|yesterday|
+நாளை|tomorrow|
+இப்போது|now|
+பிறகு|later|
+ஞாயிறு|Sunday|
+திங்கள்|Monday|
+செவ்வாய்|Tuesday|
+புதன்|Wednesday|
+வியாழன்|Thursday|
+வெள்ளி|Friday|
+சனி|Saturday|
+பிறந்தநாள்|birthday|🎂
+சித்திரை|Chithirai month|
+மார்கழி|Margazhi month|
+முன்|front|
+பின்|back|
+மேலே|up|⬆️
+கீழே|down|⬇️
+உள்ளே|inside|
+வெளியே|outside|
+இடது|left|⬅️
+வலது|right|➡️
+அருகில்|near|
+தூரம்|far|
+நடுவில்|in the middle|
+அளவு|size|
+எடை|weight|⚖️
+
+## doing words
+ஓடு|run|🏃
+நட|walk|🚶
+குதி|jump|
+பாடு|sing|🎤
+படி|read|📖
+எழுது|write|✍️
+வரை|draw|✏️
+பேசு|speak|🗣️
+கேள்|listen|👂
+பார்|look|👀
+சிரி|laugh|😄
+அழு|cry|😢
+தூங்கு|sleep|😴
+எழுந்திரு|wake up|
+சாப்பிடு|eat|🍽️
+குடி|drink|🥤
+கழுவு|wash|
+குளி|bathe|🛁
+விளையாடு|play|
+உட்கார்|sit down|🪑
+நில்|stand|
+கொடு|give|🎁
+எடு|take|
+திற|open|
+மூடு|close|
+தள்ளு|push|
+இழு|pull|
+தூக்கு|lift|
+வீசு|throw|
+பிடி|catch|
+கட்டு|tie|
+வெட்டு|cut|✂️
+ஒட்டு|stick|
+தேடு|search|🔍
+கண்டுபிடி|find|
+கற்றுக்கொள்|learn|
+சொல்லு|say|
+செய்|do|
+சமை|cook|🍳
+துடை|wipe|
+நீந்து|swim|🏊
+பற|fly|
+ஏறு|climb|
+இறங்கு|get down|
+தொடு|touch|
+கட்டிப்பிடி|hug|🤗
+முத்தம்|kiss|😘
+உதவு|help|🤝
+உதவி|help|🤝
+வணங்கு|greet|🙏
+நினை|think|🤔
+எண்ணு|count|
+வாங்கு|buy|🛒
+அனுப்பு|send|
+அழை|call|📞
+காத்திரு|wait|⏳
+ஓய்வெடு|rest|
+தூவு|sprinkle|
+நடு|plant a seed|🌱
+ஊற்று|pour|
+கலக்கு|mix|🥄
+பிசை|knead|
+உருட்டு|roll|
+மடி|fold|
+அடுக்கு|stack|📚
+திருப்பு|turn|
+சுற்று|spin|
+ஆட்டு|shake|
+குலுக்கு|jiggle|
+அசை|move|
+நிறுத்து|stop|🛑
+தொடங்கு|start|
+வளர்|grow|🌱
+பல்துலக்கு|brush teeth|🪥
+விழு|fall|
+எழு|rise|
+தாண்டு|jump over|
+பகிர்|share|
+கவனி|pay attention|
+பழகு|make friends|
+ஓட்டு|drive|
+சவாரி|ride|
+பறி|pick (flowers)|
+தங்கு|stay|
+படு|lie down|
+நீட்டு|stretch|
+மிதி|pedal|
+உதை|kick|⚽
+சேர்|join|
+பிரி|separate|
+கூட்டு|add up|➕
+கழி|take away|➖
+வகு|divide|➗
+ரசி|enjoy|
+காட்டு|show|
+மறை|hide|
+அணி|wear|
+கழற்று|take off|
+போடு|put|
+சுவாசி|breathe|
+அள்ளு|scoop|
+நிரப்பு|fill|
+ஊது|blow|🌬️
+கூவு|crow (call)|🐓
+குரை|bark|🐕
+கத்து|shout|
+பதுங்கு|crouch|
+தவழ்|crawl|👶
+குனி|bend down|
+நிமிர்|stand straight|
+சாய்|lean|
+உருகு|melt|
+உறை|freeze|🧊
+கொதி|boil|
+வறு|roast|
+அவி|steam|
+சுடு|bake|
+
+## describing words
+பெரிய|big|
+சிறிய|small|
+நீளம்|length|📏
+உயரம்|height|
+குட்டை|short|
+அழகு|beauty|✨
+அழகான|beautiful|✨
+நல்ல|good|👍
+கெட்ட|bad|👎
+புதிய|new|
+பழைய|old|
+சூடு|hot|🔥
+புளிப்பு|sour|🍋
+கசப்பு|bitter|
+காரம்|spicy|🌶️
+மென்மை|softness|
+கடினம்|hard|
+வேகம்|speed|💨
+வேகமாக|quickly|
+மெதுவாக|slowly|🐢
+சீக்கிரம்|soon|
+நிறைய|plenty|
+கொஞ்சம்|a little|
+எல்லாம்|everything|
+சில|some|
+சுத்தம்|clean|🧼
+அழுக்கு|dirt|
+ஈரம்|wet|💧
+சத்தம்|noise|🔊
+அமைதி|calm|🤫
+இருட்டு|darkness|🌑
+வெளிச்சம்|brightness|
+முழு|whole|
+காலி|empty|
+கனம்|heavy|
+லேசு|light (not heavy)|🪶
+அகலம்|width|
+ஆழம்|depth|
+மெல்லிய|thin|
+தடிமன்|thick|
+கூர்மை|sharpness|
+இளம்|young|
+பளபளப்பு|shine|✨
+இனிமை|sweetness|
+அருமை|wonderful|
+பெருமை|pride|
+ஒன்றாக|together|
+தனியாக|alone|
+எப்போதும்|always|
+சரி|right|👌
+தவறு|wrong|❌
+உண்மை|truth|
+பொய்|lie|
+வலிமை|strength|💪
+தைரியம்|courage|
+பசி|hunger|
+தாகம்|thirst|
+தூக்கம்|sleepiness|😴
+சுவை|taste|😋
+
+## feelings and manners
+மகிழ்ச்சி|happiness|😊
+கோபம்|anger|😠
+பயம்|fear|😨
+வருத்தம்|sadness|😔
+ஆச்சரியம்|surprise|😮
+அன்பு|love|💕
+பாசம்|affection|
+நட்பு|friendship|
+கனவு|dream|💭
+ஆசை|wish|
+நம்பிக்கை|hope|
+பொறுமை|patience|
+நேர்மை|honesty|
+பணிவு|humility|
+ஒற்றுமை|unity|
+புன்னகை|smile|😊
+மன்னிப்பு|sorry|
+வாழ்த்து|wishes|🎉
+நன்றி|thank you|🙏
+வணக்கம்|hello|🙏
+தயவுசெய்து|please|
+ஆம்|yes|
+இல்லை|no|
+கற்பனை|imagination|
+இசை|music|🎶
+
+## questions and pointing words
+ஏன்|why|
+என்ன|what|
+எங்கே|where|
+எப்படி|how|
+யார்|who|
+எப்போது|when|
+எது|which|
+இங்கே|here|
+அங்கே|there|
+இது|this|
+அது|that|
+நான்|I|
+நாம்|we|
+அவன்|he|
+அவள்|she|
+அவர்கள்|they|
+என்|my|
+உன்|your|
+எனக்கு|for me|
+
+## festivals and culture
+பொங்கல்|Pongal|
+தீபாவளி|Deepavali|🪔
+கோலம்|kolam|
+தீபம்|lamp flame|🪔
+விழா|festival|🎉
+திருவிழா|temple festival|
+பட்டாசு|crackers|🎆
+மத்தாப்பு|sparkler|🎇
+தோரணம்|festoon|
+வாழையிலை|banana leaf|
+மாவிலை|mango leaf|
+திருக்குறள்|Thirukkural|
+பரதம்|Bharatham dance|
+தவில்|thavil drum|
+மிருதங்கம்|mridangam|
+பறை|parai drum|🥁
+கும்மி|kummi dance|
+கோலாட்டம்|kolattam dance|
+விருந்து|feast|
+தேர்|temple chariot|
+கொண்டாட்டம்|celebration|🎉
+
+## everyday things
+பணம்|money|💰
+காசு|coin|🪙
+பொருள்|thing|
+வேலை|work|
+பெயர்|name|
+ஒலி|sound|🔊
+மொழி|language|
+செய்தி|news|
+வாழ்க்கை|life|
+அடையாளம்|sign|
+கூட்டம்|crowd|
+வரிசை|queue|
+பக்கம்|page|📄
+முகவரி|address|
+அஞ்சல்|post|📮
+வரைபடம்|map|🗺️
+திசை|direction|🧭
+மருந்து|medicine|💊
+காயம்|wound|🩹
+சளி|cold (illness)|🤧
+காய்ச்சல்|fever|🤒
+இருமல்|cough|
+தும்மல்|sneeze|🤧
+நலம்|wellbeing|
+சுமை|load|

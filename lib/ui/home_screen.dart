@@ -12,6 +12,7 @@ import 'letters_screen.dart';
 import 'games_screen.dart';
 import 'theme.dart';
 import 'trace_screen.dart';
+import 'word_sections_screen.dart';
 import 'widgets.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -107,6 +108,9 @@ class HomeScreen extends StatelessWidget {
               toSpend: app.flowersToSpend,
               onTap: () => go(const PetScreen()),
             );
+            final words = _WordsCard(
+              onTap: () => go(const WordSectionsScreen()),
+            );
             final grid = GridView.count(
               crossAxisCount: 2,
               mainAxisSpacing: 14,
@@ -126,7 +130,17 @@ class HomeScreen extends StatelessWidget {
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Expanded(child: grid),
+                          Expanded(
+                            child: SingleChildScrollView(
+                              child: Column(
+                                children: [
+                                  grid,
+                                  const SizedBox(height: 14),
+                                  words,
+                                ],
+                              ),
+                            ),
+                          ),
                           const SizedBox(width: 20),
                           Expanded(
                             child: Column(
@@ -155,6 +169,10 @@ class HomeScreen extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 20),
                   child: grid,
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 14, 20, 0),
+                  child: words,
                 ),
                 Padding(
                   padding: const EdgeInsets.fromLTRB(20, 14, 20, 0),
@@ -229,6 +247,79 @@ class _HomeAction extends StatelessWidget {
                   ),
                 ),
               ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Opens the picture word sections: fruits, animals, vehicles and more.
+class _WordsCard extends StatelessWidget {
+  const _WordsCard({required this.onTap});
+
+  final VoidCallback onTap;
+
+  static const List<String> _faces = ['🐘', '🍎', '🦜', '🚗', '🥕'];
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      label: 'Picture words: animals, fruits and more',
+      excludeSemantics: true,
+      child: Material(
+        key: const Key('home-words'),
+        borderRadius: BorderRadius.circular(28),
+        clipBehavior: Clip.antiAlias,
+        child: Ink(
+          decoration: const BoxDecoration(
+            gradient: LinearGradient(
+              colors: [Color(0xFFFB5607), Color(0xFFFF006E), Color(0xFF8338EC)],
+            ),
+          ),
+          child: InkWell(
+            onTap: onTap,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(16, 10, 16, 10),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        FittedBox(
+                          child: Text(
+                            'சொல் தோட்டம்',
+                            style: glyphStyle(24, color: Colors.white),
+                          ),
+                        ),
+                        const Text(
+                          'Animals, fruits and more',
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontWeight: FontWeight.w700,
+                            fontSize: 14,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Flexible(
+                    child: FittedBox(
+                      child: Text(
+                        _faces.join(),
+                        style: const TextStyle(
+                          fontSize: 34,
+                          fontFamily: fontEmoji,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         ),

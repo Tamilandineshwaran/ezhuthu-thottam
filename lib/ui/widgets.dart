@@ -489,10 +489,45 @@ class PictureWord extends StatelessWidget {
       borderRadius: BorderRadius.circular(24),
       child: Padding(
         padding: const EdgeInsets.all(8),
-        child: Text(picture, style: TextStyle(fontSize: size)),
+        child: picture.isEmpty
+            ? _WordCard(english: english, height: size * 1.2)
+            : Text(picture, style: TextStyle(fontSize: size)),
       ),
     ),
   );
+}
+
+/// Stands in for a picture when a word has none: its English meaning on a
+/// card, with a speaker to show that a tap says the word.
+class _WordCard extends StatelessWidget {
+  const _WordCard({required this.english, required this.height});
+
+  final String english;
+  final double height;
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    return Container(
+      key: const Key('word-card'),
+      constraints: BoxConstraints(minHeight: height, minWidth: 180),
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(24),
+        border: Border.all(color: Palette.line, width: 3),
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          const Icon(Icons.volume_up_rounded, color: Palette.leaf, size: 32),
+          const SizedBox(height: 4),
+          Text(english, style: text.headlineSmall, textAlign: TextAlign.center),
+        ],
+      ),
+    );
+  }
 }
 
 /// The end of a round: a flower, the score and a button to play again.

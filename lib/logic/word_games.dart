@@ -25,6 +25,10 @@ List<GameWord> pickWords(
   return pool.take(count).toList();
 }
 
+/// Words that can be mixed up: not ones like மாமா, whose letters are all
+/// the same.
+bool canScramble(GameWord w) => w.letters.toSet().length > 1;
+
 /// A word whose letters are shuffled; the child taps them back in order.
 class ScramblePuzzle {
   ScramblePuzzle(this.word, this.letters, this.order);
@@ -66,19 +70,37 @@ class BlankPuzzle {
   final int blank;
   final Letter answer;
   final List<Letter> choices;
+
+  BlankPlace get place => placeOf(blank, letters.length);
 }
 
-/// Returns null when no letter of [word] can be asked about.
+/// Where a blank sits in a word.
+enum BlankPlace { start, middle, end }
+
+BlankPlace placeOf(int spot, int length) => spot == 0
+    ? BlankPlace.start
+    : spot == length - 1
+    ? BlankPlace.end
+    : BlankPlace.middle;
+
+/// Returns null when no letter of [word] can be asked about (or none in
+/// [only], when it is given). Without [only], a letter inside the word is
+/// asked before the last letter, which is often just a pulli letter.
 BlankPuzzle? makeBlank(
   GameWord word,
   Random rng, {
   required bool Function(Letter) canOpen,
+  BlankPlace? only,
 }) {
   final letters = word.letters;
   final spots = [
     for (var i = 0; i < letters.length; i++)
-      if (letterOfGlyph(letters[i]) case final l? when canOpen(l)) i,
+      if (letterOfGlyph(letters[i]) case final l? when canOpen(l))
+        if (only == null || placeOf(i, letters.length) == only) i,
   ]..shuffle(rng);
+  // Inside letters first, the last letter only when nothing else works.
+  final last = letters.length - 1;
+  spots.sort((a, b) => (a == last ? 1 : 0) - (b == last ? 1 : 0));
   for (final spot in spots) {
     final answer = letterOfGlyph(letters[spot])!;
     // A wrong choice must not spell another game word.
@@ -92,6 +114,49 @@ BlankPuzzle? makeBlank(
     return BlankPuzzle(word, letters, spot, answer, List.unmodifiable(choices));
   }
   return null;
+}
+
+/// Where the blanks of one round sit: spread over the word, and at most one
+/// at the end of a word.
+const List<BlankPlace> _roundPlaces = [
+  BlankPlace.start,
+  BlankPlace.middle,
+  BlankPlace.end,
+  BlankPlace.start,
+  BlankPlace.middle,
+];
+
+/// One round of fill-in-the-blank puzzles, each a different word, with the
+/// missing letters at the start, in the middle and at the end of words.
+List<BlankPuzzle> makeBlankRound(
+  Random rng, {
+  required bool Function(Letter) canOpen,
+  int count = wordsPerRound,
+}) {
+  final words = pickWords(rng, count: gameWords.length, max: 6);
+  final places = [
+    for (var i = 0; i < count; i++) _roundPlaces[i % _roundPlaces.length],
+  ]..shuffle(rng);
+  final out = <BlankPuzzle>[];
+  final used = <String>{};
+  BlankPuzzle? find(BlankPlace? place) {
+    for (final w in words) {
+      if (used.contains(w.tamil)) continue;
+      final p = makeBlank(w, rng, canOpen: canOpen, only: place);
+      if (p == null) continue;
+      if (place == null && p.place == BlankPlace.end) continue;
+      return p;
+    }
+    return null;
+  }
+
+  for (final place in places) {
+    final p = find(place) ?? find(null);
+    if (p == null) continue;
+    used.add(p.word.tamil);
+    out.add(p);
+  }
+  return out;
 }
 
 final Set<String> _allWords = {for (final w in gameWords) w.tamil};

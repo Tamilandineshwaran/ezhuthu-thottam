@@ -4,7 +4,6 @@ import 'dart:math';
 import 'package:material_ui/material_ui.dart';
 
 import '../app_state.dart';
-import '../data/game_words.dart';
 import '../data/letters.dart';
 import '../logic/word_games.dart';
 import '../services/speech.dart';
@@ -60,12 +59,7 @@ class _BlankScreenState extends State<BlankScreen> {
     if (!mounted) return;
     final app = AppScope.read(context);
     round = app.startPlayRound();
-    final out = <BlankPuzzle>[];
-    for (final w in pickWords(rng, count: gameWords.length, max: 6)) {
-      final p = makeBlank(w, rng, canOpen: app.canOpen);
-      if (p != null) out.add(p);
-      if (out.length == wordsPerRound) break;
-    }
+    final out = makeBlankRound(rng, canOpen: app.canOpen);
     setState(() {
       puzzles = out;
       index = 0;
@@ -168,7 +162,9 @@ class _BlankScreenState extends State<BlankScreen> {
                     onTap: _sayWord,
                   ),
                   Text(
-                    '${p.word.roman} · ${p.word.english}',
+                    p.word.hasPicture
+                        ? '${p.word.roman} · ${p.word.english}'
+                        : p.word.roman,
                     style: text.titleMedium,
                   ),
                   const SizedBox(height: 12),

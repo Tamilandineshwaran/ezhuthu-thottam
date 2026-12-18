@@ -7,6 +7,7 @@ import 'package:poonthottam/ui/games_screen.dart';
 import 'package:poonthottam/ui/home_screen.dart';
 import 'package:poonthottam/ui/play_screen.dart';
 import 'package:poonthottam/ui/scramble_screen.dart';
+import 'package:poonthottam/ui/widgets.dart';
 
 import 'helpers.dart';
 import 'pet_test.dart' show settle;
@@ -99,5 +100,33 @@ void main() {
     await settle(t);
     expect(find.text('You got 5 of 5 words!'), findsOneWidget);
     expect(state.progress.wordWins, 5);
+  });
+
+  testWidgets('a word with no picture shows its meaning on a card', (t) async {
+    phoneSize(t);
+    var taps = 0;
+    await t.pumpWidget(
+      wrap(
+        makeState(),
+        Scaffold(
+          body: Column(
+            children: [
+              PictureWord(
+                picture: '',
+                english: 'tomorrow',
+                onTap: () => taps++,
+              ),
+              PictureWord(picture: '🐘', english: 'elephant', onTap: () {}),
+            ],
+          ),
+        ),
+      ),
+    );
+    await t.pump();
+    expect(find.byKey(const Key('word-card')), findsOneWidget);
+    expect(find.text('tomorrow'), findsOneWidget);
+    expect(find.text('🐘'), findsOneWidget);
+    await t.tap(find.text('tomorrow'));
+    expect(taps, 1);
   });
 }

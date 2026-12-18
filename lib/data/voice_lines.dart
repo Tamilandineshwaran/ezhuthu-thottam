@@ -9,6 +9,7 @@ import 'friends.dart';
 import 'game_words.dart';
 import 'kutti_lines.dart';
 import 'pet_items.dart';
+import 'word_sections.dart';
 
 /// The bundled clip for [tamil], named by a stable hash of the text. Kutti's
 /// lines are in Kutti's own higher voice, so they have their own folder.
@@ -54,3 +55,13 @@ List<String> kuttiLines() {
 
 /// Words the word games read out (spoken in the plain reading voice).
 List<String> gameLines() => {for (final w in gameWords) w.tamil}.toList();
+
+/// Section names and words the picture word sections read out (plain reading
+/// voice), apart from the ones the word games already say.
+List<String> sectionOnlyLines() {
+  final games = gameLines().toSet();
+  return [
+    for (final t in sectionLines())
+      if (!games.contains(t)) t,
+  ];
+}

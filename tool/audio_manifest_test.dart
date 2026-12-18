@@ -36,6 +36,9 @@ void main() {
     for (final t in gameLines()) {
       add(phraseAsset(t), t, 'word game', 'game');
     }
+    for (final t in sectionOnlyLines()) {
+      add(phraseAsset(t), t, 'picture words', 'game');
+    }
     final files = rows.skip(1).map((r) => r.split(',').first).toSet();
     expect(
       files.length,
