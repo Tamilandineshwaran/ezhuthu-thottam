@@ -284,7 +284,6 @@ class _Graph {
     return _angle(stroke[stroke.length - 1 - k], stroke.last);
   }
 
-
   int? _startNode(List<_Edge> open) {
     _Edge? edge;
     var index = 0;
@@ -335,7 +334,10 @@ class _Graph {
   List<List<_P>> strokes() {
     final result = <List<_P>>[];
     while (true) {
-      final open = [for (final e in edges) if (!e.removed && !e.used) e];
+      final open = [
+        for (final e in edges)
+          if (!e.removed && !e.used) e,
+      ];
       if (open.isEmpty) break;
 
       // Begin near the letter's leftmost point, the way Tamil letters are
@@ -400,7 +402,11 @@ List<({double x, double y})> _smooth(List<_P> pts) {
           return (x: pts[i].x.toDouble(), y: pts[i].y.toDouble());
         }
         var sx = 0.0, sy = 0.0, c = 0;
-        for (var j = math.max(0, i - r); j <= math.min(pts.length - 1, i + r); j++) {
+        for (
+          var j = math.max(0, i - r);
+          j <= math.min(pts.length - 1, i + r);
+          j++
+        ) {
           sx += pts[j].x;
           sy += pts[j].y;
           c++;

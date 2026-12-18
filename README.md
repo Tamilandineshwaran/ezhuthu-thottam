@@ -18,7 +18,7 @@ Requirements: see the "A Aa Poonthottam: product requirements" Claude Doc (writt
 | --- | --- |
 | `lib/data/letters.dart` | All 247 letters (12 uyir, 18 mei, aytham, 216 uyirmei) with example words |
 | `lib/logic/` | Progress and garden stages, trace scoring, quiz rounds, the grown-up gate. No Flutter UI code, fully unit tested |
-| `lib/services/` | Saving progress on the device, voice (bundled clips first, the phone's Tamil voice only as backup), Play billing |
+| `lib/services/` | Saving progress on the device, voice (the phone's offline Tamil voice first, bundled clips as backup), Play billing |
 | `lib/ui/` | Screens: home, learn, trace, games (letter quiz, word scramble, fill in the blank), all letters, garden, Kutti's corner, grown-ups |
 | `lib/data/game_words.dart` | Words for the word games (about 1,060, with the pool below) |
 | `tool/words/word_pool.txt` | The word games' pool of 1,000+ everyday Tamil words, with English and an emoji where one fits. Written for this app, no outside list copied. Edit here, then run `python3 -I tool/words/build_pool.py`, which checks every word and writes `lib/data/word_pool.dart` and `tool/words/word_pool_review.csv` |
@@ -63,8 +63,11 @@ so it works on phones with no Tamil voice installed. The clips were made with th
 Tamil female voice from the Fastspeech2_HS project (CC BY 4.0, credited in the grown-up area and
 `assets/audio/VOICE_CREDITS.md`). The Voice clips workflow can still make them with the older
 Piper "Rasa female" voice by choosing `piper`.
-The phone's own Tamil voice is used only if a clip is ever missing, and `test/voice_clips_test.dart`
-fails if one is.
+When the phone has its own Tamil text-to-speech voice that works offline (installed, not
+online-only), that voice speaks first and the clips are the backup (`lib/services/tamil_voice.dart`
+picks the voice). On a phone without one, the clips speak, and any Tamil voice the phone has only
+fills in a line with no clip. Grown-ups can switch to the app's own voice with "Use the phone's
+Tamil voice" in the grown-up area. `test/voice_clips_test.dart` fails if a clip is missing.
 
 To change or add a line: run `flutter test tool/audio_manifest_test.dart` to rewrite
 `tool/audio_manifest.csv`, then run the Voice clips workflow on GitHub. It pushes the new clips to
