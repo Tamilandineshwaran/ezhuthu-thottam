@@ -8,10 +8,10 @@ on:
       voice:
         description: Which voice speaks the clips
         type: choice
-        options: [parler, iitm, piper]
+        options: [parler, indicf5, iitm, piper]
         default: parler
       mode:
-        description: "Parler: 10 samples to listen to, or every clip"
+        description: "Parler or IndicF5: 10 samples to listen to, or every clip"
         type: choice
         options: [samples, all]
         default: samples
@@ -31,10 +31,12 @@ env:
   # Rows of tool/audio_manifest.csv for the Parler samples: three letters, two
   # words, three of Kutti's lines and two rhyme lines.
   SAMPLE_ROWS: 1,62,230,2,399,304,358,373,280,301
+  # ai4bharat/IndicF5 source on GitHub, pinned.
+  INDICF5_SRC: 13f7c4d627cc10111aea8fe9c0039462cacacdc7
 
 jobs:
   clips:
-    if: inputs.voice != 'parler'
+    if: inputs.voice == 'iitm' || inputs.voice == 'piper'
     runs-on: ubuntu-22.04
     timeout-minutes: 120
     steps:
@@ -268,4 +270,131 @@ jobs:
           git checkout -B voice-clips
           git add assets/audio tool/voice/report.csv tool/voice/model_revision.txt
           git commit -m "Make bundled Tamil voice clips with Indic Parler-TTS"
+          git push -f origin voice-clips
+
+  indicf5-samples:
+    if: inputs.voice == 'indicf5' && inputs.mode == 'samples'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 90
+    env:
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the Hugging Face token is set
+        run: |
+          if [ -z "$HF_TOKEN" ]; then
+            echo "::error::Add a Hugging Face read token as the repository secret HF_TOKEN"; exit 1
+          fi
+      - name: Check the reference recording is in the repo
+        run: |
+          if [ ! -s tool/voice/reference/speaker.wav ] || [ ! -s tool/voice/reference/speaker.txt ]; then
+            echo "::error::Add tool/voice/reference/speaker.wav and speaker.txt (a consenting speaker)"; exit 1
+          fi
+      - name: Install ffmpeg
+        run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - name: Install IndicF5
+        run: |
+          python -m pip install --upgrade pip
+          # IndicF5 holds numpy at 1.26 and transformers below 4.50; torch and
+          # torchaudio stay a matching CPU pair from before torchaudio moved
+          # audio loading out to torchcodec.
+          python -m pip install "torch==2.5.1" "torchaudio==2.5.1" --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install "git+https://github.com/ai4bharat/IndicF5.git@$INDICF5_SRC" "transformers<4.50" "numpy<=1.26.4" soundfile scipy
+          python -c "import torch, torchaudio; print('torch', torch.__version__, 'torchaudio', torchaudio.__version__)"
+          python -m pip freeze | grep -iE "f5|transformers|torch|numpy"
+      - name: Record the model revision
+        run: |
+          curl -fsS -H "Authorization: Bearer $HF_TOKEN" \
+            https://huggingface.co/api/models/ai4bharat/IndicF5 \
+            | python -c "import json,sys; d=json.load(sys.stdin); print('ai4bharat/IndicF5 revision', d['sha'])" \
+            | tee tool/voice/model_revision.txt
+      - name: Speak the sample lines
+        run: python tool/voice/indicf5_synth.py --out /tmp/raw --rows "$SAMPLE_ROWS"
+      - name: Make MP3 samples (play on any phone)
+        run: |
+          mkdir -p voice-samples
+          i=0
+          for n in ${SAMPLE_ROWS//,/ }; do
+            i=$((i+1))
+            kind=$(python -c "import csv,sys; print(list(csv.DictReader(open('tool/audio_manifest.csv',encoding='utf-8')))[$n-1]['kind'])")
+            ffmpeg -loglevel error -y -i /tmp/raw/$n.wav \
+              -af "silenceremove=start_periods=1:start_threshold=-50dB,areverse,silenceremove=start_periods=1:start_threshold=-50dB,areverse,loudnorm=I=-16:TP=-1.5,apad=pad_dur=0.3" \
+              -ac 1 -ar 44100 -b:a 96k "voice-samples/$(printf %02d $i)_${kind}_row$n.mp3"
+          done
+          ls -l voice-samples
+      - name: Push the samples to the voice-samples branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B voice-samples-IndicF5
+          git add voice-samples tool/voice/model_revision.txt
+          git commit -m "IndicF5 voice samples"
+          git push -f origin voice-samples-IndicF5
+
+  indicf5-speak:
+    if: inputs.voice == 'indicf5' && inputs.mode == 'all'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    env:
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - name: Install IndicF5
+        run: |
+          python -m pip install --upgrade pip
+          # IndicF5 holds numpy at 1.26 and transformers below 4.50; torch and
+          # torchaudio stay a matching CPU pair from before torchaudio moved
+          # audio loading out to torchcodec.
+          python -m pip install "torch==2.5.1" "torchaudio==2.5.1" --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install "git+https://github.com/ai4bharat/IndicF5.git@$INDICF5_SRC" "transformers<4.50" "numpy<=1.26.4" soundfile scipy
+          python -c "import torch, torchaudio; print('torch', torch.__version__, 'torchaudio', torchaudio.__version__)"
+          python -m pip freeze | grep -iE "f5|transformers|torch|numpy"
+      - name: Speak this shard's lines
+        run: python tool/voice/indicf5_synth.py --out /tmp/raw --shard ${{ matrix.shard }} --shards 8
+      - uses: actions/upload-artifact@v4
+        with:
+          name: raw-${{ matrix.shard }}
+          path: /tmp/raw
+          retention-days: 3
+
+  indicf5-clips:
+    needs: indicf5-speak
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    env:
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ffmpeg
+        run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: raw-*
+          path: /tmp/raw
+          merge-multiple: true
+      - name: Record the model revision
+        run: |
+          curl -fsS -H "Authorization: Bearer $HF_TOKEN" \
+            https://huggingface.co/api/models/ai4bharat/IndicF5 \
+            | python3 -c "import json,sys; d=json.load(sys.stdin); print('ai4bharat/IndicF5 revision', d['sha'])" \
+            | tee tool/voice/model_revision.txt
+      - name: Make the clips
+        run: python3 tool/voice/make_clips.py --raw-dir /tmp/raw --keep-pitch
+      - name: Push to the voice-clips branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B voice-clips
+          git add assets/audio tool/voice/report.csv tool/voice/model_revision.txt
+          git commit -m "Make bundled Tamil voice clips with IndicF5"
           git push -f origin voice-clips
