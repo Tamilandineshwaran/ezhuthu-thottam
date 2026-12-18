@@ -10,6 +10,9 @@ import 'package:poonthottam/ui/scramble_screen.dart';
 import 'package:poonthottam/ui/widgets.dart';
 
 import 'helpers.dart';
+
+import 'package:poonthottam/ui/picture_view.dart';
+
 import 'pet_test.dart' show settle;
 
 void main() {
@@ -125,7 +128,10 @@ void main() {
     await t.pump();
     expect(find.byKey(const Key('word-card')), findsOneWidget);
     expect(find.text('tomorrow'), findsOneWidget);
-    expect(find.text('🐘'), findsOneWidget);
+    expect(
+      find.byWidgetPredicate((w) => w is PictureView && w.emoji == '🐘'),
+      findsOneWidget,
+    );
     await t.tap(find.text('tomorrow'));
     expect(taps, 1);
   });

@@ -1,0 +1,418 @@
+Pictures: Fluent Emoji (3D) by Microsoft, MIT License.
+https://github.com/microsoft/fluentui-emoji
+
+MIT License
+
+    Copyright (c) Microsoft Corporation.
+
+    Permission is hereby granted, free of charge, to any person obtaining a copy
+    of this software and associated documentation files (the "Software"), to deal
+    in the Software without restriction, including without limitation the rights
+    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+    copies of the Software, and to permit persons to whom the Software is
+    furnished to do so, subject to the following conditions:
+
+    The above copyright notice and this permission notice shall be included in all
+    copies or substantial portions of the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+    SOFTWARE
+
+Files (app file <- Fluent Emoji file):
+23f0.webp <- assets/Alarm clock/3D/alarm_clock_3d.png
+23f3.webp <- assets/Hourglass not done/3D/hourglass_not_done_3d.png
+2600.webp <- assets/Sun/3D/sun_3d.png
+2601.webp <- assets/Cloud/3D/cloud_3d.png
+2602.webp <- assets/Umbrella/3D/umbrella_3d.png
+260e.webp <- assets/Telephone/3D/telephone_3d.png
+2615.webp <- assets/Hot beverage/3D/hot_beverage_3d.png
+261d.webp <- assets/Index pointing up/Default/3D/index_pointing_up_3d_default.png
+265f.webp <- assets/Chess pawn/3D/chess_pawn_3d.png
+2696.webp <- assets/Balance scale/3D/balance_scale_3d.png
+26a1.webp <- assets/High voltage/3D/high_voltage_3d.png
+26aa.webp <- assets/White circle/3D/white_circle_3d.png
+26ab.webp <- assets/Black circle/3D/black_circle_3d.png
+26bd.webp <- assets/Soccer ball/3D/soccer_ball_3d.png
+26c4.webp <- assets/Snowman without snow/3D/snowman_without_snow_3d.png
+26c8.webp <- assets/Cloud with lightning and rain/3D/cloud_with_lightning_and_rain_3d.png
+26ea.webp <- assets/Church/3D/church_3d.png
+26f0.webp <- assets/Mountain/3D/mountain_3d.png
+26f5.webp <- assets/Sailboat/3D/sailboat_3d.png
+26fa.webp <- assets/Tent/3D/tent_3d.png
+2702.webp <- assets/Scissors/3D/scissors_3d.png
+2708.webp <- assets/Airplane/3D/airplane_3d.png
+2709.webp <- assets/Envelope/3D/envelope_3d.png
+270d.webp <- assets/Writing hand/Default/3D/writing_hand_3d_default.png
+270f.webp <- assets/Pencil/3D/pencil_3d.png
+2728.webp <- assets/Sparkles/3D/sparkles_3d.png
+2744.webp <- assets/Snowflake/3D/snowflake_3d.png
+274c.webp <- assets/Cross mark/3D/cross_mark_3d.png
+2753.webp <- assets/Red question mark/3D/red_question_mark_3d.png
+2764.webp <- assets/Red heart/3D/red_heart_3d.png
+2795.webp <- assets/Plus/3D/plus_3d.png
+2796.webp <- assets/Minus/3D/minus_3d.png
+2797.webp <- assets/Divide/3D/divide_3d.png
+27a1.webp <- assets/Right arrow/3D/right_arrow_3d.png
+2b05.webp <- assets/Left arrow/3D/left_arrow_3d.png
+2b06.webp <- assets/Up arrow/3D/up_arrow_3d.png
+2b07.webp <- assets/Down arrow/3D/down_arrow_3d.png
+2b50.webp <- assets/Star/3D/star_3d.png
+2b55.webp <- assets/Hollow red circle/3D/hollow_red_circle_3d.png
+1f300.webp <- assets/Cyclone/3D/cyclone_3d.png
+1f303.webp <- assets/Night with stars/3D/night_with_stars_3d.png
+1f305.webp <- assets/Sunrise/3D/sunrise_3d.png
+1f308.webp <- assets/Rainbow/3D/rainbow_3d.png
+1f309.webp <- assets/Bridge at night/3D/bridge_at_night_3d.png
+1f30a.webp <- assets/Water wave/3D/water_wave_3d.png
+1f30b.webp <- assets/Volcano/3D/volcano_3d.png
+1f30d.webp <- assets/Globe showing europe-africa/3D/globe_showing_europe-africa_3d.png
+1f30f.webp <- assets/Globe showing asia-australia/3D/globe_showing_asia-australia_3d.png
+1f311.webp <- assets/New moon/3D/new_moon_3d.png
+1f319.webp <- assets/Crescent moon/3D/crescent_moon_3d.png
+1f327.webp <- assets/Cloud with rain/3D/cloud_with_rain_3d.png
+1f32c.webp <- assets/Wind face/3D/wind_face_3d.png
+1f331.webp <- assets/Seedling/3D/seedling_3d.png
+1f332.webp <- assets/Evergreen tree/3D/evergreen_tree_3d.png
+1f333.webp <- assets/Deciduous tree/3D/deciduous_tree_3d.png
+1f334.webp <- assets/Palm tree/3D/palm_tree_3d.png
+1f336.webp <- assets/Hot pepper/3D/hot_pepper_3d.png
+1f337.webp <- assets/Tulip/3D/tulip_3d.png
+1f338.webp <- assets/Cherry blossom/3D/cherry_blossom_3d.png
+1f33a.webp <- assets/Hibiscus/3D/hibiscus_3d.png
+1f33b.webp <- assets/Sunflower/3D/sunflower_3d.png
+1f33c.webp <- assets/Blossom/3D/blossom_3d.png
+1f33d.webp <- assets/Ear of corn/3D/ear_of_corn_3d.png
+1f33e.webp <- assets/Sheaf of rice/3D/sheaf_of_rice_3d.png
+1f343.webp <- assets/Leaf fluttering in wind/3D/leaf_fluttering_in_wind_3d.png
+1f344.webp <- assets/Mushroom/3D/mushroom_3d.png
+1f345.webp <- assets/Tomato/3D/tomato_3d.png
+1f346.webp <- assets/Eggplant/3D/eggplant_3d.png
+1f347.webp <- assets/Grapes/3D/grapes_3d.png
+1f348.webp <- assets/Melon/3D/melon_3d.png
+1f349.webp <- assets/Watermelon/3D/watermelon_3d.png
+1f34a.webp <- assets/Tangerine/3D/tangerine_3d.png
+1f34b.webp <- assets/Lemon/3D/lemon_3d.png
+1f34c.webp <- assets/Banana/3D/banana_3d.png
+1f34d.webp <- assets/Pineapple/3D/pineapple_3d.png
+1f34e.webp <- assets/Red apple/3D/red_apple_3d.png
+1f350.webp <- assets/Pear/3D/pear_3d.png
+1f352.webp <- assets/Cherries/3D/cherries_3d.png
+1f35a.webp <- assets/Cooked rice/3D/cooked_rice_3d.png
+1f35b.webp <- assets/Curry rice/3D/curry_rice_3d.png
+1f35e.webp <- assets/Bread/3D/bread_3d.png
+1f366.webp <- assets/Soft ice cream/3D/soft_ice_cream_3d.png
+1f36c.webp <- assets/Candy/3D/candy_3d.png
+1f36d.webp <- assets/Lollipop/3D/lollipop_3d.png
+1f36f.webp <- assets/Honey pot/3D/honey_pot_3d.png
+1f371.webp <- assets/Bento box/3D/bento_box_3d.png
+1f372.webp <- assets/Pot of food/3D/pot_of_food_3d.png
+1f373.webp <- assets/Cooking/3D/cooking_3d.png
+1f375.webp <- assets/Teacup without handle/3D/teacup_without_handle_3d.png
+1f37c.webp <- assets/Baby bottle/3D/baby_bottle_3d.png
+1f37d.webp <- assets/Fork and knife with plate/3D/fork_and_knife_with_plate_3d.png
+1f381.webp <- assets/Wrapped gift/3D/wrapped_gift_3d.png
+1f382.webp <- assets/Birthday cake/3D/birthday_cake_3d.png
+1f383.webp <- assets/Jack-o-lantern/3D/jack-o-lantern_3d.png
+1f386.webp <- assets/Fireworks/3D/fireworks_3d.png
+1f387.webp <- assets/Sparkler/3D/sparkler_3d.png
+1f388.webp <- assets/Balloon/3D/balloon_3d.png
+1f389.webp <- assets/Party popper/3D/party_popper_3d.png
+1f38b.webp <- assets/Tanabata tree/3D/tanabata_tree_3d.png
+1f392.webp <- assets/Backpack/3D/backpack_3d.png
+1f3a4.webp <- assets/Microphone/3D/microphone_3d.png
+1f3a8.webp <- assets/Artist palette/3D/artist_palette_3d.png
+1f3b2.webp <- assets/Game die/3D/game_die_3d.png
+1f3b5.webp <- assets/Musical note/3D/musical_note_3d.png
+1f3b6.webp <- assets/Musical notes/3D/musical_notes_3d.png
+1f3c3.webp <- assets/Person running/Default/3D/person_running_3d_default.png
+1f3c6.webp <- assets/Trophy/3D/trophy_3d.png
+1f3ca.webp <- assets/Person swimming/Default/3D/person_swimming_3d_default.png
+1f3cf.webp <- assets/Cricket game/3D/cricket_game_3d.png
+1f3d4.webp <- assets/Snow-capped mountain/3D/snow-capped_mountain_3d.png
+1f3d6.webp <- assets/Beach with umbrella/3D/beach_with_umbrella_3d.png
+1f3d9.webp <- assets/Cityscape/3D/cityscape_3d.png
+1f3dc.webp <- assets/Desert/3D/desert_3d.png
+1f3dd.webp <- assets/Desert island/3D/desert_island_3d.png
+1f3de.webp <- assets/National park/3D/national_park_3d.png
+1f3e0.webp <- assets/House/3D/house_3d.png
+1f3e2.webp <- assets/Office building/3D/office_building_3d.png
+1f3e4.webp <- assets/Post office/3D/post_office_3d.png
+1f3e6.webp <- assets/Bank/3D/bank_3d.png
+1f3ea.webp <- assets/Convenience store/3D/convenience_store_3d.png
+1f3eb.webp <- assets/School/3D/school_3d.png
+1f3ed.webp <- assets/Factory/3D/factory_3d.png
+1f3ef.webp <- assets/Japanese castle/3D/japanese_castle_3d.png
+1f3f0.webp <- assets/Castle/3D/castle_3d.png
+1f3fa.webp <- assets/Amphora/3D/amphora_3d.png
+1f400.webp <- assets/Rat/3D/rat_3d.png
+1f402.webp <- assets/Ox/3D/ox_3d.png
+1f403.webp <- assets/Water buffalo/3D/water_buffalo_3d.png
+1f404.webp <- assets/Cow/3D/cow_3d.png
+1f405.webp <- assets/Tiger/3D/tiger_3d.png
+1f406.webp <- assets/Leopard/3D/leopard_3d.png
+1f407.webp <- assets/Rabbit/3D/rabbit_3d.png
+1f408.webp <- assets/Cat/3D/cat_3d.png
+1f40a.webp <- assets/Crocodile/3D/crocodile_3d.png
+1f40b.webp <- assets/Whale/3D/whale_3d.png
+1f40c.webp <- assets/Snail/3D/snail_3d.png
+1f40d.webp <- assets/Snake/3D/snake_3d.png
+1f40e.webp <- assets/Horse/3D/horse_3d.png
+1f410.webp <- assets/Goat/3D/goat_3d.png
+1f411.webp <- assets/Ewe/3D/ewe_3d.png
+1f412.webp <- assets/Monkey/3D/monkey_3d.png
+1f413.webp <- assets/Rooster/3D/rooster_3d.png
+1f414.webp <- assets/Chicken/3D/chicken_3d.png
+1f415.webp <- assets/Dog/3D/dog_3d.png
+1f416.webp <- assets/Pig/3D/pig_3d.png
+1f418.webp <- assets/Elephant/3D/elephant_3d.png
+1f41a.webp <- assets/Spiral shell/3D/spiral_shell_3d.png
+1f41c.webp <- assets/Ant/3D/ant_3d.png
+1f41d.webp <- assets/Honeybee/3D/honeybee_3d.png
+1f41e.webp <- assets/Lady beetle/3D/lady_beetle_3d.png
+1f41f.webp <- assets/Fish/3D/fish_3d.png
+1f422.webp <- assets/Turtle/3D/turtle_3d.png
+1f424.webp <- assets/Baby chick/3D/baby_chick_3d.png
+1f425.webp <- assets/Front-facing baby chick/3D/front-facing_baby_chick_3d.png
+1f426.webp <- assets/Bird/3D/bird_3d.png
+1f426-200d-2b1b.webp <- assets/Blackbird/3D/blackbird_3d.png
+1f427.webp <- assets/Penguin/3D/penguin_3d.png
+1f42b.webp <- assets/Two-hump camel/3D/two-hump_camel_3d.png
+1f42c.webp <- assets/Dolphin/3D/dolphin_3d.png
+1f42f.webp <- assets/Tiger face/3D/tiger_face_3d.png
+1f436.webp <- assets/Dog face/3D/dog_face_3d.png
+1f438.webp <- assets/Frog/3D/frog_3d.png
+1f43a.webp <- assets/Wolf/3D/wolf_3d.png
+1f43b.webp <- assets/Bear/3D/bear_3d.png
+1f43c.webp <- assets/Panda/3D/panda_3d.png
+1f43e.webp <- assets/Paw prints/3D/paw_prints_3d.png
+1f43f.webp <- assets/Chipmunk/3D/chipmunk_3d.png
+1f440.webp <- assets/Eyes/3D/eyes_3d.png
+1f441.webp <- assets/Eye/3D/eye_3d.png
+1f442.webp <- assets/Ear/Default/3D/ear_3d_default.png
+1f443.webp <- assets/Nose/Default/3D/nose_3d_default.png
+1f444.webp <- assets/Mouth/3D/mouth_3d.png
+1f445.webp <- assets/Tongue/3D/tongue_3d.png
+1f44c.webp <- assets/Ok hand/Default/3D/ok_hand_3d_default.png
+1f44d.webp <- assets/Thumbs up/Default/3D/thumbs_up_3d_default.png
+1f44e.webp <- assets/Thumbs down/Default/3D/thumbs_down_3d_default.png
+1f451.webp <- assets/Crown/3D/crown_3d.png
+1f452.webp <- assets/Womans hat/3D/womans_hat_3d.png
+1f455.webp <- assets/T-shirt/3D/t-shirt_3d.png
+1f456.webp <- assets/Jeans/3D/jeans_3d.png
+1f457.webp <- assets/Dress/3D/dress_3d.png
+1f45b.webp <- assets/Purse/3D/purse_3d.png
+1f45c.webp <- assets/Handbag/3D/handbag_3d.png
+1f45f.webp <- assets/Running shoe/3D/running_shoe_3d.png
+1f465.webp <- assets/Busts in silhouette/3D/busts_in_silhouette_3d.png
+1f466.webp <- assets/Boy/Default/3D/boy_3d_default.png
+1f467.webp <- assets/Girl/Default/3D/girl_3d_default.png
+1f468.webp <- assets/Man/Default/3D/man_3d_default.png
+1f469.webp <- assets/Woman/Default/3D/woman_3d_default.png
+1f46e.webp <- assets/Police officer/Default/3D/police_officer_3d_default.png
+1f474.webp <- assets/Old man/Default/3D/old_man_3d_default.png
+1f475.webp <- assets/Old woman/Default/3D/old_woman_3d_default.png
+1f476.webp <- assets/Baby/Default/3D/baby_3d_default.png
+1f478.webp <- assets/Princess/Default/3D/princess_3d_default.png
+1f483.webp <- assets/Woman dancing/Default/3D/woman_dancing_3d_default.png
+1f485.webp <- assets/Nail polish/Default/3D/nail_polish_3d_default.png
+1f48a.webp <- assets/Pill/3D/pill_3d.png
+1f48d.webp <- assets/Ring/3D/ring_3d.png
+1f48e.webp <- assets/Gem stone/3D/gem_stone_3d.png
+1f490.webp <- assets/Bouquet/3D/bouquet_3d.png
+1f495.webp <- assets/Two hearts/3D/two_hearts_3d.png
+1f4a1.webp <- assets/Light bulb/3D/light_bulb_3d.png
+1f4a7.webp <- assets/Droplet/3D/droplet_3d.png
+1f4a8.webp <- assets/Dashing away/3D/dashing_away_3d.png
+1f4aa.webp <- assets/Flexed biceps/Default/3D/flexed_biceps_3d_default.png
+1f4ad.webp <- assets/Thought balloon/3D/thought_balloon_3d.png
+1f4af.webp <- assets/Hundred points/3D/hundred_points_3d.png
+1f4b0.webp <- assets/Money bag/3D/money_bag_3d.png
+1f4bb.webp <- assets/Laptop/3D/laptop_3d.png
+1f4c4.webp <- assets/Page facing up/3D/page_facing_up_3d.png
+1f4cf.webp <- assets/Straight ruler/3D/straight_ruler_3d.png
+1f4d3.webp <- assets/Notebook/3D/notebook_3d.png
+1f4d6.webp <- assets/Open book/3D/open_book_3d.png
+1f4da.webp <- assets/Books/3D/books_3d.png
+1f4dd.webp <- assets/Memo/3D/memo_3d.png
+1f4de.webp <- assets/Telephone receiver/3D/telephone_receiver_3d.png
+1f4e6.webp <- assets/Package/3D/package_3d.png
+1f4ee.webp <- assets/Postbox/3D/postbox_3d.png
+1f4f1.webp <- assets/Mobile phone/3D/mobile_phone_3d.png
+1f4fa.webp <- assets/Television/3D/television_3d.png
+1f4fb.webp <- assets/Radio/3D/radio_3d.png
+1f50a.webp <- assets/Speaker high volume/3D/speaker_high_volume_3d.png
+1f50d.webp <- assets/Magnifying glass tilted left/3D/magnifying_glass_tilted_left_3d.png
+1f511.webp <- assets/Key/3D/key_3d.png
+1f512.webp <- assets/Locked/3D/locked_3d.png
+1f514.webp <- assets/Bell/3D/bell_3d.png
+1f51f.webp <- assets/Keycap 10/3D/keycap_10_3d.png
+1f522.webp <- assets/Input numbers/3D/input_numbers_3d.png
+1f525.webp <- assets/Fire/3D/fire_3d.png
+1f528.webp <- assets/Hammer/3D/hammer_3d.png
+1f534.webp <- assets/Red circle/3D/red_circle_3d.png
+1f535.webp <- assets/Blue circle/3D/blue_circle_3d.png
+1f53a.webp <- assets/Red triangle/3D/red_triangle_3d.png
+1f54a.webp <- assets/Dove/3D/dove_3d.png
+1f54c.webp <- assets/Mosque/3D/mosque_3d.png
+1f576.webp <- assets/Sunglasses/3D/sunglasses_3d.png
+1f577.webp <- assets/Spider/3D/spider_3d.png
+1f578.webp <- assets/Spider web/3D/spider_web_3d.png
+1f58a.webp <- assets/Pen/3D/pen_3d.png
+1f58c.webp <- assets/Paintbrush/3D/paintbrush_3d.png
+1f590.webp <- assets/Hand with fingers splayed/Default/3D/hand_with_fingers_splayed_3d_default.png
+1f5bc.webp <- assets/Framed picture/3D/framed_picture_3d.png
+1f5d1.webp <- assets/Wastebasket/3D/wastebasket_3d.png
+1f5d3.webp <- assets/Spiral calendar/3D/spiral_calendar_3d.png
+1f5e3.webp <- assets/Speaking head/3D/speaking_head_3d.png
+1f5fa.webp <- assets/World map/3D/world_map_3d.png
+1f604.webp <- assets/Grinning face with smiling eyes/3D/grinning_face_with_smiling_eyes_3d.png
+1f60a.webp <- assets/Smiling face with smiling eyes/3D/smiling_face_with_smiling_eyes_3d.png
+1f60b.webp <- assets/Face savoring food/3D/face_savoring_food_3d.png
+1f614.webp <- assets/Pensive face/3D/pensive_face_3d.png
+1f618.webp <- assets/Face blowing a kiss/3D/face_blowing_a_kiss_3d.png
+1f620.webp <- assets/Angry face/3D/angry_face_3d.png
+1f622.webp <- assets/Crying face/3D/crying_face_3d.png
+1f628.webp <- assets/Fearful face/3D/fearful_face_3d.png
+1f62e.webp <- assets/Face with open mouth/3D/face_with_open_mouth_3d.png
+1f634.webp <- assets/Sleeping face/3D/sleeping_face_3d.png
+1f642.webp <- assets/Slightly smiling face/3D/slightly_smiling_face_3d.png
+1f64f.webp <- assets/Folded hands/Default/3D/folded_hands_3d_default.png
+1f680.webp <- assets/Rocket/3D/rocket_3d.png
+1f681.webp <- assets/Helicopter/3D/helicopter_3d.png
+1f686.webp <- assets/Train/3D/train_3d.png
+1f68c.webp <- assets/Bus/3D/bus_3d.png
+1f697.webp <- assets/Automobile/3D/automobile_3d.png
+1f69a.webp <- assets/Delivery truck/3D/delivery_truck_3d.png
+1f6a2.webp <- assets/Ship/3D/ship_3d.png
+1f6a9.webp <- assets/Triangular flag/3D/triangular_flag_3d.png
+1f6aa.webp <- assets/Door/3D/door_3d.png
+1f6b0.webp <- assets/Potable water/3D/potable_water_3d.png
+1f6b2.webp <- assets/Bicycle/3D/bicycle_3d.png
+1f6b6.webp <- assets/Person walking/Default/3D/person_walking_3d_default.png
+1f6c1.webp <- assets/Bathtub/3D/bathtub_3d.png
+1f6cf.webp <- assets/Bed/3D/bed_3d.png
+1f6d1.webp <- assets/Stop sign/3D/stop_sign_3d.png
+1f6d2.webp <- assets/Shopping cart/3D/shopping_cart_3d.png
+1f6d5.webp <- assets/Hindu temple/3D/hindu_temple_3d.png
+1f6d6.webp <- assets/Hut/3D/hut_3d.png
+1f6de.webp <- assets/Wheel/3D/wheel_3d.png
+1f6e3.webp <- assets/Motorway/3D/motorway_3d.png
+1f6f6.webp <- assets/Canoe/3D/canoe_3d.png
+1f6fa.webp <- assets/Auto rickshaw/3D/auto_rickshaw_3d.png
+1f7e1.webp <- assets/Yellow circle/3D/yellow_circle_3d.png
+1f7e2.webp <- assets/Green circle/3D/green_circle_3d.png
+1f7e3.webp <- assets/Purple circle/3D/purple_circle_3d.png
+1f7e4.webp <- assets/Brown circle/3D/brown_circle_3d.png
+1f7e6.webp <- assets/Blue square/3D/blue_square_3d.png
+1f912.webp <- assets/Face with thermometer/3D/face_with_thermometer_3d.png
+1f914.webp <- assets/Thinking face/3D/thinking_face_3d.png
+1f917.webp <- assets/Hugging face/3D/hugging_face_3d.png
+1f91d.webp <- assets/Handshake/3D/handshake_3d.png
+1f921.webp <- assets/Clown face/3D/clown_face_3d.png
+1f927.webp <- assets/Sneezing face/3D/sneezing_face_3d.png
+1f92b.webp <- assets/Shushing face/3D/shushing_face_3d.png
+1f934.webp <- assets/Prince/Default/3D/prince_3d_default.png
+1f941.webp <- assets/Drum/3D/drum_3d.png
+1f944.webp <- assets/Spoon/3D/spoon_3d.png
+1f947.webp <- assets/1st place medal/3D/1st_place_medal_3d.png
+1f952.webp <- assets/Cucumber/3D/cucumber_3d.png
+1f954.webp <- assets/Potato/3D/potato_3d.png
+1f955.webp <- assets/Carrot/3D/carrot_3d.png
+1f95a.webp <- assets/Egg/3D/egg_3d.png
+1f95b.webp <- assets/Glass of milk/3D/glass_of_milk_3d.png
+1f95c.webp <- assets/Peanuts/3D/peanuts_3d.png
+1f963.webp <- assets/Bowl with spoon/3D/bowl_with_spoon_3d.png
+1f964.webp <- assets/Cup with straw/3D/cup_with_straw_3d.png
+1f965.webp <- assets/Coconut/3D/coconut_3d.png
+1f96c.webp <- assets/Leafy green/3D/leafy_green_3d.png
+1f96d.webp <- assets/Mango/3D/mango_3d.png
+1f975.webp <- assets/Hot face/3D/hot_face_3d.png
+1f976.webp <- assets/Cold face/3D/cold_face_3d.png
+1f97b.webp <- assets/Sari/3D/sari_3d.png
+1f980.webp <- assets/Crab/3D/crab_3d.png
+1f981.webp <- assets/Lion/3D/lion_3d.png
+1f982.webp <- assets/Scorpion/3D/scorpion_3d.png
+1f983.webp <- assets/Turkey/3D/turkey_3d.png
+1f985.webp <- assets/Eagle/3D/eagle_3d.png
+1f986.webp <- assets/Duck/3D/duck_3d.png
+1f987.webp <- assets/Bat/3D/bat_3d.png
+1f988.webp <- assets/Shark/3D/shark_3d.png
+1f989.webp <- assets/Owl/3D/owl_3d.png
+1f98a.webp <- assets/Fox/3D/fox_3d.png
+1f98c.webp <- assets/Deer/3D/deer_3d.png
+1f98e.webp <- assets/Lizard/3D/lizard_3d.png
+1f990.webp <- assets/Shrimp/3D/shrimp_3d.png
+1f991.webp <- assets/Squid/3D/squid_3d.png
+1f993.webp <- assets/Zebra/3D/zebra_3d.png
+1f995.webp <- assets/Sauropod/3D/sauropod_3d.png
+1f997.webp <- assets/Cricket/3D/cricket_3d.png
+1f998.webp <- assets/Kangaroo/3D/kangaroo_3d.png
+1f99a.webp <- assets/Peacock/3D/peacock_3d.png
+1f99b.webp <- assets/Hippopotamus/3D/hippopotamus_3d.png
+1f99c.webp <- assets/Parrot/3D/parrot_3d.png
+1f99f.webp <- assets/Mosquito/3D/mosquito_3d.png
+1f9a2.webp <- assets/Swan/3D/swan_3d.png
+1f9a6.webp <- assets/Otter/3D/otter_3d.png
+1f9aa.webp <- assets/Oyster/3D/oyster_3d.png
+1f9ac.webp <- assets/Bison/3D/bison_3d.png
+1f9b4.webp <- assets/Bone/3D/bone_3d.png
+1f9b5.webp <- assets/Leg/Default/3D/leg_3d_default.png
+1f9b6.webp <- assets/Foot/Default/3D/foot_3d_default.png
+1f9b7.webp <- assets/Tooth/3D/tooth_3d.png
+1f9c2.webp <- assets/Salt/3D/salt_3d.png
+1f9c3.webp <- assets/Beverage box/3D/beverage_box_3d.png
+1f9c4.webp <- assets/Garlic/3D/garlic_3d.png
+1f9c5.webp <- assets/Onion/3D/onion_3d.png
+1f9c8.webp <- assets/Butter/3D/butter_3d.png
+1f9ca.webp <- assets/Ice/3D/ice_3d.png
+1f9d4.webp <- assets/Person beard/Default/3D/person_beard_3d_default.png
+1f9e0.webp <- assets/Brain/3D/brain_3d.png
+1f9e2.webp <- assets/Billed cap/3D/billed_cap_3d.png
+1f9e4.webp <- assets/Gloves/3D/gloves_3d.png
+1f9e6.webp <- assets/Socks/3D/socks_3d.png
+1f9e9.webp <- assets/Puzzle piece/3D/puzzle_piece_3d.png
+1f9ed.webp <- assets/Compass/3D/compass_3d.png
+1f9f1.webp <- assets/Brick/3D/brick_3d.png
+1f9f5.webp <- assets/Thread/3D/thread_3d.png
+1f9f6.webp <- assets/Yarn/3D/yarn_3d.png
+1f9f8.webp <- assets/Teddy bear/3D/teddy_bear_3d.png
+1f9f9.webp <- assets/Broom/3D/broom_3d.png
+1f9fa.webp <- assets/Basket/3D/basket_3d.png
+1f9fc.webp <- assets/Soap/3D/soap_3d.png
+1fa74.webp <- assets/Thong sandal/3D/thong_sandal_3d.png
+1fa79.webp <- assets/Adhesive bandage/3D/adhesive_bandage_3d.png
+1fa81.webp <- assets/Kite/3D/kite_3d.png
+1fa88.webp <- assets/Flute/3D/flute_3d.png
+1fa90.webp <- assets/Ringed planet/3D/ringed_planet_3d.png
+1fa91.webp <- assets/Chair/3D/chair_3d.png
+1fa94.webp <- assets/Diya lamp/3D/diya_lamp_3d.png
+1fa99.webp <- assets/Coin/3D/coin_3d.png
+1fa9c.webp <- assets/Ladder/3D/ladder_3d.png
+1fa9e.webp <- assets/Mirror/3D/mirror_3d.png
+1fa9f.webp <- assets/Window/3D/window_3d.png
+1faa1.webp <- assets/Sewing needle/3D/sewing_needle_3d.png
+1faa2.webp <- assets/Knot/3D/knot_3d.png
+1faa3.webp <- assets/Bucket/3D/bucket_3d.png
+1faa5.webp <- assets/Toothbrush/3D/toothbrush_3d.png
+1faa8.webp <- assets/Rock/3D/rock_3d.png
+1faad.webp <- assets/Folding hand fan/3D/folding_hand_fan_3d.png
+1fab0.webp <- assets/Fly/3D/fly_3d.png
+1fab1.webp <- assets/Worm/3D/worm_3d.png
+1fab2.webp <- assets/Beetle/3D/beetle_3d.png
+1fab4.webp <- assets/Potted plant/3D/potted_plant_3d.png
+1fab5.webp <- assets/Wood/3D/wood_3d.png
+1fab6.webp <- assets/Feather/3D/feather_3d.png
+1fab7.webp <- assets/Lotus/3D/lotus_3d.png
+1fab8.webp <- assets/Coral/3D/coral_3d.png
+1faba.webp <- assets/Nest with eggs/3D/nest_with_eggs_3d.png
+1fabd.webp <- assets/Wing/3D/wing_3d.png
+1facf.webp <- assets/Donkey/3D/donkey_3d.png
+1fad1.webp <- assets/Bell pepper/3D/bell_pepper_3d.png
+1fad3.webp <- assets/Flatbread/3D/flatbread_3d.png
+1fada.webp <- assets/Ginger root/3D/ginger_root_3d.png
+1fadb.webp <- assets/Pea pod/3D/pea_pod_3d.png

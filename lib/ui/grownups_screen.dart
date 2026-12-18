@@ -35,6 +35,12 @@ const String adFreeOwnedText =
     'Ads are off on this phone. Thank you for supporting the app. Bonus '
     'flowers are now free, up to 3 a day.';
 
+/// The bundled 3D pictures are MIT licensed, which asks for this notice.
+const String pictureCredit =
+    'Pictures: Fluent Emoji by Microsoft, MIT License '
+    '(github.com/microsoft/fluentui-emoji). Copyright (c) Microsoft '
+    'Corporation.';
+
 /// The bundled voice is CC BY 4.0, which asks for this credit.
 const String voiceCredit =
     'Voice: Tamil female voice from the Fastspeech2_HS project of the '
@@ -347,6 +353,12 @@ class _GrownUpArea extends StatelessWidget {
           const SizedBox(height: 4),
           Text(
             'Font: Baloo Thambi 2, SIL Open Font License 1.1.',
+            style: text.bodySmall,
+          ),
+          const SizedBox(height: 4),
+          Text(
+            pictureCredit,
+            key: const Key('picture-credit'),
             style: text.bodySmall,
           ),
           const SizedBox(height: 4),

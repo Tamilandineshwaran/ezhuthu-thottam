@@ -10,6 +10,7 @@ import '../logic/quiz.dart';
 import '../services/speech.dart';
 import 'motion.dart';
 import 'theme.dart';
+import 'picture_view.dart';
 import 'widgets.dart';
 
 class PlayScreen extends StatefulWidget {
@@ -204,10 +205,7 @@ class _PlayScreenState extends State<PlayScreen> {
                     borderRadius: BorderRadius.circular(24),
                     child: Padding(
                       padding: const EdgeInsets.all(8),
-                      child: Text(
-                        q.answer.word!.picture,
-                        style: const TextStyle(fontSize: 96),
-                      ),
+                      child: PictureView(q.answer.word!.picture, size: 110),
                     ),
                   ),
                 ),

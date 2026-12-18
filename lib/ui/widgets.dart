@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/letters.dart';
 import '../logic/progress.dart';
+import 'picture_view.dart';
 import 'theme.dart';
 
 /// A rounded cream panel with the soft marigold shadow from the prototype.
@@ -491,7 +492,7 @@ class PictureWord extends StatelessWidget {
         padding: const EdgeInsets.all(8),
         child: picture.isEmpty
             ? _WordCard(english: english, height: size * 1.2)
-            : Text(picture, style: TextStyle(fontSize: size)),
+            : PictureView(picture, size: size * 1.15),
       ),
     ),
   );

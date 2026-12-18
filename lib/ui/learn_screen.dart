@@ -8,6 +8,7 @@ import 'jump_sheet.dart';
 import 'motion.dart';
 import 'theme.dart';
 import 'trace_screen.dart';
+import 'picture_view.dart';
 import 'widgets.dart';
 
 /// Neighbouring letter in teaching order that the child may open.
@@ -143,7 +144,7 @@ class _LearnScreenState extends State<LearnScreen> {
                 padding: const EdgeInsets.all(8),
                 child: Column(
                   children: [
-                    Text(word.picture, style: const TextStyle(fontSize: 64)),
+                    PictureView(word.picture, size: 74),
                     FittedBox(child: Text(word.tamil, style: glyphStyle(40))),
                     Text(
                       '${word.roman} · ${word.meaning}',

@@ -1,8 +1,12 @@
+import 'dart:io';
+import 'dart:math';
+
 import 'package:poonthottam/data/word_sections.dart';
 import 'package:poonthottam/ui/animated_picture.dart';
 import 'package:poonthottam/ui/home_screen.dart';
 import 'package:poonthottam/ui/letters_screen.dart';
 import 'package:poonthottam/ui/motion.dart';
+import 'package:poonthottam/ui/picture_view.dart';
 import 'package:poonthottam/ui/word_sections_screen.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -21,6 +25,75 @@ void stillPictures(WidgetTester t) {
 }
 
 void main() {
+  group('pictures', () {
+    test('the crow has a crow, not a sparrow', () {
+      final birds = section('birds');
+      final crow = birds.words.firstWhere((w) => w.english == 'crow');
+      final sparrow = birds.words.firstWhere((w) => w.english == 'sparrow');
+      expect(crow.picture, '🐦\u200d⬛');
+      expect(crow.picture, isNot(sparrow.picture));
+      expect(pictureAsset(crow.picture), isNotNull);
+    });
+
+    test('every section picture has a bundled 3D picture on disk', () {
+      final missing = <String>{};
+      for (final s in wordSections) {
+        for (final p in [s.icon, for (final w in s.words) w.picture]) {
+          if (p.isEmpty) continue;
+          final asset = pictureAsset(p);
+          if (asset == null) {
+            missing.add(p);
+          } else {
+            expect(File(asset).existsSync(), isTrue, reason: asset);
+          }
+        }
+      }
+      // Fluent Emoji has no family picture; the emoji font shows it.
+      expect(missing, {'👪'});
+      expect(File('assets/pictures/CREDITS.txt').existsSync(), isTrue);
+    });
+
+    test('a walking animal crosses, rests and turns round smoothly', () {
+      final xs = <double>[], faces = <double>[];
+      for (var i = 0; i <= 400; i++) {
+        final p = poseFor(PictureMotion.walk, i / 400, Facing.left);
+        xs.add(p.dx);
+        faces.add(p.facing);
+      }
+      expect(xs.reduce(min), lessThan(-0.2));
+      expect(xs.reduce(max), greaterThan(0.2));
+      expect(faces.any((f) => f > 0.99), isTrue);
+      expect(faces.any((f) => f < -0.99), isTrue);
+      expect(faces.any((f) => f.abs() < 0.2), isTrue); // mid-turn
+      for (var i = 1; i < xs.length; i++) {
+        expect((xs[i] - xs[i - 1]).abs(), lessThan(0.02), reason: 'jump at $i');
+        expect((faces[i] - faces[i - 1]).abs(), lessThan(0.1), reason: '$i');
+      }
+    });
+
+    test('every motion loops without a jump', () {
+      for (final m in PictureMotion.values) {
+        for (final look in Facing.values) {
+          final a = poseFor(m, 0, look), b = poseFor(m, 0.99999, look);
+          expect((a.dx - b.dx).abs(), lessThan(0.01), reason: '$m $look dx');
+          expect((a.dy - b.dy).abs(), lessThan(0.01), reason: '$m $look dy');
+          expect((a.turn - b.turn).abs(), lessThan(0.01), reason: '$m $look');
+          expect((a.facing - b.facing).abs(), lessThan(0.05), reason: '$m');
+        }
+      }
+    });
+
+    test('animals that look at us move in place', () {
+      for (var i = 0; i <= 50; i++) {
+        final p = poseFor(PictureMotion.walk, i / 50, Facing.front);
+        expect(p.dx.abs(), lessThan(0.05));
+        expect(p.facing, -1);
+      }
+      expect(pictureFacing('🦁'), Facing.front);
+      expect(pictureFacing('🐘'), Facing.left);
+    });
+  });
+
   group('sections data', () {
     test('there are fruits, vegetables, animals, birds and vehicles', () {
       final ids = wordSections.map((s) => s.id).toSet();
@@ -81,7 +154,14 @@ void main() {
       final fish = animals.words.firstWhere((w) => w.english == 'fish');
       expect(motionFor(fish, animals), PictureMotion.swim);
       final lion = animals.words.firstWhere((w) => w.english == 'lion');
-      expect(motionFor(lion, animals), PictureMotion.hop);
+      expect(motionFor(lion, animals), PictureMotion.walk);
+      final rabbit = animals.words.firstWhere((w) => w.english == 'rabbit');
+      expect(motionFor(rabbit, animals), PictureMotion.hop);
+      final snake = animals.words.firstWhere((w) => w.english == 'snake');
+      expect(motionFor(snake, animals), PictureMotion.slither);
+      final mango = section('fruits').words
+          .firstWhere((w) => w.english == 'mango');
+      expect(motionFor(mango, section('fruits')), PictureMotion.hang);
       final birds = section('birds');
       final crow = birds.words.firstWhere((w) => w.english == 'crow');
       expect(motionFor(crow, birds), PictureMotion.fly);
@@ -177,10 +257,10 @@ void main() {
     final s = section('animals');
     await t.pumpWidget(wrap(makeState(), WordSectionScreen(section: s)));
     await t.pump();
-    Offset spot() => t.getTopLeft(
+    Rect spot() => t.getRect(
       find.descendant(
         of: find.byType(AnimatedPicture),
-        matching: find.text(s.words.first.picture),
+        matching: find.byType(PictureView),
       ),
     );
     await t.pump(const Duration(milliseconds: 600)); // pop-in done

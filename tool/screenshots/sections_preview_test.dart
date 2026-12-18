@@ -43,12 +43,23 @@ Future<void> _loadFonts() async {
   await load('KidEmoji', ['KidEmoji.ttf']);
 }
 
+/// Bundled pictures load in the background; wait for them so shots show them.
+Future<void> _loadPictures(WidgetTester t) async {
+  await t.runAsync(() async {
+    for (final e in find.byType(Image).evaluate()) {
+      await precacheImage((e.widget as Image).image, e);
+    }
+  });
+  await t.pump();
+}
+
 void main() {
   setUpAll(_loadFonts);
 
   Future<void> shot(WidgetTester t, Widget screen, String name) async {
     phoneSize(t, size: const Size(1080 / 2.625, 1920 / 2.625));
     await t.pumpWidget(wrap(makeState(), screen));
+    await _loadPictures(t);
     for (var i = 0; i < 10; i++) {
       await t.pump(const Duration(milliseconds: 130));
     }
@@ -83,25 +94,30 @@ void main() {
   }
 
   // Frames of a few moving pictures, for a short preview clip.
-  for (final (id, start) in [
-    ('animals', 0),
-    ('birds', 3),
-    ('animals', 15),
-    ('vehicles', 4),
-    ('fruits', 2),
+  for (final (id, english) in [
+    ('animals', 'elephant'),
+    ('birds', 'crow'),
+    ('animals', 'rabbit'),
+    ('animals', 'fish'),
+    ('vehicles', 'car'),
+    ('fruits', 'mango'),
+    ('animals', 'snake'),
+    ('vegetables', 'carrot'),
   ]) {
-    testWidgets('frames $id $start', (t) async {
+    testWidgets('frames $id $english', (t) async {
       phoneSize(t, size: const Size(1080 / 2.625, 1920 / 2.625));
+      final start = s(id).words.indexWhere((w) => w.english == english);
       await t.pumpWidget(
         wrap(makeState(), WordSectionScreen(section: s(id), start: start)),
       );
+      await _loadPictures(t);
       await t.pump(const Duration(milliseconds: 600));
-      for (var i = 0; i < 24; i++) {
-        await t.pump(const Duration(milliseconds: 125));
+      for (var i = 0; i < 70; i++) {
+        await t.pump(const Duration(milliseconds: 100));
         await expectLater(
           find.byKey(const Key('section-word')),
           matchesGoldenFile(
-            'out/frames/${id}_${start}_${i.toString().padLeft(2, '0')}.png',
+            'out/frames/${english}_${i.toString().padLeft(2, '0')}.png',
           ),
         );
       }

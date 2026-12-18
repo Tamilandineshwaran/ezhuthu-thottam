@@ -16,6 +16,12 @@ import 'ui/theme.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  // The bundled 3D pictures' MIT licence, shown with the app's licences.
+  LicenseRegistry.addLicense(() async* {
+    yield LicenseEntryWithLineBreaks(const [
+      'Fluent Emoji',
+    ], await rootBundle.loadString('assets/pictures/CREDITS.txt'));
+  });
   final store = ProgressStore(SharedPreferencesAsync());
   final progress = await store.load();
   final speaker = DeviceSpeaker();
