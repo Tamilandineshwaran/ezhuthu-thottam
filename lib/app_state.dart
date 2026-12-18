@@ -119,6 +119,14 @@ class AppState extends ChangeNotifier {
   void _applySettings() {
     speaker.soundOn = settings.soundOn;
     speaker.slow = settings.slowVoice;
+    speaker.preferPhoneVoice = !settings.appVoice;
+  }
+
+  /// Looks again for a Tamil voice on the phone, in case a grown-up has just
+  /// installed or removed one, and redraws what shows it.
+  Future<void> checkPhoneVoice() async {
+    await speaker.checkPhoneVoice();
+    notifyListeners();
   }
 
   bool _changed(bool result, {bool always = false}) {

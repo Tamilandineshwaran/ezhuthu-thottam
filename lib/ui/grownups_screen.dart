@@ -33,6 +33,21 @@ const String voiceCredit =
     '(creativecommons.org/licenses/by/4.0). Clips were made with it and '
     'changed in speed, pitch and loudness.';
 
+/// Tells the grown-up which voice is speaking and why.
+String phoneVoiceNote({required bool hasPhoneVoice, required bool usingPhone}) {
+  if (!hasPhoneVoice) {
+    return "This phone has no Tamil voice that works offline, so the app's own "
+        "voice speaks. To add one, install Tamil voice data in the phone's "
+        'text-to-speech settings, then open this page again.';
+  }
+  if (usingPhone) {
+    return "On: the phone's own Tamil voice speaks, and works offline. The "
+        "app's voice fills in if the phone cannot say something.";
+  }
+  return "Off: the app's own voice speaks. The phone's Tamil voice only fills "
+      'in a word the app has no recording for.';
+}
+
 const String privacyPolicyUrl =
     'https://claude.ai/artifact/P8Ly7g8qQmfyGzAbXxxcvj';
 
@@ -67,6 +82,9 @@ class _GrownUpsScreenState extends State<GrownUpsScreen> {
       switch (result) {
         case GateResult.open:
           open = true;
+          // A grown-up may have added a Tamil voice to the phone since the
+          // app started.
+          unawaited(AppScope.read(context).checkPhoneVoice());
         case GateResult.wrong:
           note = 'Not quite. Ask a grown-up to help.';
         case GateResult.locked:
@@ -229,6 +247,22 @@ class _GrownUpArea extends StatelessWidget {
             title: const Text('Slower voice'),
             value: app.settings.slowVoice,
             onChanged: (v) => app.updateSettings((s) => s.slowVoice = v),
+          ),
+          SwitchListTile(
+            key: const Key('setting-phone-voice'),
+            contentPadding: EdgeInsets.zero,
+            title: const Text("Use the phone's Tamil voice"),
+            subtitle: Text(
+              phoneVoiceNote(
+                hasPhoneVoice: app.speaker.phoneVoice != null,
+                usingPhone: !app.settings.appVoice,
+              ),
+              key: const Key('phone-voice-note'),
+            ),
+            value: app.speaker.phoneVoice != null && !app.settings.appVoice,
+            onChanged: app.speaker.phoneVoice == null
+                ? null
+                : (v) => app.updateSettings((s) => s.appVoice = !v),
           ),
           SwitchListTile(
             key: const Key('setting-left'),

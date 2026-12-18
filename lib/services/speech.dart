@@ -7,6 +7,7 @@ import 'package:flutter_tts/flutter_tts.dart';
 
 import '../data/letters.dart';
 import '../data/voice_lines.dart';
+import 'tamil_voice.dart';
 
 enum SpeakOutcome {
   /// A recording or the phone's Tamil voice played.
@@ -21,11 +22,28 @@ enum SpeakOutcome {
 
 enum Sfx { chime, bloom }
 
-/// Plays letter, word and Kutti sounds from clips bundled in the app. The
-/// phone's Tamil text-to-speech voice is only a backup for a missing clip.
+/// Says letters, words and Kutti's lines. When the phone has its own Tamil
+/// text-to-speech voice that works offline, that voice speaks first and the
+/// clips bundled in the app are the backup. On a phone without one, the
+/// bundled clips speak, and any other Tamil voice on the phone only fills in
+/// a line that has no clip.
 abstract class Speaker {
   bool soundOn = true;
   bool slow = false;
+
+  /// Use the phone's Tamil voice first when it has one that works offline.
+  /// A grown-up can turn this off to hear the app's own voice instead.
+  bool preferPhoneVoice = true;
+
+  /// The phone's Tamil voice that works offline, or null when it has none.
+  TtsVoice? get phoneVoice => null;
+
+  /// Whether the phone's voice is the one speaking first right now.
+  bool get usingPhoneVoice => preferPhoneVoice && phoneVoice != null;
+
+  /// Looks again for a Tamil voice on the phone, for example after a grown-up
+  /// has installed one.
+  Future<void> checkPhoneVoice() async {}
 
   Future<SpeakOutcome> letter(Letter l);
   Future<SpeakOutcome> word(Letter l);
@@ -57,6 +75,7 @@ class DeviceSpeaker extends Speaker {
   final FlutterTts _tts = FlutterTts();
   Set<String> _assets = const {};
   bool _ttsReady = false;
+  TtsVoice? _phoneVoice;
 
   Future<void> init() async {
     try {
@@ -76,34 +95,70 @@ class DeviceSpeaker extends Speaker {
     } catch (e) {
       debugPrint('Asset list unavailable: $e');
     }
+    await checkPhoneVoice();
+  }
+
+  @override
+  TtsVoice? get phoneVoice => _phoneVoice;
+
+  @override
+  Future<void> checkPhoneVoice() async {
     try {
-      final available = await _tts.isLanguageAvailable('ta-IN');
-      if (available == true) {
-        await _tts.setLanguage('ta-IN');
-        await _tts.awaitSpeakCompletion(false);
-        _ttsReady = true;
-      }
+      final found = await findTamilVoice(_tts);
+      _phoneVoice = found.offline;
+      _ttsReady = found.canSpeak;
+      if (_ttsReady) await _tts.awaitSpeakCompletion(false);
     } catch (e) {
       debugPrint('Tamil voice unavailable: $e');
+      _phoneVoice = null;
+      _ttsReady = false;
     }
   }
 
-  Future<SpeakOutcome> _say(String asset, String text) async {
+  List<VoiceSource> _order(String? asset) => voiceOrder(
+    preferPhone: preferPhoneVoice,
+    phoneOffline: _phoneVoice != null,
+    phoneCanSpeak: _ttsReady,
+    hasClip: asset != null && _assets.contains('assets/$asset'),
+  );
+
+  Future<SpeakOutcome> _say(
+    String asset,
+    String text, {
+    bool kutti = false,
+  }) async {
     if (!soundOn) return SpeakOutcome.muted;
     await _voice.stop();
     if (_ttsReady) await _tts.stop();
-    if (_assets.contains('assets/$asset')) {
-      await _voice.setPlaybackRate(slow ? 0.8 : 1.0);
-      await _voice.play(AssetSource(asset));
-      return SpeakOutcome.played;
-    }
-    if (_ttsReady) {
-      // flutter_tts on Android: 0.5 is normal speed.
-      await _tts.setSpeechRate(slow ? 0.3 : 0.42);
-      await _tts.speak(text);
-      return SpeakOutcome.played;
+    for (final source in _order(asset)) {
+      switch (source) {
+        case VoiceSource.clip:
+          await _voice.setPlaybackRate(slow ? 0.8 : 1.0);
+          await _voice.play(AssetSource(asset));
+          return SpeakOutcome.played;
+        case VoiceSource.phone:
+          if (await _speakOnPhone(text, kutti: kutti)) {
+            return SpeakOutcome.played;
+          }
+      }
     }
     return SpeakOutcome.noVoice;
+  }
+
+  /// Says [text] with the phone's voice without waiting for it to finish.
+  /// Returns false when the phone would not speak, so a clip can play.
+  Future<bool> _speakOnPhone(String text, {bool kutti = false}) async {
+    try {
+      // flutter_tts on Android: 0.5 is normal speed.
+      await _tts.setSpeechRate(slow ? 0.3 : 0.42);
+      // Kutti's clips are a little higher than the other lines.
+      await _tts.setPitch(kutti ? 1.2 : 1.0);
+      final result = await _tts.speak(text);
+      return result == 1 || result == true;
+    } catch (e) {
+      debugPrint('Phone voice failed: $e');
+      return false;
+    }
   }
 
   @override
@@ -118,7 +173,7 @@ class DeviceSpeaker extends Speaker {
 
   @override
   Future<SpeakOutcome> phrase(String tamil, {bool kutti = false}) =>
-      _say(phraseAsset(tamil, kutti: kutti), tamil);
+      _say(phraseAsset(tamil, kutti: kutti), tamil, kutti: kutti);
 
   @override
   Future<SpeakOutcome> line(
@@ -130,24 +185,44 @@ class DeviceSpeaker extends Speaker {
     await _voice.stop();
     if (_ttsReady) await _tts.stop();
     const longest = Duration(seconds: 20);
-    if (asset != null && _assets.contains('assets/$asset')) {
-      await _playToEnd(asset, longest);
-      return SpeakOutcome.played;
+    for (final source in _order(asset)) {
+      switch (source) {
+        case VoiceSource.clip:
+          await _playToEnd(asset!, longest);
+          return SpeakOutcome.played;
+        case VoiceSource.phone:
+          if (await _speakLineOnPhone(tamil, sing: sing, longest: longest)) {
+            return SpeakOutcome.played;
+          }
+      }
     }
-    if (!_ttsReady) return SpeakOutcome.noVoice;
+    return SpeakOutcome.noVoice;
+  }
+
+  /// Says or sings one line with the phone's voice and returns when it has
+  /// been heard. Returns false when the phone would not speak.
+  Future<bool> _speakLineOnPhone(
+    String tamil, {
+    required bool sing,
+    required Duration longest,
+  }) async {
     try {
       // A slower, higher voice sounds more like Kutti singing.
       await _tts.setSpeechRate(sing ? 0.36 : (slow ? 0.3 : 0.4));
       await _tts.setPitch(sing ? 1.35 : 1.2);
       await _tts.awaitSpeakCompletion(true);
-      await _tts.speak(tamil).timeout(longest);
+      final result = await _tts.speak(tamil).timeout(longest);
+      return result == 1 || result == true;
     } on TimeoutException {
       await _tts.stop();
+      return true;
+    } catch (e) {
+      debugPrint('Phone voice failed: $e');
+      return false;
     } finally {
       await _tts.awaitSpeakCompletion(false);
       await _tts.setPitch(1.0);
     }
-    return SpeakOutcome.played;
   }
 
   /// Plays a clip and returns when it has finished, was stopped, or has run
@@ -208,4 +283,28 @@ class DeviceSpeaker extends Speaker {
     };
     await _sfx.play(AssetSource(file), volume: 0.6);
   }
+}
+
+/// What the phone's speech engine offers for Tamil.
+typedef TamilVoiceCheck = ({TtsVoice? offline, bool canSpeak});
+
+/// Asks the phone's speech engine for a Tamil voice. When one works offline
+/// it is chosen as the voice to speak with ([TamilVoiceCheck.offline]).
+/// [TamilVoiceCheck.canSpeak] is true when the phone can say Tamil at all,
+/// even with a voice that needs the internet.
+Future<TamilVoiceCheck> findTamilVoice(FlutterTts tts) async {
+  final available = await tts.isLanguageAvailable('ta-IN');
+  Object? voices;
+  try {
+    voices = await tts.getVoices;
+  } catch (e) {
+    debugPrint('Voice list unavailable: $e');
+  }
+  var offline = pickOfflineTamilVoice(voices is List ? voices : null);
+  if (offline != null) {
+    final set = await tts.setVoice(offline.toSetVoice());
+    if (set != 1 && set != true) offline = null;
+  }
+  if (offline == null && available == true) await tts.setLanguage('ta-IN');
+  return (offline: offline, canSpeak: offline != null || available == true);
 }

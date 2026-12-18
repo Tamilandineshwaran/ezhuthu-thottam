@@ -4,6 +4,7 @@ import 'package:poonthottam/logic/progress.dart';
 import 'package:poonthottam/services/ads.dart';
 import 'package:poonthottam/services/entitlement.dart';
 import 'package:poonthottam/services/speech.dart';
+import 'package:poonthottam/services/tamil_voice.dart';
 import 'package:poonthottam/ui/theme.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -14,7 +15,17 @@ class RecordingSpeaker extends Speaker {
   Letter? lastLetter;
   final SpeakOutcome outcome;
 
-  RecordingSpeaker({this.outcome = SpeakOutcome.played});
+  RecordingSpeaker({this.outcome = SpeakOutcome.played, this.phone});
+
+  /// The phone's offline Tamil voice in this test, or null for none.
+  TtsVoice? phone;
+  int voiceChecks = 0;
+
+  @override
+  TtsVoice? get phoneVoice => phone;
+
+  @override
+  Future<void> checkPhoneVoice() async => voiceChecks++;
 
   @override
   Future<SpeakOutcome> letter(Letter l) async {

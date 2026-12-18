@@ -17,7 +17,10 @@ void main() {
   const n = 80;
 
   test('a bar is one stroke traced from left to right', () {
-    final g = strokeGuide(_draw(n, (x, y) => x >= 10 && x < 70 && y >= 36 && y < 44), n);
+    final g = strokeGuide(
+      _draw(n, (x, y) => x >= 10 && x < 70 && y >= 36 && y < 44),
+      n,
+    );
     expect(g, hasLength(1));
     expect(g.first.first.x, lessThan(g.first.last.x));
     expect(g.first.first.x, lessThan(0.25));
@@ -26,7 +29,12 @@ void main() {
   test('a down stroke then a bar keeps going as one stroke', () {
     // An L: down the left side, then along the bottom.
     final g = strokeGuide(
-      _draw(n, (x, y) => (x >= 10 && x < 18 && y >= 10 && y < 70) || (x >= 10 && x < 70 && y >= 62 && y < 70)),
+      _draw(
+        n,
+        (x, y) =>
+            (x >= 10 && x < 18 && y >= 10 && y < 70) ||
+            (x >= 10 && x < 70 && y >= 62 && y < 70),
+      ),
       n,
     );
     expect(g, hasLength(1));

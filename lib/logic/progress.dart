@@ -59,22 +59,29 @@ class Settings {
     this.soundOn = true,
     this.slowVoice = false,
     this.leftHanded = false,
+    this.appVoice = false,
   });
 
   bool soundOn;
   bool slowVoice;
   bool leftHanded;
 
+  /// True when a grown-up chose the app's own voice over the phone's Tamil
+  /// voice. Off by default: the phone's voice speaks when it has one.
+  bool appVoice;
+
   Map<String, Object?> toJson() => {
     'sound': soundOn,
     'slow': slowVoice,
     'left': leftHanded,
+    'appvoice': appVoice,
   };
 
   static Settings fromJson(Map<String, Object?>? j) => Settings(
     soundOn: j?['sound'] != false,
     slowVoice: j?['slow'] == true,
     leftHanded: j?['left'] == true,
+    appVoice: j?['appvoice'] == true,
   );
 }
 
