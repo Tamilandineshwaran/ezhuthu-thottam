@@ -1,1 +1,1 @@
-smtiitm/Fastspeech2_HS on Hugging Face, revision d4fe7ccfcb71f668bc25d54e97ebbef57d17a9f3
+ai4bharat/indic-parler-tts revision 660bc53c64ae83150613264111708a0465211237
