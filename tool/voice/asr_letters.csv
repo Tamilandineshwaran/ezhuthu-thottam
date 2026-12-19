@@ -1,0 +1,248 @@
+row,file,letter,whisper,wav2vec,flag
+1,assets/audio/letters/uyir_01.ogg,அ,ஆ,ஆ,listen
+3,assets/audio/letters/uyir_02.ogg,ஆ,ஆ,ஆ,
+5,assets/audio/letters/uyir_03.ogg,இ,,இ,
+7,assets/audio/letters/uyir_04.ogg,ஈ,ஏ,இ,listen
+9,assets/audio/letters/uyir_05.ogg,உ,என்னநீ,ஒடை,extra sound?
+11,assets/audio/letters/uyir_06.ogg,ஊ,ஊ,உம்ம்,
+13,assets/audio/letters/uyir_07.ogg,எ,ஏ,ஏ்,listen
+15,assets/audio/letters/uyir_08.ogg,ஏ,ஏ,ஏ,
+17,assets/audio/letters/uyir_09.ogg,ஐ,அயி,ஐ,
+19,assets/audio/letters/uyir_10.ogg,ஒ,உ,ஓோ,listen
+21,assets/audio/letters/uyir_11.ogg,ஓ,ஊ,ஓ,
+23,assets/audio/letters/uyir_12.ogg,ஔ,ஐ,ஆ,listen
+25,assets/audio/letters/mei_01.ogg,இக்,ஏக்,லிக்,listen
+27,assets/audio/letters/mei_02.ogg,இங்,இங்,இன்,
+29,assets/audio/letters/mei_03.ogg,இச்,ஏற்று,எச்,listen
+31,assets/audio/letters/mei_04.ogg,இஞ்,இன்,ஏே,listen
+33,assets/audio/letters/mei_05.ogg,இட்,இட்டு,இட்,
+35,assets/audio/letters/mei_06.ogg,இண்,இன்,என்,listen
+37,assets/audio/letters/mei_07.ogg,இத்,இட,எத்,listen
+39,assets/audio/letters/mei_08.ogg,இந்,இன்,இன்,listen
+41,assets/audio/letters/mei_09.ogg,இப்,இப்,இப்,
+43,assets/audio/letters/mei_10.ogg,இம்,ஏம்,எம்,listen
+45,assets/audio/letters/mei_11.ogg,இய்,இல்,ஏ்,listen
+47,assets/audio/letters/mei_12.ogg,இர்,யோ,யா,listen
+49,assets/audio/letters/mei_13.ogg,இல்,இல்,இல்,
+51,assets/audio/letters/mei_14.ogg,இவ்,யவோ,எவ்வோ,listen
+53,assets/audio/letters/mei_15.ogg,இழ்,ஏற்றுயே,இருய,listen
+55,assets/audio/letters/mei_16.ogg,இள்,,இல்,listen
+57,assets/audio/letters/mei_17.ogg,இற்,ஏற்,யர்,listen
+59,assets/audio/letters/mei_18.ogg,இன்,இன்ன,இன்ன,listen
+62,assets/audio/letters/uyirmei_01_01.ogg,க,காஜ்,கார்,extra sound?
+63,assets/audio/letters/uyirmei_01_02.ogg,கா,கோ,கா,
+64,assets/audio/letters/uyirmei_01_03.ogg,கி,கீ,கீ,listen
+65,assets/audio/letters/uyirmei_01_04.ogg,கீ,டி,ஜி,listen
+66,assets/audio/letters/uyirmei_01_05.ogg,கு,பு,டூ,listen
+67,assets/audio/letters/uyirmei_01_06.ogg,கூ,கூ,கூ,
+68,assets/audio/letters/uyirmei_01_07.ogg,கெ,கே,கே,listen
+69,assets/audio/letters/uyirmei_01_08.ogg,கே,கீ,கே,
+70,assets/audio/letters/uyirmei_01_09.ogg,கை,கை,கைய்,
+71,assets/audio/letters/uyirmei_01_10.ogg,கொ,போ,ஓோ,listen
+72,assets/audio/letters/uyirmei_01_11.ogg,கோ,போ,கோ,
+73,assets/audio/letters/uyirmei_01_12.ogg,கௌ,போ,கவ்,listen
+74,assets/audio/letters/uyirmei_02_01.ogg,ங,நான்,எங்க,extra sound?
+75,assets/audio/letters/uyirmei_02_02.ogg,ஙா,நான்,ந்யா,extra sound?
+76,assets/audio/letters/uyirmei_02_03.ogg,ஙி,நி,நீ,listen
+77,assets/audio/letters/uyirmei_02_04.ogg,ஙீ,நி,நீ,listen
+78,assets/audio/letters/uyirmei_02_05.ogg,ஙு,மும்மும்,மோ,listen
+79,assets/audio/letters/uyirmei_02_06.ogg,ஙூ,ஓ,டோ,listen
+80,assets/audio/letters/uyirmei_02_07.ogg,ஙெ,நின்,ந்,listen
+81,assets/audio/letters/uyirmei_02_08.ogg,ஙே,நீ,நே,listen
+82,assets/audio/letters/uyirmei_02_09.ogg,ஙை,கீ,கேய,listen
+83,assets/audio/letters/uyirmei_02_10.ogg,ஙொ,,கோ,listen
+84,assets/audio/letters/uyirmei_02_11.ogg,ஙோ,மும்,உம்,listen
+85,assets/audio/letters/uyirmei_02_12.ogg,ஙௌ,இல்லை,எங்க,extra sound?
+86,assets/audio/letters/uyirmei_03_01.ogg,ச,சா,சா,listen
+87,assets/audio/letters/uyirmei_03_02.ogg,சா,சா,சா,
+88,assets/audio/letters/uyirmei_03_03.ogg,சி,,சி,
+89,assets/audio/letters/uyirmei_03_04.ogg,சீ,சி,சி,listen
+90,assets/audio/letters/uyirmei_03_05.ogg,சு,சு,சு,
+91,assets/audio/letters/uyirmei_03_06.ogg,சூ,சு,சோ,listen
+92,assets/audio/letters/uyirmei_03_07.ogg,செ,சே,சேய,listen
+93,assets/audio/letters/uyirmei_03_08.ogg,சே,சி,சே,
+94,assets/audio/letters/uyirmei_03_09.ogg,சை,சாய்,சாய்,extra sound?
+95,assets/audio/letters/uyirmei_03_10.ogg,சொ,சோ,சோ,listen
+96,assets/audio/letters/uyirmei_03_11.ogg,சோ,சோ,சோ,
+97,assets/audio/letters/uyirmei_03_12.ogg,சௌ,சோ,ச்,listen
+98,assets/audio/letters/uyirmei_04_01.ogg,ஞ,ந்ஞா,யா,listen
+99,assets/audio/letters/uyirmei_04_02.ogg,ஞா,நிம்,யா,listen
+100,assets/audio/letters/uyirmei_04_03.ogg,ஞி,நி,நீ,listen
+101,assets/audio/letters/uyirmei_04_04.ogg,ஞீ,மு,ஓ,listen
+102,assets/audio/letters/uyirmei_04_05.ogg,ஞு,யோ,யு,listen
+103,assets/audio/letters/uyirmei_04_06.ogg,ஞூ,யோ,யோ,listen
+104,assets/audio/letters/uyirmei_04_07.ogg,ஞெ,நே,ஏ,listen
+105,assets/audio/letters/uyirmei_04_08.ogg,ஞே,யே,ஏ,listen
+106,assets/audio/letters/uyirmei_04_09.ogg,ஞை,நாய்,யாய்,extra sound?
+107,assets/audio/letters/uyirmei_04_10.ogg,ஞொ,நில்,யா,listen
+108,assets/audio/letters/uyirmei_04_11.ogg,ஞோ,நீ,யா,listen
+109,assets/audio/letters/uyirmei_04_12.ogg,ஞௌ,நிம்பு,யா,listen
+110,assets/audio/letters/uyirmei_05_01.ogg,ட,விருந்துவிட்டு,டேப்,extra sound?
+111,assets/audio/letters/uyirmei_05_02.ogg,டா,டாம்,சா,listen
+112,assets/audio/letters/uyirmei_05_03.ogg,டி,,தீ,listen
+113,assets/audio/letters/uyirmei_05_04.ogg,டீ,,ரீ,listen
+114,assets/audio/letters/uyirmei_05_05.ogg,டு,,டூ,listen
+115,assets/audio/letters/uyirmei_05_06.ogg,டூ,,டூ,
+116,assets/audio/letters/uyirmei_05_07.ogg,டெ,,த,listen
+117,assets/audio/letters/uyirmei_05_08.ogg,டே,டே,டீ,
+118,assets/audio/letters/uyirmei_05_09.ogg,டை,டாயி,டாய்,extra sound?
+119,assets/audio/letters/uyirmei_05_10.ogg,டொ,டோ,ஜோ,listen
+120,assets/audio/letters/uyirmei_05_11.ogg,டோ,டோ,டோ,
+121,assets/audio/letters/uyirmei_05_12.ogg,டௌ,ஐயோ,ன்,listen
+122,assets/audio/letters/uyirmei_06_01.ogg,ண,நே,என்ன,listen
+123,assets/audio/letters/uyirmei_06_02.ogg,ணா,நா,என்னா,listen
+124,assets/audio/letters/uyirmei_06_03.ogg,ணி,நீ,நீ,listen
+125,assets/audio/letters/uyirmei_06_04.ogg,ணீ,நீ,நீ,listen
+126,assets/audio/letters/uyirmei_06_05.ogg,ணு,நோ,நூ,listen
+127,assets/audio/letters/uyirmei_06_06.ogg,ணூ,நு,நு,listen
+128,assets/audio/letters/uyirmei_06_07.ogg,ணெ,நே,நே,listen
+129,assets/audio/letters/uyirmei_06_08.ogg,ணே,நே,நே,listen
+130,assets/audio/letters/uyirmei_06_09.ogg,ணை,நாய்,நை,listen
+131,assets/audio/letters/uyirmei_06_10.ogg,ணொ,நோ,ஹலோ,listen
+132,assets/audio/letters/uyirmei_06_11.ogg,ணோ,நான்,நோ,listen
+133,assets/audio/letters/uyirmei_06_12.ogg,ணௌ,நான்,நாவ்,extra sound?
+134,assets/audio/letters/uyirmei_07_01.ogg,த,த,இத,
+135,assets/audio/letters/uyirmei_07_02.ogg,தா,தா,சா,
+136,assets/audio/letters/uyirmei_07_03.ogg,தி,,தீ,listen
+137,assets/audio/letters/uyirmei_07_04.ogg,தீ,பேட்,தீச்,extra sound?
+138,assets/audio/letters/uyirmei_07_05.ogg,து,தே,தே,listen
+139,assets/audio/letters/uyirmei_07_06.ogg,தூ,ஓ,டோ,listen
+140,assets/audio/letters/uyirmei_07_07.ogg,தெ,தே,தீ,listen
+141,assets/audio/letters/uyirmei_07_08.ogg,தே,,தேய்,listen
+142,assets/audio/letters/uyirmei_07_09.ogg,தை,டை,தாய்,listen
+143,assets/audio/letters/uyirmei_07_10.ogg,தொ,தோ,டோ,listen
+144,assets/audio/letters/uyirmei_07_11.ogg,தோ,தோ,டோ,
+145,assets/audio/letters/uyirmei_07_12.ogg,தௌ,சோ,தாவ்,listen
+146,assets/audio/letters/uyirmei_08_01.ogg,ந,நா,என்ன,listen
+147,assets/audio/letters/uyirmei_08_02.ogg,நா,நான்,்னா,listen
+148,assets/audio/letters/uyirmei_08_03.ogg,நி,நி,நீ,
+149,assets/audio/letters/uyirmei_08_04.ogg,நீ,நி,நீ,
+150,assets/audio/letters/uyirmei_08_05.ogg,நு,நு,நு,
+151,assets/audio/letters/uyirmei_08_06.ogg,நூ,நோ,நூ,
+152,assets/audio/letters/uyirmei_08_07.ogg,நெ,நி,நே,listen
+153,assets/audio/letters/uyirmei_08_08.ogg,நே,நே,நே,
+154,assets/audio/letters/uyirmei_08_09.ogg,நை,நாய்,நாய்,extra sound?
+155,assets/audio/letters/uyirmei_08_10.ogg,நொ,நோ,நோ,listen
+156,assets/audio/letters/uyirmei_08_11.ogg,நோ,இல்லை,நோ,
+157,assets/audio/letters/uyirmei_08_12.ogg,நௌ,நாம்,ஹனோ,listen
+158,assets/audio/letters/uyirmei_09_01.ogg,ப,பா,பா,listen
+159,assets/audio/letters/uyirmei_09_02.ogg,பா,பாவ்,பா,
+160,assets/audio/letters/uyirmei_09_03.ogg,பி,,பி,
+161,assets/audio/letters/uyirmei_09_04.ogg,பீ,பி,பி,listen
+162,assets/audio/letters/uyirmei_09_05.ogg,பு,புப்பூல்லை,புபூல்ல்,extra sound?
+163,assets/audio/letters/uyirmei_09_06.ogg,பூ,புல்,பூ,
+164,assets/audio/letters/uyirmei_09_07.ogg,பெ,,வே,listen
+165,assets/audio/letters/uyirmei_09_08.ogg,பே,பேய்,பேய்்,extra sound?
+166,assets/audio/letters/uyirmei_09_09.ogg,பை,பாய்,பை,
+167,assets/audio/letters/uyirmei_09_10.ogg,பொ,போ,போ,listen
+168,assets/audio/letters/uyirmei_09_11.ogg,போ,ஓ,ஓ,listen
+169,assets/audio/letters/uyirmei_09_12.ogg,பௌ,ஓ,பவ்,listen
+170,assets/audio/letters/uyirmei_10_01.ogg,ம,மால்,மா,listen
+171,assets/audio/letters/uyirmei_10_02.ogg,மா,மாம்,மா,
+172,assets/audio/letters/uyirmei_10_03.ogg,மி,மி,நீ,
+173,assets/audio/letters/uyirmei_10_04.ogg,மீ,மீ,மீ,
+174,assets/audio/letters/uyirmei_10_05.ogg,மு,மூ,மோ,listen
+175,assets/audio/letters/uyirmei_10_06.ogg,மூ,முன்,மு,listen
+176,assets/audio/letters/uyirmei_10_07.ogg,மெ,மே,மே,listen
+177,assets/audio/letters/uyirmei_10_08.ogg,மே,மே,மே,
+178,assets/audio/letters/uyirmei_10_09.ogg,மை,மாய்,மாய்,extra sound?
+179,assets/audio/letters/uyirmei_10_10.ogg,மொ,மாம்,மா,listen
+180,assets/audio/letters/uyirmei_10_11.ogg,மோ,மோ,மோ,
+181,assets/audio/letters/uyirmei_10_12.ogg,மௌ,மால்,மாவ,listen
+182,assets/audio/letters/uyirmei_11_01.ogg,ய,யாய்,யய்,extra sound?
+183,assets/audio/letters/uyirmei_11_02.ogg,யா,யா,யா,
+184,assets/audio/letters/uyirmei_11_03.ogg,யி,,ஜீ,listen
+185,assets/audio/letters/uyirmei_11_04.ogg,யீ,டியி,ஈ,listen
+186,assets/audio/letters/uyirmei_11_05.ogg,யு,யோ,யு,
+187,assets/audio/letters/uyirmei_11_06.ogg,யூ,யோ,யு,listen
+188,assets/audio/letters/uyirmei_11_07.ogg,யெ,கே,கே,listen
+189,assets/audio/letters/uyirmei_11_08.ogg,யே,ஏய்,ஏ்,listen
+190,assets/audio/letters/uyirmei_11_09.ogg,யை,ஏய்,யய்,listen
+191,assets/audio/letters/uyirmei_11_10.ogg,யொ,யோ,யோ,listen
+192,assets/audio/letters/uyirmei_11_11.ogg,யோ,ஓ,யோ,
+193,assets/audio/letters/uyirmei_11_12.ogg,யௌ,யோ,யோ,listen
+194,assets/audio/letters/uyirmei_12_01.ogg,ர,அடா,அரா,extra sound?
+195,assets/audio/letters/uyirmei_12_02.ogg,ரா,ரா,ரா,
+196,assets/audio/letters/uyirmei_12_03.ogg,ரி,,ரீ,listen
+197,assets/audio/letters/uyirmei_12_04.ogg,ரீ,ரீஞ்ஷ்ஷ்ஷ்ஷ்ஷ,ரீ,
+198,assets/audio/letters/uyirmei_12_05.ogg,ரு,ஓரி,ஊயி,listen
+199,assets/audio/letters/uyirmei_12_06.ogg,ரூ,ரூ,ரூ,
+200,assets/audio/letters/uyirmei_12_07.ogg,ரெ,பிறே,அரே,listen
+201,assets/audio/letters/uyirmei_12_08.ogg,ரே,டே,ஜே,listen
+202,assets/audio/letters/uyirmei_12_09.ogg,ரை,பிராயி,ராய்,extra sound?
+203,assets/audio/letters/uyirmei_12_10.ogg,ரொ,ருடு,பெர,listen
+204,assets/audio/letters/uyirmei_12_11.ogg,ரோ,ரோல்,ரோ,
+205,assets/audio/letters/uyirmei_12_12.ogg,ரௌ,ராவ,ரா்,listen
+206,assets/audio/letters/uyirmei_13_01.ogg,ல,ல,இல்ல,
+207,assets/audio/letters/uyirmei_13_02.ogg,லா,லா,யா,
+208,assets/audio/letters/uyirmei_13_03.ogg,லி,லி,்லி,
+209,assets/audio/letters/uyirmei_13_04.ogg,லீ,லி,லீ,
+210,assets/audio/letters/uyirmei_13_05.ogg,லு,லுல,லோல,listen
+211,assets/audio/letters/uyirmei_13_06.ogg,லூ,லு,என்ல,listen
+212,assets/audio/letters/uyirmei_13_07.ogg,லெ,லாஜா,இல்ல,extra sound?
+213,assets/audio/letters/uyirmei_13_08.ogg,லே,லே,லே,
+214,assets/audio/letters/uyirmei_13_09.ogg,லை,லை,லை,
+215,assets/audio/letters/uyirmei_13_10.ogg,லொ,லோ,ஹலோ,listen
+216,assets/audio/letters/uyirmei_13_11.ogg,லோ,லோ,ஹலோ,
+217,assets/audio/letters/uyirmei_13_12.ogg,லௌ,லோ,இல்லோ,listen
+218,assets/audio/letters/uyirmei_14_01.ogg,வ,வா,வா,listen
+219,assets/audio/letters/uyirmei_14_02.ogg,வா,வா,வா,
+220,assets/audio/letters/uyirmei_14_03.ogg,வி,வீ,வி,
+221,assets/audio/letters/uyirmei_14_04.ogg,வீ,,வி,listen
+222,assets/audio/letters/uyirmei_14_05.ogg,வு,வல்பு,போப்,extra sound?
+223,assets/audio/letters/uyirmei_14_06.ogg,வூ,உ,வேல்,listen
+224,assets/audio/letters/uyirmei_14_07.ogg,வெ,,வே்,listen
+225,assets/audio/letters/uyirmei_14_08.ogg,வே,வே,வேய்,
+226,assets/audio/letters/uyirmei_14_09.ogg,வை,வை,வை,
+227,assets/audio/letters/uyirmei_14_10.ogg,வொ,வக்கு,வா்,listen
+228,assets/audio/letters/uyirmei_14_11.ogg,வோ,யோ,ஓ,listen
+229,assets/audio/letters/uyirmei_14_12.ogg,வௌ,வோ,வா,listen
+230,assets/audio/letters/uyirmei_15_01.ogg,ழ,வா,இல்ல,listen
+231,assets/audio/letters/uyirmei_15_02.ogg,ழா,ரா,உழா,listen
+232,assets/audio/letters/uyirmei_15_03.ogg,ழி,ரீ,ரீ,listen
+233,assets/audio/letters/uyirmei_15_04.ogg,ழீ,பிடி,பிழி,extra sound?
+234,assets/audio/letters/uyirmei_15_05.ogg,ழு,ரூ,ரூ,listen
+235,assets/audio/letters/uyirmei_15_06.ogg,ழூ,ரூ,ரூ,listen
+236,assets/audio/letters/uyirmei_15_07.ogg,ழெ,ரே,ரதே,listen
+237,assets/audio/letters/uyirmei_15_08.ogg,ழே,,தெய்,listen
+238,assets/audio/letters/uyirmei_15_09.ogg,ழை,அரை,அழை,listen
+239,assets/audio/letters/uyirmei_15_10.ogg,ழொ,ஜோ,யோ,listen
+240,assets/audio/letters/uyirmei_15_11.ogg,ழோ,ரோர்,ரோ,listen
+241,assets/audio/letters/uyirmei_15_12.ogg,ழௌ,ரோ,ரோ,listen
+242,assets/audio/letters/uyirmei_16_01.ogg,ள,,லர்,listen
+243,assets/audio/letters/uyirmei_16_02.ogg,ளா,லா,ஹலா,listen
+244,assets/audio/letters/uyirmei_16_03.ogg,ளி,லி,லீ,listen
+245,assets/audio/letters/uyirmei_16_04.ogg,ளீ,லியி,லலீ,listen
+246,assets/audio/letters/uyirmei_16_05.ogg,ளு,,லூ,listen
+247,assets/audio/letters/uyirmei_16_06.ogg,ளூ,லூ,லூ,listen
+248,assets/audio/letters/uyirmei_16_07.ogg,ளெ,லே,லே,listen
+249,assets/audio/letters/uyirmei_16_08.ogg,ளே,லே,லே,listen
+250,assets/audio/letters/uyirmei_16_09.ogg,ளை,நாய்,இல்லை,extra sound?
+251,assets/audio/letters/uyirmei_16_10.ogg,ளொ,லோ,ஹலோ,listen
+252,assets/audio/letters/uyirmei_16_11.ogg,ளோ,லோ,லோ,listen
+253,assets/audio/letters/uyirmei_16_12.ogg,ளௌ,லோ,இல்லோ,listen
+254,assets/audio/letters/uyirmei_17_01.ogg,ற,விருத்து,பர,listen
+255,assets/audio/letters/uyirmei_17_02.ogg,றா,பிரா,ரா,listen
+256,assets/audio/letters/uyirmei_17_03.ogg,றி,ரி,ரீ,listen
+257,assets/audio/letters/uyirmei_17_04.ogg,றீ,ரி,ரீ,listen
+258,assets/audio/letters/uyirmei_17_05.ogg,று,ரூ,ரூ,listen
+259,assets/audio/letters/uyirmei_17_06.ogg,றூ,டிரு,த்ரூ,extra sound?
+260,assets/audio/letters/uyirmei_17_07.ogg,றெ,வருகிறேன்,ரே,listen
+261,assets/audio/letters/uyirmei_17_08.ogg,றே,ரே,ரே,listen
+262,assets/audio/letters/uyirmei_17_09.ogg,றை,ராய்,ராய்,extra sound?
+263,assets/audio/letters/uyirmei_17_10.ogg,றொ,விரு,ரோ,listen
+264,assets/audio/letters/uyirmei_17_11.ogg,றோ,ரோ,ரூ,listen
+265,assets/audio/letters/uyirmei_17_12.ogg,றௌ,ஓரோ,ரோ,listen
+266,assets/audio/letters/uyirmei_18_01.ogg,ன,நே,எங்க,listen
+267,assets/audio/letters/uyirmei_18_02.ogg,னா,நா,்ணா,listen
+268,assets/audio/letters/uyirmei_18_03.ogg,னி,நி,நீ,listen
+269,assets/audio/letters/uyirmei_18_04.ogg,னீ,டி,நீ,listen
+270,assets/audio/letters/uyirmei_18_05.ogg,னு,நா,என்ண,listen
+271,assets/audio/letters/uyirmei_18_06.ogg,னூ,நோ,நூ,listen
+272,assets/audio/letters/uyirmei_18_07.ogg,னெ,நேய்,ன்னு,extra sound?
+273,assets/audio/letters/uyirmei_18_08.ogg,னே,நே,எனே,listen
+274,assets/audio/letters/uyirmei_18_09.ogg,னை,நாய்,நை,listen
+275,assets/audio/letters/uyirmei_18_10.ogg,னொ,நான்,லோ,listen
+276,assets/audio/letters/uyirmei_18_11.ogg,னோ,நாம்,ஹலோ,listen
+277,assets/audio/letters/uyirmei_18_12.ogg,னௌ,நான்,நோ,listen
+0,/tmp/old_o.ogg,ஒ,உட்டே,உட்ட,extra sound?
