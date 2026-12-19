@@ -46,7 +46,7 @@ assets/audio/words/mei_10.ogg,மரம்,im,word
 assets/audio/letters/mei_11.ogg,இய்,iy,letter
 assets/audio/words/mei_11.ogg,நாய்,iy,word
 assets/audio/letters/mei_12.ogg,இர்,ir,letter
-assets/audio/words/mei_12.ogg,கார்,ir,word
+assets/audio/words/mei_12.ogg,தேர்,ir,word
 assets/audio/letters/mei_13.ogg,இல்,il,letter
 assets/audio/words/mei_13.ogg,பல்,il,word
 assets/audio/letters/mei_14.ogg,இவ்,iv,letter
@@ -328,10 +328,10 @@ assets/audio/kutti/a9f5ffb7.ogg,பந்து,Kutti,kutti
 assets/audio/kutti/24415922.ogg,பந்து!,Kutti,kutti
 assets/audio/kutti/2caf37fa.ogg,பந்து! சூப்பர்!,Kutti,kutti
 assets/audio/kutti/75755ea2.ogg,பந்து! நன்றி!,Kutti,kutti
-assets/audio/kutti/7055ef41.ogg,பலூன்,Kutti,kutti
-assets/audio/kutti/3747d420.ogg,பலூன்!,Kutti,kutti
-assets/audio/kutti/b0582af0.ogg,பலூன்! சூப்பர்!,Kutti,kutti
-assets/audio/kutti/a3189f34.ogg,பலூன்! நன்றி!,Kutti,kutti
+assets/audio/kutti/55a0c252.ogg,ஊதுபை,Kutti,kutti
+assets/audio/kutti/3f121b09.ogg,ஊதுபை!,Kutti,kutti
+assets/audio/kutti/3a017c87.ogg,ஊதுபை! சூப்பர்!,Kutti,kutti
+assets/audio/kutti/c5d48bcb.ogg,ஊதுபை! நன்றி!,Kutti,kutti
 assets/audio/kutti/6e3cd79d.ogg,பட்டம்,Kutti,kutti
 assets/audio/kutti/45c79cf4.ogg,பட்டம்!,Kutti,kutti
 assets/audio/kutti/f15dd944.ogg,பட்டம்! சூப்பர்!,Kutti,kutti
@@ -402,7 +402,7 @@ assets/audio/phrases/a9f5ffb7.ogg,பந்து,word game,game
 assets/audio/phrases/8f9efb16.ogg,கப்பல்,word game,game
 assets/audio/phrases/905df47b.ogg,மரம்,word game,game
 assets/audio/phrases/189265be.ogg,நாய்,word game,game
-assets/audio/phrases/d2204f48.ogg,கார்,word game,game
+assets/audio/phrases/1a65c183.ogg,தேர்,word game,game
 assets/audio/phrases/3f6ed25f.ogg,பல்,word game,game
 assets/audio/phrases/5c66c269.ogg,செவ்வானம்,word game,game
 assets/audio/phrases/f7fb2ce5.ogg,கூழ்,word game,game
@@ -413,7 +413,7 @@ assets/audio/phrases/39176f55.ogg,வாழைப்பழம்,word game,game
 assets/audio/phrases/0c510227.ogg,மாம்பழம்,word game,game
 assets/audio/phrases/b01c98f8.ogg,தேங்காய்,word game,game
 assets/audio/phrases/b7ccee68.ogg,தர்பூசணி,word game,game
-assets/audio/phrases/7055ef41.ogg,பலூன்,word game,game
+assets/audio/phrases/55a0c252.ogg,ஊதுபை,word game,game
 assets/audio/phrases/93f8034a.ogg,மேளம்,word game,game
 assets/audio/phrases/bb4d41e1.ogg,தொப்பி,word game,game
 assets/audio/phrases/e01204ec.ogg,கண்ணாடி,word game,game
@@ -439,7 +439,6 @@ assets/audio/phrases/20b5ff3d.ogg,கடல்,word game,game
 assets/audio/phrases/d562fbec.ogg,வீடு,word game,game
 assets/audio/phrases/2c1f4b99.ogg,பால்,word game,game
 assets/audio/phrases/8273ca27.ogg,தக்காளி,word game,game
-assets/audio/phrases/0a03a5b0.ogg,மாடு,word game,game
 assets/audio/phrases/b49d18f4.ogg,காளை,word game,game
 assets/audio/phrases/cc448a0e.ogg,எருமை,word game,game
 assets/audio/phrases/d335865f.ogg,எருது,word game,game
@@ -454,8 +453,6 @@ assets/audio/phrases/11bdc7e8.ogg,குரங்கு,word game,game
 assets/audio/phrases/3d0c6574.ogg,பன்றி,word game,game
 assets/audio/phrases/6d4e92ff.ogg,நீர்யானை,word game,game
 assets/audio/phrases/0962d9c7.ogg,வரிக்குதிரை,word game,game
-assets/audio/phrases/a6b753f4.ogg,கங்காரு,word game,game
-assets/audio/phrases/34075781.ogg,பாண்டா,word game,game
 assets/audio/phrases/3e34e714.ogg,கீரி,word game,game
 assets/audio/phrases/9c5c54c9.ogg,பாம்பு,word game,game
 assets/audio/phrases/d673c1d8.ogg,பல்லி,word game,game
@@ -470,10 +467,9 @@ assets/audio/phrases/0d08092b.ogg,யானைக்குட்டி,word game
 assets/audio/phrases/cb33fa75.ogg,புலிக்குட்டி,word game,game
 assets/audio/phrases/1164f246.ogg,காட்டெருமை,word game,game
 assets/audio/phrases/aad5b42f.ogg,விலங்கு,word game,game
-assets/audio/phrases/67d09edd.ogg,மிருகம்,word game,game
 assets/audio/phrases/7d0c4280.ogg,திமிங்கிலம்,word game,game
 assets/audio/phrases/ebe85722.ogg,சுறா,word game,game
-assets/audio/phrases/986e77c0.ogg,டால்பின்,word game,game
+assets/audio/phrases/24cb4d1b.ogg,ஓங்கில்,word game,game
 assets/audio/phrases/8d0b2f11.ogg,நண்டு,word game,game
 assets/audio/phrases/69889a9b.ogg,இறால்,word game,game
 assets/audio/phrases/6cc3a903.ogg,கணவாய்,word game,game
@@ -481,7 +477,7 @@ assets/audio/phrases/1d5e0dd9.ogg,சிப்பி,word game,game
 assets/audio/phrases/ce242546.ogg,கடல்குதிரை,word game,game
 assets/audio/phrases/c1eba866.ogg,தேவாங்கு,word game,game
 assets/audio/phrases/02fb11e5.ogg,நீர்நாய்,word game,game
-assets/audio/phrases/9641bce0.ogg,டைனோசர்,word game,game
+assets/audio/phrases/9add0479.ogg,தொன்மா,word game,game
 assets/audio/phrases/dd34c366.ogg,கழுதைப்புலி,word game,game
 assets/audio/phrases/47b42de3.ogg,கொம்பு,word game,game
 assets/audio/phrases/04ac97b6.ogg,வால்,word game,game
@@ -499,7 +495,6 @@ assets/audio/phrases/64926572.ogg,புறா,word game,game
 assets/audio/phrases/fd94f06d.ogg,கோழி,word game,game
 assets/audio/phrases/e5f9c10c.ogg,சேவல்,word game,game
 assets/audio/phrases/e4e77b8e.ogg,குஞ்சு,word game,game
-assets/audio/phrases/ebb3d325.ogg,கோழிக்குஞ்சு,word game,game
 assets/audio/phrases/4e57446a.ogg,வாத்து,word game,game
 assets/audio/phrases/ee4e39c6.ogg,அன்னம்,word game,game
 assets/audio/phrases/903613b3.ogg,கழுகு,word game,game
@@ -512,7 +507,6 @@ assets/audio/phrases/b4c19261.ogg,மரங்கொத்தி,word game,game
 assets/audio/phrases/74f9a1af.ogg,தீக்கோழி,word game,game
 assets/audio/phrases/cbb21c09.ogg,பருந்து,word game,game
 assets/audio/phrases/32c54c35.ogg,வான்கோழி,word game,game
-assets/audio/phrases/21f46115.ogg,பென்குயின்,word game,game
 assets/audio/phrases/5efaaa8c.ogg,மீன்கொத்தி,word game,game
 assets/audio/phrases/6acf1b38.ogg,காடை,word game,game
 assets/audio/phrases/d952eae2.ogg,கூடு,word game,game
@@ -528,7 +522,6 @@ assets/audio/phrases/d5c85a52.ogg,வண்டு,word game,game
 assets/audio/phrases/56d8aec2.ogg,வெட்டுக்கிளி,word game,game
 assets/audio/phrases/6c1bcc46.ogg,மின்மினி,word game,game
 assets/audio/phrases/5c3a2ba4.ogg,தும்பி,word game,game
-assets/audio/phrases/e01a0157.ogg,புழு,word game,game
 assets/audio/phrases/dda032cc.ogg,மண்புழு,word game,game
 assets/audio/phrases/250c4b36.ogg,தேன்,word game,game
 assets/audio/phrases/57b22c95.ogg,தேன்கூடு,word game,game
@@ -537,8 +530,8 @@ assets/audio/phrases/37809693.ogg,பழம்,word game,game
 assets/audio/phrases/867f6e40.ogg,மாங்காய்,word game,game
 assets/audio/phrases/87bf2741.ogg,பலாப்பழம்,word game,game
 assets/audio/phrases/726fce3f.ogg,பலா,word game,game
-assets/audio/phrases/6f5207a9.ogg,ஆப்பிள்,word game,game
-assets/audio/phrases/fe84f6cb.ogg,ஆரஞ்சு,word game,game
+assets/audio/phrases/a9e3e6e4.ogg,குமளி,word game,game
+assets/audio/phrases/7f74b955.ogg,கிச்சிலி,word game,game
 assets/audio/phrases/a1bb6984.ogg,திராட்சை,word game,game
 assets/audio/phrases/7b1571e5.ogg,அன்னாசி,word game,game
 assets/audio/phrases/3fdf16db.ogg,கொய்யா,word game,game
@@ -553,13 +546,11 @@ assets/audio/phrases/d42f0127.ogg,பேரிக்காய்,word game,game
 assets/audio/phrases/e2bc30f5.ogg,பேரீச்சை,word game,game
 assets/audio/phrases/773d71aa.ogg,நாவல்பழம்,word game,game
 assets/audio/phrases/e565fc2b.ogg,முலாம்பழம்,word game,game
-assets/audio/phrases/7d118227.ogg,செர்ரி,word game,game
 assets/audio/phrases/21922799.ogg,அத்தி,word game,game
 assets/audio/phrases/79f91b8b.ogg,இலந்தை,word game,game
 assets/audio/phrases/23d2b23b.ogg,நுங்கு,word game,game
 assets/audio/phrases/df04e9db.ogg,முந்திரி,word game,game
 assets/audio/phrases/64130e62.ogg,வேர்க்கடலை,word game,game
-assets/audio/phrases/1bb5f75e.ogg,கடலை,word game,game
 assets/audio/phrases/32cab8f3.ogg,பாதாம்,word game,game
 assets/audio/phrases/6c5ac934.ogg,கரும்பு,word game,game
 assets/audio/phrases/5987ed48.ogg,விதை,word game,game
@@ -572,9 +563,7 @@ assets/audio/phrases/e70e65c9.ogg,கிழங்கு,word game,game
 assets/audio/phrases/49aa213a.ogg,வெங்காயம்,word game,game
 assets/audio/phrases/56f1e9d0.ogg,பூண்டு,word game,game
 assets/audio/phrases/8e49ef8f.ogg,இஞ்சி,word game,game
-assets/audio/phrases/229d4487.ogg,கேரட்,word game,game
 assets/audio/phrases/1680e308.ogg,முள்ளங்கி,word game,game
-assets/audio/phrases/d1b4271d.ogg,பீட்ரூட்,word game,game
 assets/audio/phrases/9d8f30ab.ogg,கத்தரி,word game,game
 assets/audio/phrases/ace5a575.ogg,வெண்டைக்காய்,word game,game
 assets/audio/phrases/ebdf2e0b.ogg,பாகற்காய்,word game,game
@@ -610,13 +599,12 @@ assets/audio/phrases/b54c834f.ogg,கொள்ளு,word game,game
 assets/audio/phrases/dbab9838.ogg,அரிசி,word game,game
 assets/audio/phrases/97cb91e2.ogg,நெல்,word game,game
 assets/audio/phrases/e0f17455.ogg,கோதுமை,word game,game
-assets/audio/phrases/b3164cff.ogg,ராகி,word game,game
+assets/audio/phrases/8dedb580.ogg,கேழ்வரகு,word game,game
 assets/audio/phrases/8c7c9a52.ogg,கம்பு,word game,game
 assets/audio/phrases/0055868a.ogg,தானியம்,word game,game
 assets/audio/phrases/a18bdee1.ogg,சுக்கு,word game,game
 assets/audio/phrases/99146343.ogg,புளி,word game,game
 assets/audio/phrases/1862b6e5.ogg,சாதம்,word game,game
-assets/audio/phrases/2e580f60.ogg,சோறு,word game,game
 assets/audio/phrases/54c2d556.ogg,இட்லி,word game,game
 assets/audio/phrases/bddc6902.ogg,தோசை,word game,game
 assets/audio/phrases/0bfe18c8.ogg,வடை,word game,game
@@ -651,13 +639,12 @@ assets/audio/phrases/9cf480b6.ogg,கறி,word game,game
 assets/audio/phrases/2032ce28.ogg,பொரியல்,word game,game
 assets/audio/phrases/44318c85.ogg,அப்பளம்,word game,game
 assets/audio/phrases/86817e3a.ogg,ஊறுகாய்,word game,game
-assets/audio/phrases/a8d0a520.ogg,சாப்பாடு,word game,game
 assets/audio/phrases/8d29bac6.ogg,உணவு,word game,game
 assets/audio/phrases/99dcd425.ogg,சிற்றுண்டி,word game,game
 assets/audio/phrases/281ecc37.ogg,மிட்டாய்,word game,game
 assets/audio/phrases/037ce1ac.ogg,தேன்மிட்டாய்,word game,game
 assets/audio/phrases/d1717e70.ogg,இனிப்பு,word game,game
-assets/audio/phrases/8749cb73.ogg,கேக்,word game,game
+assets/audio/phrases/335ee1f0.ogg,அணிச்சல்,word game,game
 assets/audio/phrases/f6367ccd.ogg,ரொட்டி,word game,game
 assets/audio/phrases/d207303f.ogg,வெண்ணெய்,word game,game
 assets/audio/phrases/e06d73fb.ogg,நெய்,word game,game
@@ -665,15 +652,13 @@ assets/audio/phrases/abab2a99.ogg,தயிர்,word game,game
 assets/audio/phrases/ac1ffb35.ogg,மோர்,word game,game
 assets/audio/phrases/a4e8ddfb.ogg,பாலாடை,word game,game
 assets/audio/phrases/ad78371a.ogg,தேநீர்,word game,game
-assets/audio/phrases/34ecffd1.ogg,காபி,word game,game
+assets/audio/phrases/42e2e5ea.ogg,குளம்பி,word game,game
 assets/audio/phrases/e2dba24a.ogg,சர்க்கரை,word game,game
 assets/audio/phrases/ef194189.ogg,வெல்லம்,word game,game
 assets/audio/phrases/be6bf3ff.ogg,எண்ணெய்,word game,game
 assets/audio/phrases/c4c9be28.ogg,நல்லெண்ணெய்,word game,game
 assets/audio/phrases/48dcba3c.ogg,தண்ணீர்,word game,game
-assets/audio/phrases/7213608a.ogg,நீர்,word game,game
 assets/audio/phrases/969371b6.ogg,சாறு,word game,game
-assets/audio/phrases/b2d4a678.ogg,பழச்சாறு,word game,game
 assets/audio/phrases/30b8b898.ogg,பனிக்கூழ்,word game,game
 assets/audio/phrases/c727d951.ogg,கஞ்சி,word game,game
 assets/audio/phrases/e7a90859.ogg,பொரி,word game,game
@@ -698,7 +683,6 @@ assets/audio/phrases/3d2d29bb.ogg,திண்ணை,word game,game
 assets/audio/phrases/2d3a41ac.ogg,நாற்காலி,word game,game
 assets/audio/phrases/8f5a3098.ogg,மேசை,word game,game
 assets/audio/phrases/c6056285.ogg,கட்டில்,word game,game
-assets/audio/phrases/fd16ead5.ogg,படுக்கை,word game,game
 assets/audio/phrases/95eefa33.ogg,தலையணை,word game,game
 assets/audio/phrases/fc6ddc1d.ogg,போர்வை,word game,game
 assets/audio/phrases/55dc8423.ogg,மெத்தை,word game,game
@@ -709,7 +693,6 @@ assets/audio/phrases/23f8f682.ogg,மின்விசிறி,word game,game
 assets/audio/phrases/181646b2.ogg,விசிறி,word game,game
 assets/audio/phrases/5a88e537.ogg,கடிகாரம்,word game,game
 assets/audio/phrases/5a43e972.ogg,சீப்பு,word game,game
-assets/audio/phrases/49b48687.ogg,சோப்பு,word game,game
 assets/audio/phrases/9abd1b4b.ogg,பற்பசை,word game,game
 assets/audio/phrases/646337c4.ogg,பல்துலக்கி,word game,game
 assets/audio/phrases/8f327a13.ogg,துண்டு,word game,game
@@ -722,7 +705,6 @@ assets/audio/phrases/c162a249.ogg,தட்டு,word game,game
 assets/audio/phrases/7fb74333.ogg,கிண்ணம்,word game,game
 assets/audio/phrases/5dabe983.ogg,கரண்டி,word game,game
 assets/audio/phrases/b8d815f8.ogg,அகப்பை,word game,game
-assets/audio/phrases/1ddc29b1.ogg,டம்ளர்,word game,game
 assets/audio/phrases/35a0e732.ogg,தாம்பாளம்,word game,game
 assets/audio/phrases/bb0c2b07.ogg,அடுப்பு,word game,game
 assets/audio/phrases/29b691f0.ogg,சட்டி,word game,game
@@ -755,7 +737,6 @@ assets/audio/phrases/b031df53.ogg,துடைப்பம்,word game,game
 assets/audio/phrases/b313c079.ogg,தொட்டில்,word game,game
 assets/audio/phrases/0f439e75.ogg,ஊஞ்சல்,word game,game
 assets/audio/phrases/a612fe5b.ogg,அலமாரி,word game,game
-assets/audio/phrases/06e8ce86.ogg,பீரோ,word game,game
 assets/audio/phrases/04cedc1d.ogg,திரைச்சீலை,word game,game
 assets/audio/phrases/6ff8f831.ogg,மணி,word game,game
 assets/audio/phrases/bc91ddb1.ogg,மின்சாரம்,word game,game
@@ -771,7 +752,6 @@ assets/audio/phrases/a798638b.ogg,தடி,word game,game
 assets/audio/phrases/73e1d0f1.ogg,பலகை,word game,game
 assets/audio/phrases/cf27b63f.ogg,கொசுவலை,word game,game
 assets/audio/phrases/d0106e99.ogg,சாக்கு,word game,game
-assets/audio/phrases/b65b3816.ogg,கோணி,word game,game
 assets/audio/phrases/e0ee33d2.ogg,நீராவி,word game,game
 assets/audio/phrases/72c36d12.ogg,வாசனை,word game,game
 assets/audio/phrases/3b4b25c9.ogg,உடல்,word game,game
@@ -813,12 +793,9 @@ assets/audio/phrases/31bdcb04.ogg,குரல்,word game,game
 assets/audio/phrases/63971e90.ogg,மூச்சு,word game,game
 assets/audio/phrases/42321c52.ogg,அம்மா,word game,game
 assets/audio/phrases/a2ea6872.ogg,அப்பா,word game,game
-assets/audio/phrases/e9eb5e7a.ogg,தாய்,word game,game
-assets/audio/phrases/9eb1a1b6.ogg,தந்தை,word game,game
 assets/audio/phrases/345cf303.ogg,தாத்தா,word game,game
 assets/audio/phrases/c18f5132.ogg,பாட்டி,word game,game
 assets/audio/phrases/0d935e85.ogg,அண்ணன்,word game,game
-assets/audio/phrases/61bdcc4a.ogg,அண்ணா,word game,game
 assets/audio/phrases/1b88f586.ogg,அக்கா,word game,game
 assets/audio/phrases/beeccad2.ogg,தம்பி,word game,game
 assets/audio/phrases/54d1c07e.ogg,தங்கை,word game,game
@@ -837,7 +814,6 @@ assets/audio/phrases/465f2610.ogg,பேத்தி,word game,game
 assets/audio/phrases/f7dd8edd.ogg,குடும்பம்,word game,game
 assets/audio/phrases/88b7d416.ogg,இரட்டையர்,word game,game
 assets/audio/phrases/2b49eaef.ogg,நண்பன்,word game,game
-assets/audio/phrases/6c392912.ogg,நண்பர்,word game,game
 assets/audio/phrases/ec4114a0.ogg,தோழி,word game,game
 assets/audio/phrases/c5c110fa.ogg,பையன்,word game,game
 assets/audio/phrases/29e5c2fd.ogg,சிறுவன்,word game,game
@@ -880,7 +856,6 @@ assets/audio/phrases/89eb47c4.ogg,பாவாடை,word game,game
 assets/audio/phrases/655b79ac.ogg,சேலை,word game,game
 assets/audio/phrases/9fed1aab.ogg,வேட்டி,word game,game
 assets/audio/phrases/f3e148c9.ogg,கால்சட்டை,word game,game
-assets/audio/phrases/5e39bffe.ogg,குல்லா,word game,game
 assets/audio/phrases/4f296a9e.ogg,காலுறை,word game,game
 assets/audio/phrases/2b9c5688.ogg,கையுறை,word game,game
 assets/audio/phrases/9de41854.ogg,கம்பளி,word game,game
@@ -894,7 +869,6 @@ assets/audio/phrases/52d01bf6.ogg,கம்மல்,word game,game
 assets/audio/phrases/a8282a6b.ogg,கொலுசு,word game,game
 assets/audio/phrases/9749e1b7.ogg,சங்கிலி,word game,game
 assets/audio/phrases/d9b9b796.ogg,மாலை,word game,game
-assets/audio/phrases/254739df.ogg,பூமாலை,word game,game
 assets/audio/phrases/3317e857.ogg,பட்டு,word game,game
 assets/audio/phrases/9fdcca8a.ogg,பருத்தி,word game,game
 assets/audio/phrases/406306bd.ogg,முத்து,word game,game
@@ -903,10 +877,9 @@ assets/audio/phrases/e59c78c1.ogg,வைரம்,word game,game
 assets/audio/phrases/8e63ebb3.ogg,தையல்,word game,game
 assets/audio/phrases/7fd61460.ogg,பள்ளி,word game,game
 assets/audio/phrases/caabc8d9.ogg,வகுப்பு,word game,game
-assets/audio/phrases/82d17831.ogg,நோட்டு,word game,game
+assets/audio/phrases/f30e4ef9.ogg,குறிப்பேடு,word game,game
 assets/audio/phrases/df7a4f56.ogg,எழுதுகோல்,word game,game
-assets/audio/phrases/322ca8f4.ogg,பேனா,word game,game
-assets/audio/phrases/69df5438.ogg,பென்சில்,word game,game
+assets/audio/phrases/e269fc3d.ogg,கரிக்கோல்,word game,game
 assets/audio/phrases/74adb484.ogg,அழிப்பான்,word game,game
 assets/audio/phrases/1fc5872b.ogg,அளவுகோல்,word game,game
 assets/audio/phrases/08bd693f.ogg,புத்தகப்பை,word game,game
@@ -917,7 +890,6 @@ assets/audio/phrases/e7c62173.ogg,கதை,word game,game
 assets/audio/phrases/7a34dddb.ogg,கவிதை,word game,game
 assets/audio/phrases/7f54c54b.ogg,ஓவியம்,word game,game
 assets/audio/phrases/25b781ea.ogg,வண்ணம்,word game,game
-assets/audio/phrases/1b1f656d.ogg,நிறம்,word game,game
 assets/audio/phrases/b7d3374f.ogg,தூரிகை,word game,game
 assets/audio/phrases/bb9c7af0.ogg,காகிதம்,word game,game
 assets/audio/phrases/5451abe6.ogg,கடிதம்,word game,game
@@ -941,15 +913,14 @@ assets/audio/phrases/cfedc1a8.ogg,கபடி,word game,game
 assets/audio/phrases/af8149bb.ogg,சதுரங்கம்,word game,game
 assets/audio/phrases/3748e00a.ogg,தாயம்,word game,game
 assets/audio/phrases/06be33c0.ogg,சறுக்கு,word game,game
+assets/audio/phrases/7055ef41.ogg,பலூன்,word game,game
 assets/audio/phrases/4a525b50.ogg,குழல்,word game,game
 assets/audio/phrases/b42fa40b.ogg,வீணை,word game,game
 assets/audio/phrases/1339c212.ogg,யாழ்,word game,game
 assets/audio/phrases/d95703b5.ogg,நடனம்,word game,game
-assets/audio/phrases/317c7db9.ogg,ஆட்டம்,word game,game
 assets/audio/phrases/cdcfa8ec.ogg,ஓட்டம்,word game,game
 assets/audio/phrases/3c374564.ogg,நீச்சல்,word game,game
 assets/audio/phrases/d1a9dfc0.ogg,மட்டை,word game,game
-assets/audio/phrases/fb866ff4.ogg,கிரிக்கெட்,word game,game
 assets/audio/phrases/cd65a92e.ogg,கால்பந்து,word game,game
 assets/audio/phrases/7195cc05.ogg,வலை,word game,game
 assets/audio/phrases/73d2fd86.ogg,புதிர்,word game,game
@@ -974,7 +945,6 @@ assets/audio/phrases/da4b381a.ogg,மின்னல்,word game,game
 assets/audio/phrases/aa1847e2.ogg,காற்று,word game,game
 assets/audio/phrases/299ef03a.ogg,தென்றல்,word game,game
 assets/audio/phrases/5aa0da50.ogg,புயல்,word game,game
-assets/audio/phrases/757241c6.ogg,சூறாவளி,word game,game
 assets/audio/phrases/3581ec53.ogg,பனி,word game,game
 assets/audio/phrases/8449e58e.ogg,பனிமனிதன்,word game,game
 assets/audio/phrases/dbaaa1d6.ogg,பனிக்கட்டி,word game,game
@@ -992,7 +962,6 @@ assets/audio/phrases/bb01cd95.ogg,அலை,word game,game
 assets/audio/phrases/4bb572d7.ogg,கரை,word game,game
 assets/audio/phrases/f11b7f62.ogg,மணல்,word game,game
 assets/audio/phrases/0674e8f2.ogg,கடற்கரை,word game,game
-assets/audio/phrases/bebf1ccc.ogg,ஆறு,word game,game
 assets/audio/phrases/18ee6200.ogg,நதி,word game,game
 assets/audio/phrases/7b84cf31.ogg,குளம்,word game,game
 assets/audio/phrases/b0e28d05.ogg,ஏரி,word game,game
@@ -1002,9 +971,7 @@ assets/audio/phrases/c62abc0c.ogg,மலை,word game,game
 assets/audio/phrases/ef2824fe.ogg,குன்று,word game,game
 assets/audio/phrases/63cf1033.ogg,காடு,word game,game
 assets/audio/phrases/87a74e86.ogg,செடி,word game,game
-assets/audio/phrases/89443e3a.ogg,தாவரம்,word game,game
 assets/audio/phrases/d3fecc29.ogg,கொடி,word game,game
-assets/audio/phrases/f37c8a4f.ogg,மலர்,word game,game
 assets/audio/phrases/d7a92a04.ogg,தாமரை,word game,game
 assets/audio/phrases/15214fcc.ogg,மல்லிகை,word game,game
 assets/audio/phrases/0c8bd304.ogg,சூரியகாந்தி,word game,game
@@ -1016,7 +983,6 @@ assets/audio/phrases/4558cb7d.ogg,பூங்கொத்து,word game,game
 assets/audio/phrases/32bbc961.ogg,புல்,word game,game
 assets/audio/phrases/725840f2.ogg,வேர்,word game,game
 assets/audio/phrases/f917841f.ogg,கிளை,word game,game
-assets/audio/phrases/f8ed6082.ogg,மரக்கிளை,word game,game
 assets/audio/phrases/0b14c345.ogg,தண்டு,word game,game
 assets/audio/phrases/377d6530.ogg,மொட்டு,word game,game
 assets/audio/phrases/3b45fac8.ogg,முள்,word game,game
@@ -1032,7 +998,6 @@ assets/audio/phrases/562c4ab3.ogg,மாமரம்,word game,game
 assets/audio/phrases/8231a5bd.ogg,தேக்கு,word game,game
 assets/audio/phrases/79e2cc62.ogg,சந்தனம்,word game,game
 assets/audio/phrases/acfce361.ogg,துளசி,word game,game
-assets/audio/phrases/abc43a7c.ogg,வேம்பு,word game,game
 assets/audio/phrases/eb65c3af.ogg,மூங்கில்,word game,game
 assets/audio/phrases/85571386.ogg,கல்,word game,game
 assets/audio/phrases/c35bf6b1.ogg,பாறை,word game,game
@@ -1059,9 +1024,8 @@ assets/audio/phrases/de6a68ca.ogg,மழைக்காலம்,word game,game
 assets/audio/phrases/454dd42b.ogg,குளிர்காலம்,word game,game
 assets/audio/phrases/aa15fabe.ogg,வசந்தம்,word game,game
 assets/audio/phrases/3ab0043a.ogg,பிறை,word game,game
-assets/audio/phrases/c8cd8fe1.ogg,சந்திரன்,word game,game
 assets/audio/phrases/8d570840.ogg,விண்வெளி,word game,game
-assets/audio/phrases/10cd946f.ogg,ராக்கெட்,word game,game
+assets/audio/phrases/e2c763ed.ogg,ஏவூர்தி,word game,game
 assets/audio/phrases/bcbe70a4.ogg,பசுமை,word game,game
 assets/audio/phrases/e8883569.ogg,ஊர்,word game,game
 assets/audio/phrases/069efee5.ogg,கிராமம்,word game,game
@@ -1104,14 +1068,13 @@ assets/audio/phrases/e6bc907d.ogg,மாட்டுவண்டி,word game,ga
 assets/audio/phrases/bcde8d6b.ogg,மிதிவண்டி,word game,game
 assets/audio/phrases/32e33d65.ogg,பேருந்து,word game,game
 assets/audio/phrases/35cec8a7.ogg,தொடர்வண்டி,word game,game
-assets/audio/phrases/91c84b4b.ogg,ரயில்,word game,game
 assets/audio/phrases/15ca1406.ogg,விமானம்,word game,game
 assets/audio/phrases/f5e73cb9.ogg,படகு,word game,game
 assets/audio/phrases/2249deb3.ogg,தோணி,word game,game
 assets/audio/phrases/d8a13368.ogg,கட்டுமரம்,word game,game
 assets/audio/phrases/09cca2a5.ogg,மகிழுந்து,word game,game
-assets/audio/phrases/2f70bb34.ogg,லாரி,word game,game
-assets/audio/phrases/65a85961.ogg,ஆட்டோ,word game,game
+assets/audio/phrases/96c96753.ogg,சரக்குந்து,word game,game
+assets/audio/phrases/c801f2a7.ogg,தானி,word game,game
 assets/audio/phrases/879e8dd8.ogg,உலங்கூர்தி,word game,game
 assets/audio/phrases/71023a68.ogg,ஊர்தி,word game,game
 assets/audio/phrases/03d94829.ogg,பயணம்,word game,game
@@ -1133,6 +1096,7 @@ assets/audio/phrases/51fd017b.ogg,ஒன்று,word game,game
 assets/audio/phrases/55edf6ba.ogg,இரண்டு,word game,game
 assets/audio/phrases/61378a1c.ogg,மூன்று,word game,game
 assets/audio/phrases/a48955c7.ogg,நான்கு,word game,game
+assets/audio/phrases/bebf1ccc.ogg,ஆறு,word game,game
 assets/audio/phrases/d7c3db02.ogg,ஏழு,word game,game
 assets/audio/phrases/f589a70b.ogg,எட்டு,word game,game
 assets/audio/phrases/2ded6dea.ogg,ஒன்பது,word game,game
@@ -1224,7 +1188,6 @@ assets/audio/phrases/10cda2d7.ogg,தொடு,word game,game
 assets/audio/phrases/b01d1630.ogg,கட்டிப்பிடி,word game,game
 assets/audio/phrases/248dc70f.ogg,முத்தம்,word game,game
 assets/audio/phrases/fc9228f3.ogg,உதவு,word game,game
-assets/audio/phrases/fa95f764.ogg,உதவி,word game,game
 assets/audio/phrases/2e829655.ogg,வணங்கு,word game,game
 assets/audio/phrases/f5d715b4.ogg,நினை,word game,game
 assets/audio/phrases/4cc5368b.ogg,எண்ணு,word game,game
@@ -1299,7 +1262,6 @@ assets/audio/phrases/dc3a076f.ogg,நீளம்,word game,game
 assets/audio/phrases/64d61e31.ogg,உயரம்,word game,game
 assets/audio/phrases/12578485.ogg,குட்டை,word game,game
 assets/audio/phrases/095a6907.ogg,அழகு,word game,game
-assets/audio/phrases/048f8f14.ogg,அழகான,word game,game
 assets/audio/phrases/12c0919f.ogg,நல்ல,word game,game
 assets/audio/phrases/d94aeeed.ogg,கெட்ட,word game,game
 assets/audio/phrases/d8682eef.ogg,புதிய,word game,game
@@ -1415,7 +1377,6 @@ assets/audio/phrases/256239b3.ogg,பறை,word game,game
 assets/audio/phrases/c795c611.ogg,கும்மி,word game,game
 assets/audio/phrases/aa4808f8.ogg,கோலாட்டம்,word game,game
 assets/audio/phrases/91942e73.ogg,விருந்து,word game,game
-assets/audio/phrases/1a65c183.ogg,தேர்,word game,game
 assets/audio/phrases/9e73af71.ogg,கொண்டாட்டம்,word game,game
 assets/audio/phrases/44be5d7a.ogg,பணம்,word game,game
 assets/audio/phrases/f383daa2.ogg,காசு,word game,game

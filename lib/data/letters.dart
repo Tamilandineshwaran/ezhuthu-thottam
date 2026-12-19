@@ -120,7 +120,7 @@ const List<ExampleWord> _meiWords = [
   ExampleWord('கப்பல்', 'kappal', 'ship', '🚢'),
   ExampleWord('மரம்', 'maram', 'tree', '🌳'),
   ExampleWord('நாய்', 'naai', 'dog', '🐕'),
-  ExampleWord('கார்', 'kaar', 'car', '🚗'),
+  ExampleWord('தேர்', 'thaer', 'temple chariot', '🛕'),
   ExampleWord('பல்', 'pal', 'tooth', '🦷'),
   ExampleWord('செவ்வானம்', 'sevvaanam', 'red evening sky', '🌅'),
   ExampleWord('கூழ்', 'koozh', 'porridge', '🥣'),

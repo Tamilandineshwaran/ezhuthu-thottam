@@ -154,10 +154,10 @@ void main() {
       List<String> t(String id) =>
           section(id).words.map((w) => w.tamil).toList();
       expect(t('animals'), containsAll(['யானை', 'சிங்கம்', 'பூனை', 'பசு']));
-      expect(t('fruits'), containsAll(['மாம்பழம்', 'வாழைப்பழம்', 'ஆப்பிள்']));
+      expect(t('fruits'), containsAll(['மாம்பழம்', 'வாழைப்பழம்', 'குமளி']));
       expect(t('vegetables'), contains('தக்காளி'));
       expect(t('birds'), containsAll(['மயில்', 'கிளி', 'காகம்']));
-      expect(t('vehicles'), containsAll(['பேருந்து', 'கார்']));
+      expect(t('vehicles'), containsAll(['பேருந்து', 'மகிழுந்து']));
     });
 
     test('every extra word is one the app knows', () {

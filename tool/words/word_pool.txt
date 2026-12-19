@@ -6,7 +6,6 @@
 
 ## animals
 பசு|cow|🐄
-மாடு|cattle|🐄
 காளை|bull|🐂
 எருமை|buffalo|🐃
 எருது|ox|🐂
@@ -21,8 +20,6 @@
 பன்றி|pig|🐖
 நீர்யானை|hippopotamus|🦛
 வரிக்குதிரை|zebra|🦓
-கங்காரு|kangaroo|🦘
-பாண்டா|panda|🐼
 கீரி|mongoose|
 பாம்பு|snake|🐍
 பல்லி|lizard|🦎
@@ -37,10 +34,9 @@
 புலிக்குட்டி|tiger cub|🐯
 காட்டெருமை|bison|🦬
 விலங்கு|animal|🐾
-மிருகம்|wild animal|
 திமிங்கிலம்|whale|🐋
 சுறா|shark|🦈
-டால்பின்|dolphin|🐬
+ஓங்கில்|dolphin|🐬
 நண்டு|crab|🦀
 இறால்|prawn|🦐
 கணவாய்|squid|🦑
@@ -48,7 +44,7 @@
 கடல்குதிரை|seahorse|
 தேவாங்கு|slow loris|
 நீர்நாய்|otter|🦦
-டைனோசர்|dinosaur|🦕
+தொன்மா|dinosaur|🦕
 கழுதைப்புலி|hyena|
 கொம்பு|horn|
 வால்|tail|
@@ -68,7 +64,6 @@
 கோழி|hen|🐔
 சேவல்|rooster|🐓
 குஞ்சு|chick|🐥
-கோழிக்குஞ்சு|baby chick|🐤
 வாத்து|duck|🦆
 அன்னம்|swan|🦢
 கழுகு|eagle|🦅
@@ -81,7 +76,6 @@
 தீக்கோழி|ostrich|
 பருந்து|kite (bird)|
 வான்கோழி|turkey|🦃
-பென்குயின்|penguin|🐧
 மீன்கொத்தி|kingfisher|
 காடை|quail|
 கூடு|nest|🪺
@@ -99,7 +93,6 @@
 வெட்டுக்கிளி|grasshopper|🦗
 மின்மினி|firefly|
 தும்பி|dragonfly|
-புழு|worm|🪱
 மண்புழு|earthworm|🪱
 தேன்|honey|🍯
 தேன்கூடு|beehive|
@@ -112,8 +105,8 @@
 வாழைப்பழம்|banana|🍌
 பலாப்பழம்|jackfruit|
 பலா|jackfruit tree|
-ஆப்பிள்|apple|🍎
-ஆரஞ்சு|orange|🍊
+குமளி|apple|🍎
+கிச்சிலி|orange|🍊
 திராட்சை|grapes|🍇
 அன்னாசி|pineapple|🍍
 தர்பூசணி|watermelon|🍉
@@ -130,13 +123,11 @@
 பேரீச்சை|dates|
 நாவல்பழம்|jamun fruit|
 முலாம்பழம்|melon|🍈
-செர்ரி|cherry|🍒
 அத்தி|fig|
 இலந்தை|jujube fruit|
 நுங்கு|palm fruit|
 முந்திரி|cashew|
 வேர்க்கடலை|peanut|🥜
-கடலை|groundnut|🥜
 பாதாம்|almond|
 கரும்பு|sugarcane|
 விதை|seed|🌱
@@ -151,9 +142,7 @@
 வெங்காயம்|onion|🧅
 பூண்டு|garlic|🧄
 இஞ்சி|ginger|🫚
-கேரட்|carrot|🥕
 முள்ளங்கி|radish|
-பீட்ரூட்|beetroot|
 கத்தரி|brinjal|🍆
 வெண்டைக்காய்|ladies' finger|
 பாகற்காய்|bitter gourd|
@@ -189,7 +178,7 @@
 அரிசி|rice grains|🍚
 நெல்|paddy|🌾
 கோதுமை|wheat|🌾
-ராகி|ragi|
+கேழ்வரகு|ragi (finger millet)|
 கம்பு|pearl millet|
 தானியம்|grain|🌾
 சுக்கு|dry ginger|
@@ -197,7 +186,6 @@
 
 ## food
 சாதம்|cooked rice|🍚
-சோறு|rice|🍚
 இட்லி|idli|
 தோசை|dosai|
 வடை|vadai|
@@ -232,13 +220,12 @@
 பொரியல்|poriyal|
 அப்பளம்|appalam|
 ஊறுகாய்|pickle|
-சாப்பாடு|meal|🍱
 உணவு|food|🍽️
 சிற்றுண்டி|snack|
 மிட்டாய்|sweets|🍬
 தேன்மிட்டாய்|honey sweet|🍬
 இனிப்பு|sweet|🍭
-கேக்|cake|🎂
+அணிச்சல்|cake|🎂
 ரொட்டி|bread|🍞
 வெண்ணெய்|butter|🧈
 நெய்|ghee|
@@ -246,15 +233,13 @@
 மோர்|buttermilk|
 பாலாடை|milk cream|
 தேநீர்|tea|🍵
-காபி|coffee|☕
+குளம்பி|coffee|☕
 சர்க்கரை|sugar|
 வெல்லம்|jaggery|
 எண்ணெய்|oil|
 நல்லெண்ணெய்|sesame oil|
 தண்ணீர்|water|💧
-நீர்|water|💧
 சாறு|juice|🧃
-பழச்சாறு|fruit juice|🧃
 பனிக்கூழ்|ice cream|🍦
 கஞ்சி|rice porridge|🥣
 பொரி|puffed rice|
@@ -281,7 +266,6 @@
 நாற்காலி|chair|🪑
 மேசை|table|
 கட்டில்|cot|🛏️
-படுக்கை|bed|🛏️
 தலையணை|pillow|
 போர்வை|blanket|
 மெத்தை|mattress|
@@ -293,7 +277,6 @@
 கடிகாரம்|clock|⏰
 கண்ணாடி|mirror|🪞
 சீப்பு|comb|
-சோப்பு|soap|🧼
 பற்பசை|toothpaste|
 பல்துலக்கி|toothbrush|🪥
 துண்டு|towel|
@@ -306,7 +289,6 @@
 கிண்ணம்|bowl|🥣
 கரண்டி|spoon|🥄
 அகப்பை|ladle|
-டம்ளர்|tumbler|🥛
 தாம்பாளம்|tray|
 அடுப்பு|stove|
 சட்டி|frying pan|🍳
@@ -339,7 +321,6 @@
 தொட்டில்|cradle|
 ஊஞ்சல்|swing|
 அலமாரி|cupboard|
-பீரோ|wardrobe|
 திரைச்சீலை|curtain|
 மணி|bell|🔔
 மின்சாரம்|electricity|⚡
@@ -355,7 +336,6 @@
 பலகை|plank|🪵
 கொசுவலை|mosquito net|
 சாக்கு|sack|
-கோணி|gunny bag|
 நீராவி|steam|
 வாசனை|fragrance|
 
@@ -401,12 +381,9 @@
 ## family and people
 அம்மா|mother|👩
 அப்பா|father|👨
-தாய்|mother|👩
-தந்தை|father|👨
 தாத்தா|grandfather|👴
 பாட்டி|grandmother|👵
 அண்ணன்|elder brother|👦
-அண்ணா|elder brother|👦
 அக்கா|elder sister|👧
 தம்பி|younger brother|👦
 தங்கை|younger sister|👧
@@ -425,7 +402,6 @@
 குடும்பம்|family|👪
 இரட்டையர்|twins|
 நண்பன்|friend|
-நண்பர்|friend|
 தோழி|girl's friend|
 பையன்|boy|👦
 சிறுவன்|little boy|👦
@@ -470,7 +446,6 @@
 சேலை|saree|🥻
 வேட்டி|veshti|
 கால்சட்டை|trousers|👖
-குல்லா|cap|🧢
 தொப்பி|hat|👒
 காலுறை|socks|🧦
 கையுறை|gloves|🧤
@@ -485,7 +460,6 @@
 கொலுசு|anklet|
 சங்கிலி|chain|
 மாலை|garland|
-பூமாலை|flower garland|
 கிரீடம்|crown|👑
 பட்டு|silk|
 பருத்தி|cotton|
@@ -497,10 +471,9 @@
 ## school and play
 பள்ளி|school|🏫
 வகுப்பு|class|
-நோட்டு|notebook|📓
+குறிப்பேடு|notebook|📓
 எழுதுகோல்|pen|🖊️
-பேனா|pen|🖊️
-பென்சில்|pencil|✏️
+கரிக்கோல்|pencil|✏️
 அழிப்பான்|eraser|
 அளவுகோல்|ruler|📏
 புத்தகப்பை|school bag|🎒
@@ -511,7 +484,6 @@
 கவிதை|poem|
 ஓவியம்|painting|🎨
 வண்ணம்|colour|🌈
-நிறம்|colour|🌈
 தூரிகை|paintbrush|🖌️
 காகிதம்|paper|📄
 கடிதம்|letter (post)|✉️
@@ -541,11 +513,9 @@
 வீணை|veena|
 யாழ்|harp|
 நடனம்|dance|💃
-ஆட்டம்|dancing|💃
 ஓட்டம்|race|🏃
 நீச்சல்|swimming|🏊
 மட்டை|bat (cricket)|🏏
-கிரிக்கெட்|cricket|🏏
 கால்பந்து|football|⚽
 வலை|net|
 புதிர்|puzzle|🧩
@@ -572,7 +542,6 @@
 காற்று|wind|🌬️
 தென்றல்|breeze|
 புயல்|storm|🌀
-சூறாவளி|cyclone|🌀
 பனி|snow|❄️
 பனிமனிதன்|snowman|⛄
 பனிக்கட்டி|ice|🧊
@@ -590,7 +559,6 @@
 கரை|shore|
 மணல்|sand|
 கடற்கரை|beach|🏖️
-ஆறு|six|
 நதி|river|
 குளம்|pond|
 ஏரி|lake|
@@ -600,9 +568,7 @@
 குன்று|hill|
 காடு|forest|🌲
 செடி|plant|🪴
-தாவரம்|plant|🪴
 கொடி|flag|🚩
-மலர்|flower|🌸
 தாமரை|lotus|🪷
 மல்லிகை|jasmine|
 சூரியகாந்தி|sunflower|🌻
@@ -614,7 +580,6 @@
 புல்|grass|🌱
 வேர்|root|
 கிளை|branch|
-மரக்கிளை|tree branch|
 தண்டு|stem|
 மொட்டு|bud|
 முள்|thorn|
@@ -630,7 +595,6 @@
 தேக்கு|teak|
 சந்தனம்|sandalwood|
 துளசி|tulsi|
-வேம்பு|neem|
 மூங்கில்|bamboo|🎋
 கல்|stone|🪨
 பாறை|rock|🪨
@@ -657,9 +621,8 @@
 குளிர்காலம்|winter|
 வசந்தம்|spring|
 பிறை|crescent moon|🌙
-சந்திரன்|moon|🌙
 விண்வெளி|space|🚀
-ராக்கெட்|rocket|🚀
+ஏவூர்தி|rocket|🚀
 பசுமை|greenery|
 
 ## places
@@ -706,14 +669,13 @@
 மிதிவண்டி|bicycle|🚲
 பேருந்து|bus|🚌
 தொடர்வண்டி|train|🚆
-ரயில்|train|🚆
 விமானம்|aeroplane|✈️
 படகு|boat|⛵
 தோணி|small boat|🛶
 கட்டுமரம்|catamaran|
 மகிழுந்து|motor car|🚗
-லாரி|lorry|🚚
-ஆட்டோ|auto rickshaw|🛺
+சரக்குந்து|lorry|🚚
+தானி|auto rickshaw|🛺
 உலங்கூர்தி|helicopter|🚁
 ஊர்தி|vehicle|
 பயணம்|journey|
@@ -737,6 +699,7 @@
 இரண்டு|two|
 மூன்று|three|
 நான்கு|four|
+ஆறு|six|
 ஏழு|seven|
 எட்டு|eight|
 ஒன்பது|nine|
@@ -830,7 +793,6 @@
 கட்டிப்பிடி|hug|🤗
 முத்தம்|kiss|😘
 உதவு|help|🤝
-உதவி|help|🤝
 வணங்கு|greet|🙏
 நினை|think|🤔
 எண்ணு|count|
@@ -907,7 +869,6 @@
 உயரம்|height|
 குட்டை|short|
 அழகு|beauty|✨
-அழகான|beautiful|✨
 நல்ல|good|👍
 கெட்ட|bad|👎
 புதிய|new|
