@@ -128,7 +128,7 @@ const List<WordSection> wordSections = [
     color: Color(0xFF8338EC),
     motion: PictureMotion.drive,
     themes: ['vehicles'],
-    extra: ['கார்', 'கப்பல்', 'சக்கரம்'],
+    extra: ['கப்பல்', 'சக்கரம்'],
   ),
   WordSection(
     id: 'food',
@@ -196,7 +196,7 @@ const List<WordSection> wordSections = [
     color: Color(0xFF00B4D8),
     motion: PictureMotion.bounce,
     themes: ['school and play'],
-    extra: ['புத்தகம்', 'பந்து', 'பட்டம்', 'பலூன்', 'மேளம்'],
+    extra: ['புத்தகம்', 'பந்து', 'பட்டம்', 'ஊதுபை', 'மேளம்'],
   ),
   WordSection(
     id: 'places',

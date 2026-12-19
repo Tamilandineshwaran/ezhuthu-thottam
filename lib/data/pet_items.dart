@@ -90,8 +90,8 @@ const List<PetItem> petItems = [
   PetItem(
     id: 'balloon',
     kind: PetItemKind.toy,
-    tamil: 'பலூன்',
-    roman: 'baloon',
+    tamil: 'ஊதுபை',
+    roman: 'oothubai',
     english: 'balloon',
     emoji: '🎈',
     price: 15,

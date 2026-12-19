@@ -16,7 +16,6 @@
 ஓநாய்	wolf	animals	grey wolf
 மீன்	fish	animals	fish aquarium
 பசு	cow	animals	zebu cow India
-மாடு	cattle	animals	Indian cattle zebu
 காளை	bull	animals	zebu bull
 எருமை	buffalo	animals	water buffalo
 எருது	ox	animals	oxen India
@@ -30,8 +29,6 @@
 பன்றி	pig	animals	domestic pig
 நீர்யானை	hippopotamus	animals	hippopotamus
 வரிக்குதிரை	zebra	animals	zebra
-கங்காரு	kangaroo	animals	kangaroo
-பாண்டா	panda	animals	giant panda
 பாம்பு	snake	animals	Indian rat snake
 பல்லி	lizard	animals	house gecko
 முதலை	crocodile	animals	mugger crocodile
@@ -47,16 +44,14 @@
 விலங்கு	animal	animals	wild animals herd
 திமிங்கிலம்	whale	animals	humpback whale breaching
 சுறா	shark	animals	shark
-டால்பின்	dolphin	animals	bottlenose dolphin
+ஓங்கில்	dolphin	animals	bottlenose dolphin
 நண்டு	crab	animals	crab
 இறால்	prawn	animals	prawn shrimp
 கணவாய்	squid	animals	squid
 சிப்பி	oyster shell	animals	oyster shell
 நீர்நாய்	otter	animals	smooth-coated otter
-டைனோசர்	dinosaur	animals	dinosaur sculpture
 குட்டி	baby animal	animals	goat kid baby
 கீரி	mongoose	animals	Indian grey mongoose
-மிருகம்	wild animal	animals	Indian wildlife deer forest
 கடல்குதிரை	seahorse	animals	seahorse
 தேவாங்கு	slow loris	animals	slow loris
 கழுதைப்புலி	hyena	animals	striped hyena
@@ -79,13 +74,11 @@
 கோழி	hen	birds	chicken hen
 சேவல்	rooster	birds	rooster
 குஞ்சு	chick	birds	chicken chick
-கோழிக்குஞ்சு	baby chick	birds	newly hatched chick
 வாத்து	duck	birds	domestic duck
 அன்னம்	swan	birds	mute swan
 கழுகு	eagle	birds	eagle
 ஆந்தை	owl	birds	spotted owlet
 வான்கோழி	turkey	birds	domestic turkey
-பென்குயின்	penguin	birds	penguin
 கூடு	nest	birds	bird nest with eggs
 முட்டை	egg	birds	chicken eggs
 இறகு	feather	birds	feather
@@ -103,8 +96,8 @@
 மாம்பழம்	mango	fruits	mango fruit
 மாங்காய்	raw mango	fruits	green raw mango
 வாழைப்பழம்	banana	fruits	banana fruit bunch
-ஆப்பிள்	apple	fruits	red apple fruit
-ஆரஞ்சு	orange	fruits	orange fruit
+குமளி	apple	fruits	red apple fruit
+கிச்சிலி	orange	fruits	orange fruit
 திராட்சை	grapes	fruits	grapes bunch
 அன்னாசி	pineapple	fruits	pineapple fruit
 தர்பூசணி	watermelon	fruits	watermelon slice
@@ -113,9 +106,7 @@
 இளநீர்	tender coconut	fruits	tender coconut
 பேரிக்காய்	pear	fruits	pear fruit
 முலாம்பழம்	melon	fruits	muskmelon
-செர்ரி	cherry	fruits	cherries
 வேர்க்கடலை	peanut	fruits	peanuts
-கடலை	groundnut	fruits	groundnut pods
 விதை	seed	fruits	seeds
 பழம்	fruit	fruits	fruit basket
 பலாப்பழம்	jackfruit	fruits	jackfruit
@@ -144,7 +135,6 @@
 வெங்காயம்	onion	vegetables	onion
 பூண்டு	garlic	vegetables	garlic
 இஞ்சி	ginger	vegetables	ginger root
-கேரட்	carrot	vegetables	carrots
 கத்தரி	brinjal	vegetables	brinjal eggplant
 பூசணிக்காய்	pumpkin	vegetables	pumpkin
 வெள்ளரி	cucumber	vegetables	cucumber
@@ -159,7 +149,6 @@
 கோதுமை	wheat	vegetables	wheat ears
 தானியம்	grain	vegetables	cereal grains
 முள்ளங்கி	radish	vegetables	white radish
-பீட்ரூட்	beetroot	vegetables	beetroot
 வெண்டைக்காய்	ladies' finger	vegetables	okra
 பாகற்காய்	bitter gourd	vegetables	bitter gourd
 புடலங்காய்	snake gourd	vegetables	snake gourd
@@ -183,7 +172,7 @@
 பயறு	green gram	vegetables	mung beans
 உளுந்து	black gram	vegetables	black gram urad
 கொள்ளு	horse gram	vegetables	horse gram
-ராகி	ragi	vegetables	finger millet grains
+கேழ்வரகு	ragi	vegetables	finger millet grains
 கம்பு	pearl millet	vegetables	pearl millet grains
 சுக்கு	dry ginger	vegetables	dried ginger
 புளி	tamarind	vegetables	tamarind pods
@@ -195,29 +184,35 @@
 சிலந்தி	spider	small creatures	garden spider
 வண்டு	beetle	small creatures	beetle
 வெட்டுக்கிளி	grasshopper	small creatures	grasshopper
-புழு	worm	small creatures	worm
 மண்புழு	earthworm	small creatures	earthworm
 தேன்	honey	small creatures	honey jar
 சிலந்திவலை	spider web	small creatures	spider web dew
 மின்மினி	firefly	small creatures	firefly
 தும்பி	dragonfly	small creatures	dragonfly
 தேன்கூடு	beehive	small creatures	honeycomb bees
-கார்	car	vehicles	car
+மகிழுந்து	car	vehicles	car
 கப்பல்	ship	vehicles	cargo ship
 சக்கரம்	wheel	vehicles	wheel
 மிதிவண்டி	bicycle	vehicles	bicycle
 பேருந்து	bus	vehicles	bus India
 தொடர்வண்டி	train	vehicles	Indian Railways train
-ரயில்	train	vehicles	Indian Railways train
 விமானம்	aeroplane	vehicles	airliner
 படகு	boat	vehicles	boat
 தோணி	small boat	vehicles	small wooden boat
 மகிழுந்து	motor car	vehicles	motor car
-லாரி	lorry	vehicles	truck India
-ஆட்டோ	auto rickshaw	vehicles	auto rickshaw India
+சரக்குந்து	lorry	vehicles	truck India
+தானி	auto rickshaw	vehicles	auto rickshaw India
 உலங்கூர்தி	helicopter	vehicles	helicopter
 வண்டி	cart	vehicles	hand cart
 மாட்டுவண்டி	bullock cart	vehicles	bullock cart
 கட்டுமரம்	catamaran	vehicles	catamaran fishing boat India
 ஊர்தி	vehicle	vehicles	traffic vehicles road
 பயணம்	journey	vehicles	road trip highway
+தேர்	temple chariot	letters	Tamil Nadu temple car chariot festival
+தேன்	honey	small creatures	honey dripping honey dipper
+இறால்	prawn	animals	live prawn shrimp
+சிப்பி	oyster shell	animals	single oyster shell
+கீரை	greens	vegetables	spinach bunch leaves
+நெல்	paddy	vegetables	paddy grains rice plant panicle
+கிழங்கு	root vegetable	vegetables	potatoes
+தொன்மா	dinosaur	animals	dinosaur skeleton fossil museum

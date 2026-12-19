@@ -138,7 +138,11 @@ def main():
     ap.add_argument("--kind", default="",
                     help="remake only rows of this kind (e.g. letter); other clips and"
                          " their report rows stay as they are")
+    ap.add_argument("--rows", default="",
+                    help="remake only these row numbers, comma separated; other clips"
+                         " and their report rows stay as they are")
     args = ap.parse_args()
+    only = {int(x) for x in args.rows.split(",") if x.strip()}
 
     with open(args.manifest, newline="", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
@@ -153,6 +157,8 @@ def main():
         for n, row in enumerate(rows, 1):
             kind = row["kind"]
             if args.kind and kind != args.kind:
+                continue
+            if only and n not in only:
                 continue
             text = row["say_this_tamil"]
             speed, pitch = STYLE[kind]
@@ -181,8 +187,8 @@ def main():
             if n % 50 == 0:
                 print(f"{n}/{len(rows)} clips", flush=True)
 
-    if args.kind and os.path.exists(args.report):
-        # Keep the other kinds' rows from the last full run, in manifest order.
+    if (args.kind or only) and os.path.exists(args.report):
+        # Keep the other rows from the last full run, in manifest order.
         with open(args.report, newline="", encoding="utf-8") as f:
             old = {r[0]: r for r in list(csv.reader(f))[1:]}
         new = {r[0]: r for r in report[1:]}
