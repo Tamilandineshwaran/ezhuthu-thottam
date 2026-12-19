@@ -37,6 +37,51 @@ Actions tab > Release bundle > Run workflow. When it finishes, download the arti
 `poonthottam-release-aab`; inside is `app-release.aab`. If the artifact is called
 `poonthottam-UNSIGNED-aab`, the secrets are missing or misspelt.
 
+## 3a. Building on your Mac instead (when GitHub's free minutes run out)
+
+`tool/build_release_mac.sh` makes the same signed bundle on your Mac, free.
+Everything here is free. Do steps 1 to 4 once.
+
+1. **Android Studio:** download it from https://developer.android.com/studio and open it
+   once so it installs the Android SDK. In Settings > Languages & Frameworks > Android SDK >
+   SDK Tools, tick **Android SDK Command-line Tools** and press OK.
+2. **Flutter 3.50.3:** download
+   https://storage.googleapis.com/flutter_infra_release/releases/stable/macos/flutter_macos_arm64_3.50.3-stable.zip
+   (Apple silicon Mac; for an Intel Mac drop `_arm64` from the name), unzip it into a
+   `development` folder in your home folder, then in Terminal:
+   ```
+   echo 'export PATH="$HOME/development/flutter/bin:$PATH"' >> ~/.zshrc
+   source ~/.zshrc
+   flutter doctor --android-licenses
+   flutter doctor
+   ```
+   `flutter doctor` should show a tick for Android toolchain. Xcode and Chrome can stay unticked.
+3. **The code:** the repo is private, so sign in with GitHub's own tool first:
+   ```
+   brew install gh            # or download from https://cli.github.com
+   gh auth login
+   gh repo clone Tamilandineshwaran/ezhuthu-thottam ~/development/ezhuthu-thottam
+   ```
+4. **Your upload key:** keep `upload-keystore.jks` (the file from step 1) somewhere outside
+   the repo folder, for example `~/keys/upload-keystore.jks`.
+
+Then, each time you need a bundle:
+
+```
+cd ~/development/ezhuthu-thottam
+bash tool/build_release_mac.sh --build-number 8 --keystore ~/keys/upload-keystore.jks
+```
+
+- `--build-number` must be higher than every bundle uploaded before (GitHub's run number
+  was used up to 7).
+- The script asks for the keystore and key passwords in Terminal. It keeps them only while
+  it builds and deletes the temporary `android/key.properties` at the end.
+- It pulls the newest `main`, runs the tests, builds, and puts
+  `tamil-alphabets-build-N.aab` on your Desktop.
+- **Launch check:** if an Android emulator is running (Android Studio > Device Manager >
+  start one), the script installs the bundle on it the way Google Play does, opens the app
+  and stops with a warning if the app closes. Don't upload a bundle that fails this check.
+
 ## 4. Create the Play developer account
 
 At play.google.com/console: sign up as a **personal** account, pay the one-time registration

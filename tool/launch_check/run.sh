@@ -6,7 +6,7 @@
 set -u
 AAB="$1"; BT="$2"; KS="$3"; LABEL="$4"
 PKG=com.dineshwaran.poonthottam
-OUT="$RUNNER_TEMP/launch-$LABEL"
+OUT="${RUNNER_TEMP:-${TMPDIR:-/tmp}}/launch-$LABEL"
 mkdir -p "$OUT"
 
 adb wait-for-device
