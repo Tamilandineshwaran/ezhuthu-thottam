@@ -24,7 +24,7 @@ from PIL import Image, ImageDraw
 API = "https://commons.wikimedia.org/w/api.php"
 UA = "TamilKidsWordPictures/1.0 (educational kids app; GitHub Actions)"
 OUT = sys.argv[1] if len(sys.argv) > 1 else "out"
-PER_WORD = 3
+PER_WORD = 4
 OK_LICENSE = re.compile(r"^(cc0|pd.*|public domain|cc[- ]by(-sa)?[- ][0-9.]+.*)$", re.I)
 
 
@@ -50,12 +50,19 @@ def fetch(url, timeout=40):
 
 
 def get(params):
+    """Ask the API, waiting and asking again when Commons is busy, so a busy
+    moment doesn't leave a word with no candidates."""
     params = dict(params, format="json", formatversion="2")
-    try:
-        return json.loads(fetch(API + "?" + urllib.parse.urlencode(params)))
-    except Exception as e:  # noqa: BLE001
-        print("api failed", e, file=sys.stderr)
-        return {}
+    for attempt in range(5):
+        try:
+            d = json.loads(fetch(API + "?" + urllib.parse.urlencode(params)))
+            if "query" in d or "error" not in d:
+                return d
+            print("api error", d.get("error"), file=sys.stderr)
+        except Exception as e:  # noqa: BLE001
+            print("api failed", e, file=sys.stderr)
+        time.sleep(15 * (attempt + 1))
+    return {}
 
 
 def search(q, extra=""):
@@ -151,7 +158,7 @@ def main():
             r["candidates"].append(c)
             time.sleep(1)
         print(i, r["english"], len(r["candidates"]), flush=True)
-        time.sleep(1)
+        time.sleep(3)
     json.dump(rows, open(os.path.join(OUT, "meta.json"), "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
     sheets(rows)
