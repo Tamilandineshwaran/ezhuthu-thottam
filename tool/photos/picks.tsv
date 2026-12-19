@@ -1,4 +1,5 @@
 # index	tamil	english	candidate (checked by eye; - = none fits)
+# Also in word_photos.dart, added by hand from branch photo-candidates-2 (Dec 19): தேர், இறால், கீரை, நெல், தொன்மா (230-236). A rerun of build_photos.py drops them.
 0	யானை	elephant	1
 1	சிங்கம்	lion	1
 2	புலி	tiger	0

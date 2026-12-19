@@ -1003,6 +1003,36 @@ const Map<String, WordPhoto> wordPhotos = {
     'CC BY-SA 4.0',
     'https://commons.wikimedia.org/wiki/File:Road_traffic_in_Gwalior.jpg',
   ),
+  'தேர்': WordPhoto(
+    '230_temple_chariot',
+    'NatRaja at English Wikipedia',
+    'CC BY-SA 3.0',
+    'https://commons.wikimedia.org/wiki/File:ThiruvarurCar.JPG',
+  ),
+  'இறால்': WordPhoto(
+    '232_prawn',
+    'Wikimedia Commons uploader',
+    'CC BY-SA 3.0',
+    'https://commons.wikimedia.org/wiki/File:Penaeus_monodon.jpg',
+  ),
+  'கீரை': WordPhoto(
+    '233_greens',
+    'Joydeep',
+    'CC BY-SA 3.0',
+    'https://commons.wikimedia.org/wiki/File:Basella_alba_leaves_27052014.jpg',
+  ),
+  'நெல்': WordPhoto(
+    '234_paddy',
+    'ARYAN MURMU',
+    'CC BY-SA 4.0',
+    'https://commons.wikimedia.org/wiki/File:Paddy_grain.jpg',
+  ),
+  'தொன்மா': WordPhoto(
+    '235_dinosaur',
+    'Jebulon',
+    'Public domain',
+    'https://commons.wikimedia.org/wiki/File:Allosaurus_fragilis_moulage_MNHN_paleontologie_1.JPG',
+  ),
 };
 
 /// Every photo's credit, one to a line, for the licences page.
