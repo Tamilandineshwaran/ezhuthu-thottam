@@ -5,10 +5,10 @@
 # that the app opens.
 #
 # Run from the repo folder:
-#   bash tool/build_release_mac.sh --build-number 8 --keystore ~/keys/upload-keystore.jks
+#   bash tool/build_release_mac.sh --build-number 120 --keystore ~/keys/upload-keystore.jks
 #
 # Options:
-#   --build-number N   Play version code. Must be higher than the last upload (7 so far).
+#   --build-number N   Play version code. Must be higher than every version code Play has seen (110 so far).
 #   --keystore PATH    Your upload keystore file (.jks). Never put it in the repo.
 #   --alias NAME       Key alias inside the keystore (default: upload).
 #   --skip-tests       Skip `flutter test` (not recommended).
@@ -48,7 +48,7 @@ die() { printf '\n\033[31mStopped: %s\033[0m\n' "$*" >&2; exit 1; }
 cd "$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
 [ -f pubspec.yaml ] && [ -d android ] || die "Run this from the ezhuthu-thottam repo folder."
 
-[ -n "$BUILD_NUMBER" ] || die "Give --build-number (higher than the last upload, which was 7)."
+[ -n "$BUILD_NUMBER" ] || die "Give --build-number (higher than every version code Play has seen, 110 so far)."
 [[ "$BUILD_NUMBER" =~ ^[0-9]+$ ]] || die "--build-number must be a whole number."
 [ -n "$KEYSTORE" ] || die "Give --keystore with the path to your upload keystore (.jks)."
 KEYSTORE="${KEYSTORE/#\~/$HOME}"

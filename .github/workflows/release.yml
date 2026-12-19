@@ -13,6 +13,11 @@ name: Release bundle
 
 on:
   workflow_dispatch:
+    inputs:
+      version_code:
+        description: 'Play version code (leave empty for 100 + run number). Must be higher than any bundle Play has seen.'
+        required: false
+        default: ''
 
 jobs:
   bundle:
@@ -69,9 +74,11 @@ jobs:
           ADMOB_APP_ID: ${{ vars.ADMOB_APP_ID }}
           ADMOB_BANNER_ID: ${{ vars.ADMOB_BANNER_ID }}
           ADMOB_REWARDED_ID: ${{ vars.ADMOB_REWARDED_ID }}
+          # Play refused version code 9 (Dec 19), so codes start above 100.
+          VERSION_CODE: ${{ inputs.version_code }}
         run: >
           flutter build appbundle --release
-          --build-number=${{ github.run_number }}
+          --build-number="${VERSION_CODE:-$((100 + ${{ github.run_number }}))}"
           --dart-define=ADMOB_BANNER_ID="$ADMOB_BANNER_ID"
           --dart-define=ADMOB_REWARDED_ID="$ADMOB_REWARDED_ID"
 

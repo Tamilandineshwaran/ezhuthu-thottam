@@ -69,11 +69,11 @@ Then, each time you need a bundle:
 
 ```
 cd ~/development/ezhuthu-thottam
-bash tool/build_release_mac.sh --build-number 8 --keystore ~/keys/upload-keystore.jks
+bash tool/build_release_mac.sh --build-number 120 --keystore ~/keys/upload-keystore.jks
 ```
 
-- `--build-number` must be higher than every bundle uploaded before (GitHub's run number
-  was used up to 7).
+- `--build-number` must be higher than every version code Play has seen. GitHub builds now use
+  100 + the run number (110 on Dec 19), so pick a number above the newest one in Play Console.
 - The script asks for the keystore and key passwords in Terminal. It keeps them only while
   it builds and deletes the temporary `android/key.properties` at the end.
 - It pulls the newest `main`, runs the tests, builds, and puts
