@@ -7,9 +7,12 @@ repo owner's read token as HF_TOKEN. See assets/audio/VOICE_CREDITS.md.
 
 Parler-TTS is told how to speak with a written description. The descriptions
 below aim for a warm, clear, unhurried voice a small child can follow. A single
-letter is spoken three times and the middle-length take is kept, because the
-model drifts on a one-character line; any take far from the expected length is
-spoken again (up to three times) and the closest one kept.
+letter is spoken once. The model sometimes clips or drifts on a one-character
+line, so a letter take is spoken again (up to LETTER_TRIES times) until it is
+one sound of a sensible length; the best take is kept. (Asking for the letter
+three times and cutting out one take left two or three repeats in many clips,
+because the takes often ran together without a clear pause.) Any other line
+far from its expected length is spoken again (up to three times).
 
   python tool/voice/parler_synth.py --out /tmp/raw [--rows 1,62,...] \
       [--shard 0 --shards 8]
@@ -52,6 +55,8 @@ DESCRIPTION["kutti"] = DESCRIPTION["word"]
 
 SECONDS_PER_CHAR = 0.08   # the owner's own reading pace
 TRIES = 3                 # a take far from the expected length is spoken again
+LETTER_TRIES = 8          # retakes for a single letter until it is one clean sound
+LETTER_SECONDS = (0.3, 0.95, 0.6)  # shortest, longest, ideal letter length
 
 
 def expected_seconds(text):
@@ -87,16 +92,36 @@ def trim(wav, rate):
     return wav[runs[0][0]:runs[-1][1]]
 
 
-def pick_letter(wav, rate):
-    """The letter is spoken three times; keep the take nearest the middle length."""
+def bursts(wav, rate):
+    """How many separate loud stretches (syllable nuclei) a clip has.
+
+    One letter said once has one; a letter said twice or three times has two
+    or three, even when the takes run together with no silent gap between.
+    """
     import numpy as np
-    runs = voiced_runs(wav, rate)
-    if len(runs) < 2:
-        return trim(wav, rate)
-    lens = [b - a for a, b in runs]
-    mid = float(np.median(lens))
-    a, b = min(runs, key=lambda r: abs((r[1] - r[0]) - mid))
-    return wav[a:b]
+    hop = rate // 100
+    e = np.array([np.sqrt((wav[i:i + hop] ** 2).mean()) for i in range(0, len(wav) - hop, hop)])
+    if e.size == 0 or e.max() <= 0:
+        return 0
+    e = np.convolve(e, np.ones(5) / 5, "same")
+    top, count, high = e.max(), 0, False
+    for v in e:
+        if not high and v > 0.5 * top:
+            count, high = count + 1, True
+        elif high and v < 0.25 * top:
+            high = False
+    return count
+
+
+def letter_score(wav, rate):
+    """Lower is better: 0 for one burst inside the length window."""
+    import numpy as np
+    lo, hi, ideal = LETTER_SECONDS
+    secs = len(wav) / rate
+    n = bursts(wav, rate)
+    off = abs(np.log(max(secs, 0.05) / ideal))
+    good = n == 1 and lo <= secs <= hi
+    return (0 if good else 1, abs(n - 1), off), good
 
 
 def main():
@@ -105,6 +130,7 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--speaker", default="Jaya", help="Jaya or Kavitha, the Tamil speakers")
     ap.add_argument("--rows", default="", help="only these row numbers, comma separated")
+    ap.add_argument("--kind", default="", help="only rows of this kind, e.g. letter")
     ap.add_argument("--shard", type=int, default=0)
     ap.add_argument("--shards", type=int, default=1)
     args = ap.parse_args()
@@ -121,8 +147,9 @@ def main():
     wanted = {int(x) for x in args.rows.split(",") if x.strip()}
     todo = [
         (n, row) for n, row in enumerate(rows, 1)
-        if (not wanted or n in wanted) and (n - 1) % args.shards == args.shard
+        if (not wanted or n in wanted) and (not args.kind or row["kind"] == args.kind)
     ]
+    todo = [x for i, x in enumerate(todo) if i % args.shards == args.shard]
 
     torch.set_num_threads(os.cpu_count() or 2)
     model = ParlerTTSForConditionalGeneration.from_pretrained(MODEL).eval()
@@ -137,13 +164,13 @@ def main():
         text = row["say_this_tamil"]
         kind = row["kind"]
         letter = kind == "letter" and len(text) <= 3
-        prompt = f"{text}. {text}. {text}." if letter else text
-        want = 0.75 if letter else expected_seconds(text)
+        prompt = f"{text}." if letter else text
+        want = expected_seconds(text)
         try:
             d = desc_tok(DESCRIPTION[kind].replace("Jaya", args.speaker, 1) + QUALITY, return_tensors="pt")
             p = tok(prompt, return_tensors="pt")
             best = None
-            for t in range(TRIES):
+            for t in range(LETTER_TRIES if letter else TRIES):
                 torch.manual_seed(n + 100000 * t)  # same line, same take
                 with torch.inference_mode():
                     audio = model.generate(
@@ -153,12 +180,16 @@ def main():
                 raw = np.atleast_1d(audio.cpu().numpy().squeeze()).astype(np.float32)
                 if raw.size < src_rate // 10:  # nothing or a click: speak again
                     continue
-                cut = pick_letter(raw, src_rate) if letter else trim(raw, src_rate)
+                cut = trim(raw, src_rate)
                 secs = len(cut) / src_rate
-                off = abs(np.log(max(secs, 0.05) / want))
+                if letter:
+                    off, done = letter_score(cut, src_rate)
+                else:
+                    off = abs(np.log(max(secs, 0.05) / want))
+                    done = 0.5 * want <= secs <= 2.0 * want
                 if best is None or off < best[0]:
                     best = (off, cut, t)
-                if 0.5 * want <= secs <= 2.0 * want:
+                if done:
                     break
             if best is None:
                 raise RuntimeError("empty audio")
@@ -167,7 +198,8 @@ def main():
                 g = np.gcd(src_rate, RATE)
                 wav = resample_poly(wav, RATE // g, src_rate // g).astype(np.float32)
             sf.write(os.path.join(args.out, f"{n}.wav"), wav, RATE, subtype="PCM_16")
-            print(f"{i}/{len(todo)} row {n} {kind} {len(wav) / RATE:.2f}s take {best[2] + 1} {text}", flush=True)
+            note = f" bursts {bursts(wav, RATE)}" if letter else ""
+            print(f"{i}/{len(todo)} row {n} {kind} {len(wav) / RATE:.2f}s take {best[2] + 1}{note} {text}", flush=True)
         except Exception:
             failed += 1
             print(f"row {n} failed: {text}", flush=True)

@@ -11,9 +11,9 @@ on:
         options: [parler, indicf5, iitm, piper]
         default: parler
       mode:
-        description: "Parler or IndicF5: 10 samples to listen to, or every clip. Parler finish: reuse a run's recordings, speak only the missing lines, make the clips"
+        description: "Parler or IndicF5: 10 samples to listen to, or every clip. Parler finish: reuse a run's recordings, speak only the missing lines, make the clips. Parler letters: remake only the single-letter clips (branch voice-letters)"
         type: choice
-        options: [samples, all, finish]
+        options: [samples, all, finish, letters]
         default: samples
       limit:
         description: "IIT Madras: speak only the first N lines (0 for all)"
@@ -336,6 +336,63 @@ jobs:
           git add assets/audio tool/voice/report.csv tool/voice/model_revision.txt
           git commit -m "Make bundled Tamil voice clips with Indic Parler-TTS (${{ inputs.speaker }})"
           git push -f origin voice-clips
+
+  parler-letters-speak:
+    if: inputs.voice == 'parler' && inputs.mode == 'letters'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    env:
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install Parler-TTS
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install "torch==2.11.*" "torchaudio==2.11.*" --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install git+https://github.com/huggingface/parler-tts.git soundfile scipy "sentencepiece==0.2.0"
+      - name: Speak this shard's letters
+        run: python tool/voice/parler_synth.py --out /tmp/raw --kind letter --shard ${{ matrix.shard }} --shards 8 --speaker "${{ inputs.speaker }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: letters-${{ matrix.shard }}
+          path: /tmp/raw
+          retention-days: 3
+
+  parler-letters-clips:
+    needs: parler-letters-speak
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ffmpeg
+        run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: letters-*
+          path: /tmp/raw
+          merge-multiple: true
+      - name: Make the letter clips
+        run: python3 tool/voice/make_clips.py --raw-dir /tmp/raw --keep-pitch --kind letter
+      - name: Check each letter is said once
+        run: |
+          python3 -m pip install -q numpy
+          python3 tool/voice/check_letters.py | tee tool/voice/letters_check.txt || true
+      - name: Push to the voice-letters branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B voice-letters
+          git add assets/audio/letters tool/voice/report.csv tool/voice/letters_check.txt
+          git commit -m "Remake single-letter clips with Indic Parler-TTS (${{ inputs.speaker }}), each letter said once"
+          git push -f origin voice-letters
 
   indicf5-samples:
     if: inputs.voice == 'indicf5' && inputs.mode == 'samples'

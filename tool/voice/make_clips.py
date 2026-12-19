@@ -135,6 +135,9 @@ def main():
                     help="don't raise Kutti's pitch (for voices told how to sound)")
     ap.add_argument("--manifest", default="tool/audio_manifest.csv")
     ap.add_argument("--report", default="tool/voice/report.csv")
+    ap.add_argument("--kind", default="",
+                    help="remake only rows of this kind (e.g. letter); other clips and"
+                         " their report rows stay as they are")
     args = ap.parse_args()
 
     with open(args.manifest, newline="", encoding="utf-8") as f:
@@ -149,6 +152,8 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         for n, row in enumerate(rows, 1):
             kind = row["kind"]
+            if args.kind and kind != args.kind:
+                continue
             text = row["say_this_tamil"]
             speed, pitch = STYLE[kind]
             if args.keep_pitch:
@@ -176,6 +181,13 @@ def main():
             if n % 50 == 0:
                 print(f"{n}/{len(rows)} clips", flush=True)
 
+    if args.kind and os.path.exists(args.report):
+        # Keep the other kinds' rows from the last full run, in manifest order.
+        with open(args.report, newline="", encoding="utf-8") as f:
+            old = {r[0]: r for r in list(csv.reader(f))[1:]}
+        new = {r[0]: r for r in report[1:]}
+        merged = [new.get(row["file"]) or old.get(row["file"]) for row in rows]
+        report = report[:1] + [r for r in merged if r]
     with open(args.report, "w", newline="", encoding="utf-8") as f:
         csv.writer(f).writerows(report)
     total = sum(int(r[3]) for r in report[1:])
