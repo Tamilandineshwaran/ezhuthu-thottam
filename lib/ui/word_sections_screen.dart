@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../app_state.dart';
@@ -183,9 +185,24 @@ class _WordSectionScreenState extends State<WordSectionScreen> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      LayoutBuilder(builder: (context, box) => _build(context, box.biggest));
+
+  /// The picture fills the room the screen has: as wide as the card allows
+  /// (a moving cartoon needs room to walk, so it gets two thirds of that) and
+  /// as tall as is left once the word, its letters and the buttons fit.
+  double _pictureSize(Size screen, GameWord w) {
+    final width = min(screen.width, 520.0) - 32 - 8 - 24;
+    final room = photoAsset(w.tamil) != null ? width : width / 1.5;
+    // App bar, the word, its letters, the buttons, padding and the ad strip.
+    final height = screen.height - 470;
+    return min(room, height).clamp(150.0, 560.0);
+  }
+
+  Widget _build(BuildContext context, Size screen) {
     final s = widget.section;
     final w = word;
+    final pictureSize = _pictureSize(screen, w);
     final text = Theme.of(context).textTheme;
     final letters = w.letters;
 
@@ -227,8 +244,7 @@ class _WordSectionScreenState extends State<WordSectionScreen> {
                     word: w.tamil,
                     motion: motionFor(w, s),
                     color: s.color,
-                    size: (MediaQuery.sizeOf(context).shortestSide * 0.48)
-                        .clamp(150.0, 260.0),
+                    size: pictureSize,
                     fallbackText: letters.isEmpty ? '' : letters.first,
                   ),
                   const SizedBox(height: 8),
@@ -298,25 +314,38 @@ class _WordSectionScreenState extends State<WordSectionScreen> {
       body: SwipeNav(
         onNext: () => _go(1),
         onPrevious: () => _go(-1),
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
-          child: Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 520),
-              child: Column(
-                children: [
-                  card,
-                  const SizedBox(height: 16),
-                  arrows,
-                  if (voiceNote.isNotEmpty) ...[
-                    const SizedBox(height: 8),
-                    Text(
-                      voiceNote,
-                      textAlign: TextAlign.center,
-                      style: text.bodySmall,
+        // The buttons sit at the bottom of the screen and the card in the
+        // middle, so a tall phone shows no empty space under them.
+        child: LayoutBuilder(
+          builder: (context, body) => SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+            child: Center(
+              child: ConstrainedBox(
+                constraints: BoxConstraints(
+                  minHeight: max(0, body.maxHeight - 32),
+                  maxWidth: 520,
+                ),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    const SizedBox.shrink(),
+                    card,
+                    Column(
+                      children: [
+                        const SizedBox(height: 16),
+                        arrows,
+                        if (voiceNote.isNotEmpty) ...[
+                          const SizedBox(height: 8),
+                          Text(
+                            voiceNote,
+                            textAlign: TextAlign.center,
+                            style: text.bodySmall,
+                          ),
+                        ],
+                      ],
                     ),
                   ],
-                ],
+                ),
               ),
             ),
           ),

@@ -116,9 +116,10 @@ class _AnimatedPictureState extends State<AnimatedPicture>
       gaplessPlayback: true,
       excludeFromSemantics: true,
     );
+    // The camera moves inside the frame, so the photo needs no room beside it.
     return SizedBox(
       key: const Key('animated-picture'),
-      width: size * 1.5,
+      width: size,
       height: size,
       child: Center(
         child: PhotoFrame(
