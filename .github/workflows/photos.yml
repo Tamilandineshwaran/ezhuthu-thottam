@@ -2,7 +2,9 @@ name: Photo candidates
 
 # Finds free (commercial-use) photo candidates for picture words on
 # Wikimedia Commons and pushes them to the photo-candidates branch for
-# choosing. Nothing here changes the app.
+# choosing. Nothing here changes the app. The words are split over four
+# runners so a long list finishes inside the time limit; words an earlier
+# run already found are kept.
 on:
   push:
     branches: [photo-search, photo-search-2]
@@ -16,22 +18,68 @@ permissions:
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 170
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - name: Find candidates
+        env:
+          SHARD: ${{ matrix.shard }}
+          SHARDS: '4'
         run: |
           python -m pip install pillow
-          # Start from what an earlier run found, if any.
           mkdir -p /tmp/out
           if git fetch -q --depth 1 origin photo-candidates-2; then
             git archive FETCH_HEAD | tar -x -C /tmp/out
             rm -rf /tmp/out/sheets
           fi
           python tool/photos/fetch_candidates.py /tmp/out
+          mkdir -p /tmp/part/c
+          cp /tmp/out/meta-*.json /tmp/part/
+          python - <<'PY'
+          import json, shutil, os
+          for r in json.load(open(f"/tmp/out/meta-{os.environ['SHARD']}.json", encoding="utf-8")):
+              for c in r.get("candidates", []):
+                  shutil.copy(os.path.join("/tmp/out", c["file"]), os.path.join("/tmp/part", c["file"]))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-${{ matrix.shard }}
+          path: /tmp/part
+          retention-days: 3
+
+  combine:
+    needs: fetch
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Start from the earlier candidates
+        run: |
+          mkdir -p /tmp/out
+          if git fetch -q --depth 1 origin photo-candidates-2; then
+            git archive FETCH_HEAD | tar -x -C /tmp/out
+            rm -rf /tmp/out/sheets
+          fi
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: part-*
+          path: /tmp/out
+          merge-multiple: true
+      - name: Merge and make the sheets
+        run: |
+          python -m pip install pillow
+          python tool/photos/fetch_candidates.py /tmp/out --combine
       - name: Push to the photo-candidates branch
         run: |
           cd /tmp/out

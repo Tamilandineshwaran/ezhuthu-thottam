@@ -23,7 +23,7 @@ from PIL import Image, ImageDraw
 
 API = "https://commons.wikimedia.org/w/api.php"
 UA = "TamilKidsWordPictures/1.0 (educational kids app; GitHub Actions)"
-OUT = sys.argv[1] if len(sys.argv) > 1 else "out"
+OUT = next((a for a in sys.argv[1:] if not a.startswith("--")), "out")
 PER_WORD = 4
 OK_LICENSE = re.compile(r"^(cc0|pd.*|public domain|cc[- ]by(-sa)?[- ][0-9.]+.*)$", re.I)
 
@@ -122,7 +122,32 @@ def download(url, path):
     im.save(path, "JPEG", quality=82)
 
 
+SHARD = int(os.environ.get("SHARD", "0"))
+SHARDS = int(os.environ.get("SHARDS", "1"))
+
+
+def combine():
+    """Merge the shards' meta-N.json into meta.json, then make the sheets."""
+    rows = json.load(open(os.path.join(OUT, "meta.json"), encoding="utf-8")) \
+        if os.path.exists(os.path.join(OUT, "meta.json")) else []
+    by = {}
+    for name in sorted(os.listdir(OUT)):
+        if name.startswith("meta-") and name.endswith(".json"):
+            for r in json.load(open(os.path.join(OUT, name), encoding="utf-8")):
+                if r.get("candidates") or r["index"] not in by:
+                    by[r["index"]] = r
+            os.remove(os.path.join(OUT, name))
+    if by:
+        rows = [by[i] for i in sorted(by)]
+    json.dump(rows, open(os.path.join(OUT, "meta.json"), "w", encoding="utf-8"),
+              ensure_ascii=False, indent=1)
+    sheets(rows)
+    picked(rows)
+
+
 def main():
+    if "--combine" in sys.argv:
+        return combine()
     os.makedirs(os.path.join(OUT, "c"), exist_ok=True)
     rows = []
     for line in open("tool/photos/queries.tsv", encoding="utf-8"):
@@ -143,6 +168,9 @@ def main():
         if prev and prev.get("index") == i and prev.get("query") == r["query"]:
             r["candidates"] = prev["candidates"]
             continue
+        if i % SHARDS != SHARD:
+            r["candidates"] = []
+            continue
         titles = search(r["query"], 'incategory:"Quality images"')
         titles += [t for t in search(r["query"]) if t not in titles]
         cands = info(titles[:20])[:PER_WORD]
@@ -159,6 +187,11 @@ def main():
             time.sleep(1)
         print(i, r["english"], len(r["candidates"]), flush=True)
         time.sleep(3)
+    if SHARDS > 1:
+        mine = [r for r in rows if r["index"] % SHARDS == SHARD]
+        json.dump(mine, open(os.path.join(OUT, f"meta-{SHARD}.json"), "w", encoding="utf-8"),
+                  ensure_ascii=False, indent=1)
+        return
     json.dump(rows, open(os.path.join(OUT, "meta.json"), "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
     sheets(rows)
