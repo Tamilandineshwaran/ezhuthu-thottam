@@ -1,3 +1,4 @@
 uyirmei_01_05.ogg: 1 loud parts, 0.23 s of speech
+uyirmei_12_10.ogg: 1 loud parts, 0.21 s of speech
 uyirmei_16_01.ogg: 1 loud parts, 0.24 s of speech
-246 letter clips, 2 look wrong
+246 letter clips, 3 look wrong
