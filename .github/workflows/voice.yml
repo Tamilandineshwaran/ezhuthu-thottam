@@ -13,7 +13,7 @@ on:
       mode:
         description: "Parler or IndicF5: 10 samples to listen to, or every clip. Parler finish: reuse a run's recordings, speak only the missing lines, make the clips. Parler letters: remake only the single-letter clips (branch voice-letters)"
         type: choice
-        options: [samples, all, finish, letters]
+        options: [samples, all, finish, letters, retake]
         default: samples
       limit:
         description: "IIT Madras: speak only the first N lines (0 for all)"
@@ -25,6 +25,9 @@ on:
         default: Jaya
       from_run:
         description: "Parler finish: the id of the 'all' run whose recordings to reuse"
+        default: ''
+      rows:
+        description: "Parler retake: manifest row numbers (comma separated) to speak in 8 ways each, to listen to"
         default: ''
 
 permissions:
@@ -393,6 +396,44 @@ jobs:
           git add assets/audio/letters tool/voice/report.csv tool/voice/letters_check.txt
           git commit -m "Remake single-letter clips with Indic Parler-TTS (${{ inputs.speaker }}), each letter said once"
           git push -f origin voice-letters
+
+  parler-retake:
+    if: inputs.voice == 'parler' && inputs.mode == 'retake'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 90
+    env:
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check rows were given
+        run: |
+          if [ -z "${{ inputs.rows }}" ]; then echo "::error::Give rows, the manifest row numbers"; exit 1; fi
+      - name: Install ffmpeg
+        run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install Parler-TTS
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install "torch==2.11.*" "torchaudio==2.11.*" --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install git+https://github.com/huggingface/parler-tts.git soundfile scipy "sentencepiece==0.2.0"
+      - name: Speak each row in several ways
+        run: python tool/voice/parler_synth.py --out voice-retakes --rows "${{ inputs.rows }}" --variants --speaker "${{ inputs.speaker }}"
+      - name: Make MP3s to listen to
+        run: |
+          for f in voice-retakes/*.wav; do
+            ffmpeg -loglevel error -y -i "$f" -af "loudnorm=I=-16:TP=-1.5,apad=pad_dur=0.3" -ac 1 -ar 44100 -b:a 96k "${f%.wav}.mp3"
+          done
+          ls -l voice-retakes
+      - name: Push to the voice-retakes branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B voice-retakes
+          git add voice-retakes
+          git commit -m "Retakes of rows ${{ inputs.rows }} (${{ inputs.speaker }})"
+          git push -f origin voice-retakes
 
   indicf5-samples:
     if: inputs.voice == 'indicf5' && inputs.mode == 'samples'

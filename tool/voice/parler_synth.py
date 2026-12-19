@@ -137,6 +137,41 @@ def letter_score(wav, rate):
     return (0 if good else 1, abs(n - 1), off), good
 
 
+# A one-letter line can be misread (ஒ came out as "oda"), so a retake tries
+# the letter alone, with a full stop, with an exclamation and with a comma.
+VARIANT_PROMPTS = ["{t}", "{t}.", "{t}!", "{t},"]
+VARIANT_SEEDS = [0, 1]
+
+
+def speak_variants(args, todo, model, tok, desc_tok, src_rate):
+    import numpy as np
+    import soundfile as sf
+    import torch
+    from scipy.signal import resample_poly
+    g = np.gcd(src_rate, RATE)
+    for n, row in todo:
+        text, kind = row["say_this_tamil"], row["kind"]
+        d = desc_tok(DESCRIPTION[kind].replace("Jaya", args.speaker, 1) + QUALITY, return_tensors="pt")
+        k = 0
+        for form in VARIANT_PROMPTS:
+            p = tok(form.format(t=text), return_tensors="pt")
+            for seed in VARIANT_SEEDS:
+                k += 1
+                torch.manual_seed(n + 1000 * seed + 7)
+                with torch.inference_mode():
+                    audio = model.generate(
+                        input_ids=d.input_ids, attention_mask=d.attention_mask,
+                        prompt_input_ids=p.input_ids, prompt_attention_mask=p.attention_mask,
+                    )
+                raw = np.atleast_1d(audio.cpu().numpy().squeeze()).astype(np.float32)
+                cut = trim(raw, src_rate)
+                wav = resample_poly(cut, RATE // g, src_rate // g).astype(np.float32)
+                sf.write(os.path.join(args.out, f"{n}_{k}.wav"), wav, RATE, subtype="PCM_16")
+                print(f"row {n} take {k} prompt {form.format(t=text)!r} seed {seed}: "
+                      f"{len(wav) / RATE:.2f}s bursts {bursts(wav, RATE)}", flush=True)
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--manifest", default="tool/audio_manifest.csv")
@@ -144,6 +179,9 @@ def main():
     ap.add_argument("--speaker", default="Jaya", help="Jaya or Kavitha, the Tamil speakers")
     ap.add_argument("--rows", default="", help="only these row numbers, comma separated")
     ap.add_argument("--kind", default="", help="only rows of this kind, e.g. letter")
+    ap.add_argument("--variants", action="store_true",
+                    help="for each row, write several takes (different wording and seed) as"
+                         " <row>_<k>.wav to listen to and pick from")
     ap.add_argument("--shard", type=int, default=0)
     ap.add_argument("--shards", type=int, default=1)
     args = ap.parse_args()
@@ -172,6 +210,8 @@ def main():
     print(f"model rate {src_rate} Hz, {len(todo)} lines to speak", flush=True)
 
     os.makedirs(args.out, exist_ok=True)
+    if args.variants:
+        return speak_variants(args, todo, model, tok, desc_tok, src_rate)
     failed = 0
     for i, (n, row) in enumerate(todo, 1):
         text = row["say_this_tamil"]
