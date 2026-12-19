@@ -39,23 +39,45 @@ def clean(text):
     return re.sub(r"[^\u0B80-\u0BFF]", "", text or "")
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--manifest", default="tool/audio_manifest.csv")
-    ap.add_argument("--out", default="tool/voice/asr_letters.csv")
-    ap.add_argument("--extra", nargs="*", default=[], help="path=letter, e.g. an old clip to compare")
-    args = ap.parse_args()
+# Recognisers can't hear these apart on a lone syllable (letters that sound the
+# same, or nearly, and long and short vowels), so scoring treats each group as
+# one. What's left to catch is an extra or a wrong sound, like "oda" for ஒ.
+SAME = str.maketrans({
+    "ண": "ந", "ன": "ந", "ள": "ல", "ழ": "ர", "ற": "ர",
+    "ீ": "ி", "ூ": "ு", "ே": "ெ", "ோ": "ொ",
+    "ஈ": "இ", "ஊ": "உ", "ஏ": "எ", "ஓ": "ஒ",
+})
 
+
+def norm(text):
+    """Spellings recognisers use for the same sound: ai heard as aay, e/ai glides."""
+    t = clean(text)
+    for a, b in (("ாயி", "ை"), ("ாய்", "ை"), ("அயி", "ஐ"), ("அய்", "ஐ")):
+        t = t.replace(a, b)
+    t = t.translate(SAME)
+    return t.rstrip("்ய").rstrip("்") if len(t) > 1 else t
+
+
+def distance(a, b):
+    """Edit distance between two strings, by character."""
+    row = list(range(len(b) + 1))
+    for i, x in enumerate(a, 1):
+        prev, row[0] = row[0], i
+        for j, y in enumerate(b, 1):
+            prev, row[j] = row[j], min(row[j] + 1, row[j - 1] + 1, prev + (x != y))
+    return row[-1]
+
+
+def score(letter, heard):
+    """0 when a recogniser heard the letter; grows with extra or wrong sounds."""
+    target = norm(letter)
+    return min(distance(norm(h), target) for h in heard)
+
+
+def load_recognisers():
     import torch
     from transformers import (AutoModelForCTC, AutoProcessor,
                               WhisperForConditionalGeneration, WhisperProcessor)
-
-    with open(args.manifest, newline="", encoding="utf-8") as f:
-        items = [(n, r["file"], r["say_this_tamil"]) for n, r in enumerate(csv.DictReader(f), 1)
-                 if r["kind"] == "letter" and len(r["say_this_tamil"]) <= 3]
-    for e in args.extra:
-        path, letter = e.split("=", 1)
-        items.append((0, path, letter))
 
     recognisers = []
     try:
@@ -82,6 +104,25 @@ def main():
         recognisers.append(("wav2vec", wav2vec))
     except Exception as e:
         print("wav2vec not loaded:", e, flush=True)
+    return recognisers
+
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--manifest", default="tool/audio_manifest.csv")
+    ap.add_argument("--out", default="tool/voice/asr_letters.csv")
+    ap.add_argument("--extra", nargs="*", default=[], help="path=letter, e.g. an old clip to compare")
+    args = ap.parse_args()
+
+    with open(args.manifest, newline="", encoding="utf-8") as f:
+        items = [(n, r["file"], r["say_this_tamil"]) for n, r in enumerate(csv.DictReader(f), 1)
+                 if r["kind"] == "letter" and len(r["say_this_tamil"]) <= 3]
+    for e in args.extra:
+        path, letter = e.split("=", 1)
+        items.append((0, path, letter))
+
+    recognisers = load_recognisers()
     if not recognisers:
         print("no recogniser could be loaded")
         return 1
@@ -92,8 +133,8 @@ def main():
     for n, path, letter in items:
         wav = load(path)
         heard = [clean(fn(wav)) for _, fn in recognisers]
-        ok = any(h == letter for h in heard)
-        longer = all(len(h) > len(letter) + 1 for h in heard)
+        ok = score(letter, heard) == 0
+        longer = all(len(norm(h)) > len(norm(letter)) + 1 for h in heard)
         flag = "" if ok else ("extra sound?" if longer else "listen")
         flagged += bool(flag)
         out.append([n, path, letter] + heard + [flag])

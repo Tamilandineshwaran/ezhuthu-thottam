@@ -13,7 +13,7 @@ on:
       mode:
         description: "Parler or IndicF5: 10 samples to listen to, or every clip. Parler finish: reuse a run's recordings, speak only the missing lines, make the clips. Parler letters: remake only the single-letter clips (branch voice-letters)"
         type: choice
-        options: [samples, all, finish, letters, retake, check]
+        options: [samples, all, finish, letters, retake, check, fix]
         default: samples
       limit:
         description: "IIT Madras: speak only the first N lines (0 for all)"
@@ -27,7 +27,7 @@ on:
         description: "Parler finish: the id of the 'all' run whose recordings to reuse"
         default: ''
       rows:
-        description: "Parler retake: manifest row numbers (comma separated) to speak in 8 ways each, to listen to"
+        description: "Parler retake or fix: manifest row numbers (comma separated). retake = 8 takes each to listen to; fix = 8 takes each, speech recognition keeps the best (branch voice-fix)"
         default: ''
 
 permissions:
@@ -467,6 +467,69 @@ jobs:
           git add tool/voice/asr_letters.csv
           git commit -m "Speech-recognition check of the letter clips"
           git push -f origin voice-asr
+
+  fix-speak:
+    if: inputs.voice == 'parler' && inputs.mode == 'fix'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5]
+    env:
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install Parler-TTS
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install "torch==2.11.*" "torchaudio==2.11.*" --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install git+https://github.com/huggingface/parler-tts.git soundfile scipy "sentencepiece==0.2.0"
+      - name: Speak this shard's letters in several ways
+        run: python tool/voice/parler_synth.py --out /tmp/takes --rows "${{ inputs.rows }}" --variants --shard ${{ matrix.shard }} --shards 6 --speaker "${{ inputs.speaker }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: takes-${{ matrix.shard }}
+          path: /tmp/takes
+          retention-days: 3
+
+  fix-pick:
+    needs: fix-speak
+    runs-on: ubuntu-22.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ffmpeg
+        run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install the recognisers
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install "torch==2.11.*" --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install "transformers<5" numpy sentencepiece soundfile
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: takes-*
+          path: /tmp/takes
+          merge-multiple: true
+      - name: Keep the take each recogniser hears best
+        run: python tool/voice/asr_pick.py --takes /tmp/takes
+      - name: Check each letter is said once
+        run: python tool/voice/check_letters.py . | tee tool/voice/letters_check.txt || true
+      - name: Push to the voice-fix branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B voice-fix
+          git add assets/audio/letters tool/voice/asr_pick.csv tool/voice/letters_check.txt voice-picks
+          git commit -m "Letter clips: keep the retake speech recognition hears best"
+          git push -f origin voice-fix
 
   indicf5-samples:
     if: inputs.voice == 'indicf5' && inputs.mode == 'samples'

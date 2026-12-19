@@ -140,7 +140,7 @@ def letter_score(wav, rate):
 # A one-letter line can be misread (ஒ came out as "oda"), so a retake tries
 # the letter alone, with a full stop, with an exclamation and with a comma.
 VARIANT_PROMPTS = ["{t}", "{t}.", "{t}!", "{t},"]
-VARIANT_SEEDS = [0, 1]
+VARIANT_SEEDS = [0, 1, 2]
 
 
 def speak_variants(args, todo, model, tok, desc_tok, src_rate):
