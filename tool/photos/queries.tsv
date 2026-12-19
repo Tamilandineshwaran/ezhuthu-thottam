@@ -38,3 +38,195 @@
 சக்கரம்	wheel	vehicles	bullock cart wheel
 மிதிவண்டி	bicycle	vehicles	bicycle
 பேருந்து	bus	vehicles	bus Chennai
+இட்லி	idli	food	idli
+தோசை	dosai	food	dosa
+வடை	vadai	food	medu vada
+சட்னி	chutney	food	coconut chutney
+பூரி	poori	food	puri bhaji
+உப்புமா	upma	food	upma
+பணியாரம்	paniyaram	food	paniyaram
+ஆப்பம்	appam	food	appam
+இடியாப்பம்	idiyappam	food	idiyappam
+புட்டு	puttu	food	puttu
+கொழுக்கட்டை	kozhukattai	food	kozhukattai modak
+பாயசம்	payasam	food	payasam
+லட்டு	laddu	food	laddu
+முறுக்கு	murukku	food	murukku
+அதிரசம்	adhirasam	food	adhirasam
+அல்வா	halwa	food	halwa
+கேசரி	kesari	food	rava kesari
+போளி	poli	food	puran poli
+போண்டா	bonda	food	bonda
+பக்கோடா	pakoda	food	pakora
+சேவை	sevai	food	sevai rice noodles
+ஊத்தப்பம்	uthappam	food	uttapam
+தயிர்சாதம்	curd rice	food	curd rice
+சுண்டல்	sundal	food	sundal
+சமோசா	samosa	food	samosa
+பிரியாணி	biryani	food	biryani
+பொரியல்	poriyal	food	poriyal
+அப்பளம்	appalam	food	papadum
+ஊறுகாய்	pickle	food	mango pickle
+நெய்	ghee	food	ghee
+தயிர்	curd	food	curd yogurt bowl
+மோர்	buttermilk	food	buttermilk glass
+சர்க்கரை	sugar	food	sugar
+வெல்லம்	jaggery	food	jaggery
+எண்ணெய்	oil	food	cooking oil
+நல்லெண்ணெய்	sesame oil	food	sesame oil
+பொரி	puffed rice	food	puffed rice
+அவல்	flattened rice	food	poha flattened rice
+மாவு	flour	food	flour
+வத்தல்	sun-dried vegetables	food	sun dried vegetables
+கரை	shore	nature	seashore
+மணல்	sand	nature	sand beach
+நதி	river	nature	Kaveri river
+குளம்	pond	nature	pond
+ஏரி	lake	nature	lake India
+அருவி	waterfall	nature	Courtallam falls
+ஆற்றங்கரை	riverbank	nature	riverbank
+குன்று	hill	nature	hill Tamil Nadu
+மல்லிகை	jasmine	nature	Jasminum sambac
+அல்லி	water lily	nature	Nymphaea
+பூச்செடி	flowering plant	nature	flowering plant
+வேர்	root	nature	tree roots
+கிளை	branch	nature	tree branch
+தண்டு	stem	nature	plant stem
+மொட்டு	bud	nature	flower bud
+முள்	thorn	nature	thorns
+பாசி	moss	nature	moss
+ஆலமரம்	banyan tree	nature	banyan tree
+வேப்பமரம்	neem tree	nature	Azadirachta indica tree
+அரசமரம்	peepal tree	nature	Ficus religiosa tree
+புளியமரம்	tamarind tree	nature	tamarind tree
+மாமரம்	mango tree	nature	mango tree
+தேக்கு	teak	nature	teak tree
+சந்தனம்	sandalwood	nature	sandalwood
+துளசி	tulsi	nature	Ocimum tenuiflorum
+மண்	soil	nature	soil
+சேறு	mud	nature	mud
+தூசி	dust	nature	dust
+குகை	cave	nature	cave
+பள்ளம்	pit	nature	pit hole ground
+மீன்தொட்டி	fish tank	nature	aquarium fish tank
+தலை	head	body	head
+முடி	hair	body	hair
+கன்னம்	cheek	body	cheek
+நெற்றி	forehead	body	forehead
+புருவம்	eyebrow	body	eyebrow
+இமை	eyelid	body	eyelid
+கழுத்து	neck	body	neck
+தோள்	shoulder	body	shoulder
+முழங்கை	elbow	body	elbow
+மணிக்கட்டு	wrist	body	wrist
+உள்ளங்கை	palm	body	palm hand
+முழங்கால்	knee	body	knee
+குதிகால்	heel	body	heel foot
+மீசை	moustache	body	moustache
+இரட்டையர்	twins	family and people	twins children
+ஆசிரியர்	teacher	family and people	teacher classroom India
+மாணவன்	student	family and people	school students India
+மாணவி	student	family and people	school students India
+மருத்துவர்	doctor	family and people	doctor stethoscope
+செவிலியர்	nurse	family and people	nurse
+விவசாயி	farmer	family and people	farmer India field
+மீனவர்	fisherman	family and people	fisherman nets India
+தச்சர்	carpenter	family and people	carpenter
+குயவர்	potter	family and people	potter wheel India
+தையல்காரர்	tailor	family and people	tailor sewing machine
+ஓட்டுநர்	driver	family and people	driver
+விமானி	pilot	family and people	pilot cockpit
+தபால்காரர்	postman	family and people	postman India
+கடைக்காரர்	shopkeeper	family and people	shopkeeper India
+வீரர்	player	family and people	football player
+நடுவர்	referee	family and people	referee
+தரை	floor	home	tiled floor
+படிக்கட்டு	stairs	home	stairs
+மாடி	upstairs	home	staircase house
+சமையலறை	kitchen	home	Indian kitchen
+முற்றம்	courtyard	home	courtyard Chettinad house
+வாசல்	doorway	home	doorway
+திண்ணை	front porch	home	thinnai veranda
+மேசை	table	home	wooden table
+தலையணை	pillow	home	pillow
+போர்வை	blanket	home	blanket
+மெத்தை	mattress	home	mattress
+பாய்	mat	home	woven mat
+மின்விசிறி	electric fan	home	ceiling fan
+சீப்பு	comb	home	comb
+பற்பசை	toothpaste	home	toothpaste
+துண்டு	towel	home	towel
+குவளை	mug	home	mug
+பாத்திரம்	vessel	home	brass vessel
+அகப்பை	ladle	home	ladle
+தாம்பாளம்	tray	home	tray
+அடுப்பு	stove	home	gas stove
+தோசைக்கல்	dosai pan	home	dosa tawa
+அம்மி	grinding stone	home	ammikkal grinding stone
+மூடி	lid	home	pot lid
+தொட்டில்	cradle	home	cradle
+ஊஞ்சல்	swing	home	swing
+அலமாரி	cupboard	home	cupboard
+திரைச்சீலை	curtain	home	curtain
+ஆணி	nail (metal)	home	nails metal
+பொத்தான்	button	home	buttons
+கிணறு	well	home	water well
+கம்பி	wire	home	wire
+குச்சி	stick	home	stick wood
+தடி	walking stick	home	walking stick
+கொசுவலை	mosquito net	home	mosquito net
+சாக்கு	sack	home	jute sack
+வேட்டி	veshti	clothes and jewels	veshti dhoti
+துப்பட்டா	dupatta	clothes and jewels	dupatta
+தாவணி	half saree	clothes and jewels	half saree
+கைக்குட்டை	handkerchief	clothes and jewels	handkerchief
+பொட்டு	bindi	clothes and jewels	bindi
+வளையல்	bangle	clothes and jewels	bangles
+கம்மல்	earring	clothes and jewels	earrings
+கொலுசு	anklet	clothes and jewels	anklet
+சங்கிலி	chain	clothes and jewels	gold chain necklace
+மாலை	garland	clothes and jewels	flower garland
+பட்டு	silk	clothes and jewels	silk saree
+பருத்தி	cotton	clothes and jewels	cotton
+முத்து	pearl	clothes and jewels	pearls
+வகுப்பு	class	school and play	classroom
+அழிப்பான்	eraser	school and play	eraser
+கரும்பலகை	blackboard	school and play	blackboard
+பம்பரம்	spinning top	school and play	spinning top toy
+கோலிக்குண்டு	marbles	school and play	marbles
+பல்லாங்குழி	pallanguzhi game	school and play	pallanguzhi
+கண்ணாமூச்சி	hide and seek	school and play	children playing hide and seek
+கபடி	kabaddi	school and play	kabaddi
+சறுக்கு	slide	school and play	playground slide
+வீணை	veena	school and play	veena
+யாழ்	harp	school and play	harp
+வலை	net	school and play	net
+அட்டை	card	school and play	greeting card
+முத்திரை	stamp	school and play	postage stamp
+பசை	glue	school and play	glue
+கிராமம்	village	places	Tamil Nadu village
+தெரு	street	places	street Chennai
+சந்தை	market	places	vegetable market India
+மாளிகை	mansion	places	mansion
+உணவகம்	restaurant	places	restaurant
+நிலையம்	station	places	railway station India
+துறைமுகம்	harbour	places	harbour boats
+பண்ணை	farm	places	paddy field
+மைதானம்	playground	places	playground
+இந்தியா	India	places	map of India
+தமிழ்நாடு	Tamil Nadu	places	map of Tamil Nadu
+சென்னை	Chennai	places	Chennai
+மதுரை	Madurai	places	Madurai Meenakshi temple
+சுரங்கம்	tunnel	places	tunnel
+கோபுரம்	temple tower	places	gopuram
+சிலை	statue	places	statue
+பொங்கல்	Pongal	festivals and culture	Pongal pot festival
+கோலம்	kolam	festivals and culture	kolam
+திருவிழா	temple festival	festivals and culture	temple festival Tamil Nadu
+தோரணம்	festoon	festivals and culture	thoranam mango leaves
+வாழையிலை	banana leaf	festivals and culture	banana leaf meal
+மாவிலை	mango leaf	festivals and culture	mango leaves
+தவில்	thavil drum	festivals and culture	thavil
+மிருதங்கம்	mridangam	festivals and culture	mridangam
+கும்மி	kummi dance	festivals and culture	kummi dance
+கோலாட்டம்	kolattam dance	festivals and culture	kolattam
