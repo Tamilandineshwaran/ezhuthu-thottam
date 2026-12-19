@@ -71,7 +71,7 @@ def info(titles):
         return []
     d = get({
         "action": "query", "titles": "|".join(titles), "prop": "imageinfo",
-        "iiprop": "url|size|mime|extmetadata", "iiurlwidth": "480",
+        "iiprop": "url|size|mime|extmetadata", "iiurlwidth": "960",
     })
     pages = {p["title"]: p for p in d.get("query", {}).get("pages", [])}
     out = []
@@ -111,7 +111,7 @@ def download(url, path):
     with open(path, "wb") as f:
         f.write(fetch(url, timeout=60))
     im = Image.open(path).convert("RGB")
-    im.thumbnail((480, 480))
+    im.thumbnail((960, 960))
     im.save(path, "JPEG", quality=82)
 
 

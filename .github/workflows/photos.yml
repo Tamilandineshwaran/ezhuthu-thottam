@@ -5,7 +5,7 @@ name: Photo candidates
 # choosing. Nothing here changes the app.
 on:
   push:
-    branches: [photo-search]
+    branches: [photo-search, photo-search-2]
     paths:
       - tool/photos/**
       - .github/workflows/photos.yml
@@ -27,7 +27,7 @@ jobs:
           python -m pip install pillow
           # Start from what an earlier run found, if any.
           mkdir -p /tmp/out
-          if git fetch -q --depth 1 origin photo-candidates; then
+          if git fetch -q --depth 1 origin photo-candidates-2; then
             git archive FETCH_HEAD | tar -x -C /tmp/out
             rm -rf /tmp/out/sheets
           fi
@@ -35,9 +35,9 @@ jobs:
       - name: Push to the photo-candidates branch
         run: |
           cd /tmp/out
-          git init -q -b photo-candidates
+          git init -q -b photo-candidates-2
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           git commit -q -m "Photo candidates from Wikimedia Commons"
-          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" photo-candidates
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" photo-candidates-2
