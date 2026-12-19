@@ -71,7 +71,10 @@ def distance(a, b):
 def score(letter, heard):
     """0 when a recogniser heard the letter; grows with extra or wrong sounds."""
     target = norm(letter)
-    return min(distance(norm(h), target) for h in heard)
+    heard = [norm(h) for h in heard if clean(h)]
+    if not heard:  # neither recogniser heard anything: no evidence it is right
+        return 9
+    return min(distance(h, target) for h in heard)
 
 
 def load_recognisers():

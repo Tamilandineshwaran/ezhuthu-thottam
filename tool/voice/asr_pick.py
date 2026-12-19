@@ -62,7 +62,8 @@ def main():
             import soundfile as sf
             wav, rate = sf.read(path, dtype="float32")
             secs = len(wav) / rate
-            if bursts(np.asarray(wav), rate) != 1 or not (lo - 0.08 <= secs <= hi + 0.1):
+            if (np.abs(wav).max() < 0.02 or bursts(np.asarray(wav), rate) != 1
+                    or not (lo - 0.08 <= secs <= hi + 0.1)):
                 continue
             heard = hear(path)
             s = asr_check.score(letter, heard)

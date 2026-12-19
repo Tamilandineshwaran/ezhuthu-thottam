@@ -24,7 +24,7 @@ on:
         options: [Jaya, Kavitha]
         default: Jaya
       from_run:
-        description: "Parler finish: the id of the 'all' run whose recordings to reuse"
+        description: "Parler finish: the id of the 'all' run whose recordings to reuse. Fix: a fix run whose takes to pick from again"
         default: ''
       rows:
         description: "Parler retake or fix: manifest row numbers (comma separated). retake = 8 takes each to listen to; fix = 8 takes each, speech recognition keeps the best (branch voice-fix)"
@@ -469,7 +469,7 @@ jobs:
           git push -f origin voice-asr
 
   fix-speak:
-    if: inputs.voice == 'parler' && inputs.mode == 'fix'
+    if: inputs.voice == 'parler' && inputs.mode == 'fix' && inputs.from_run == ''
     runs-on: ubuntu-22.04
     timeout-minutes: 120
     strategy:
@@ -499,6 +499,7 @@ jobs:
 
   fix-pick:
     needs: fix-speak
+    if: always() && inputs.voice == 'parler' && inputs.mode == 'fix' && (needs.fix-speak.result == 'success' || inputs.from_run != '')
     runs-on: ubuntu-22.04
     timeout-minutes: 90
     steps:
@@ -518,6 +519,8 @@ jobs:
           pattern: takes-*
           path: /tmp/takes
           merge-multiple: true
+          run-id: ${{ inputs.from_run || github.run_id }}
+          github-token: ${{ github.token }}
       - name: Keep the take each recogniser hears best
         run: python tool/voice/asr_pick.py --takes /tmp/takes
       - name: Check each letter is said once
