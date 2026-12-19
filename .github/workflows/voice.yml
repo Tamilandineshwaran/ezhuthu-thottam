@@ -13,7 +13,7 @@ on:
       mode:
         description: "Parler or IndicF5: 10 samples to listen to, or every clip. Parler finish: reuse a run's recordings, speak only the missing lines, make the clips. Parler letters: remake only the single-letter clips (branch voice-letters)"
         type: choice
-        options: [samples, all, finish, letters, retake]
+        options: [samples, all, finish, letters, retake, check]
         default: samples
       limit:
         description: "IIT Madras: speak only the first N lines (0 for all)"
@@ -434,6 +434,39 @@ jobs:
           git add voice-retakes
           git commit -m "Retakes of rows ${{ inputs.rows }} (${{ inputs.speaker }})"
           git push -f origin voice-retakes
+
+  letters-check:
+    if: inputs.mode == 'check'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 90
+    env:
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Install ffmpeg
+        run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install the recognisers
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install "torch==2.11.*" --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install "transformers<5" numpy sentencepiece
+      - name: Transcribe every letter clip
+        run: |
+          git show 343e944:assets/audio/letters/uyir_10.ogg > /tmp/old_o.ogg
+          python tool/voice/asr_check.py --extra /tmp/old_o.ogg=ஒ
+      - name: Push to the voice-asr branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B voice-asr
+          git add tool/voice/asr_letters.csv
+          git commit -m "Speech-recognition check of the letter clips"
+          git push -f origin voice-asr
 
   indicf5-samples:
     if: inputs.voice == 'indicf5' && inputs.mode == 'samples'
