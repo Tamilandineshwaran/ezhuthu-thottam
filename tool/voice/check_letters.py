@@ -5,10 +5,10 @@ stretches (the same test parler_synth.py uses while speaking). A letter said
 two or three times shows two or three. Prints every clip that looks wrong and
 exits 1 if any do.
 
-  python tool/voice/check_letters.py [assets/audio/letters]
+  python tool/voice/check_letters.py [repo folder]
 """
 
-import glob
+import csv
 import os
 import subprocess
 import sys
@@ -29,10 +29,13 @@ def load(path):
 
 
 def main():
-    folder = sys.argv[1] if len(sys.argv) > 1 else "assets/audio/letters"
+    root = sys.argv[1] if len(sys.argv) > 1 else "."
     lo, hi, _ = LETTER_SECONDS
     bad = []
-    files = sorted(glob.glob(os.path.join(folder, "*.ogg")))
+    with open(os.path.join(root, "tool/audio_manifest.csv"), newline="", encoding="utf-8") as f:
+        # Single letters only (the aytham row is the two-word name of the letter).
+        files = [os.path.join(root, r["file"]) for r in csv.DictReader(f)
+                 if r["kind"] == "letter" and len(r["say_this_tamil"]) <= 3]
     for path in files:
         wav = load(path)
         # The clip carries 0.06 s of lead-in and 0.12 s of padding from make_clips.py.

@@ -384,7 +384,7 @@ jobs:
       - name: Check each letter is said once
         run: |
           python3 -m pip install -q numpy
-          python3 tool/voice/check_letters.py | tee tool/voice/letters_check.txt || true
+          python3 tool/voice/check_letters.py . | tee tool/voice/letters_check.txt || true
       - name: Push to the voice-letters branch
         run: |
           git config user.name "github-actions[bot]"

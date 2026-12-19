@@ -103,14 +103,27 @@ def bursts(wav, rate):
     e = np.array([np.sqrt((wav[i:i + hop] ** 2).mean()) for i in range(0, len(wav) - hop, hop)])
     if e.size == 0 or e.max() <= 0:
         return 0
-    e = np.convolve(e, np.ones(5) / 5, "same")
-    top, count, high = e.max(), 0, False
-    for v in e:
-        if not high and v > 0.5 * top:
+    top = e.max()
+    # Stretches split by 60 ms of quiet; a repeat is a stretch at least 0.1 s
+    # long and at least 40% as loud as the loudest (a consonant's burst or a
+    # breath is shorter or quieter).
+    on = np.where(e > max(top * 0.08, 1e-3))[0]
+    parts, start, last = 0, None, None
+    for f in list(on) + [None]:
+        if f is not None and start is not None and f - last <= 6:
+            last = f
+            continue
+        if start is not None and last - start >= 10 and e[start:last + 1].max() >= 0.4 * top:
+            parts += 1
+        start = last = f
+    smooth = np.convolve(e, np.ones(5) / 5, "same")
+    peak, count, high = smooth.max(), 0, False
+    for v in smooth:
+        if not high and v > 0.5 * peak:
             count, high = count + 1, True
-        elif high and v < 0.25 * top:
+        elif high and v < 0.25 * peak:
             high = False
-    return count
+    return max(count, parts)
 
 
 def letter_score(wav, rate):
