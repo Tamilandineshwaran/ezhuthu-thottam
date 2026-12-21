@@ -59,10 +59,12 @@ void main() {
   WordSection s(String id) => wordSections.firstWhere((x) => x.id == id);
 
   for (final (id, english) in [
-    ('vehicles', 'bus'),
-    ('animals', 'elephant'),
-    ('fruits', 'grapes'),
     ('vegetables', 'drumstick'),
+    ('food', 'idli'),
+    ('festivals and culture', 'kolam'),
+    ('nature', 'banyan tree'),
+    ('family and people', 'potter'),
+    ('animals', 'elephant'),
   ]) {
     testWidgets('$tag $id $english', (t) async {
       phoneSize(t, size: const Size(1080 / 2.625, 2340 / 2.625));
@@ -76,7 +78,7 @@ void main() {
       }
       await expectLater(
         find.byType(MaterialApp),
-        matchesGoldenFile('out/big_${tag}_$english.png'),
+        matchesGoldenFile('out/big_${tag}_${english.replaceAll(' ', '_')}.png'),
       );
     });
   }

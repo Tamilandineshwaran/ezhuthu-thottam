@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'dart:math';
 
+import 'package:poonthottam/data/game_words.dart';
 import 'package:poonthottam/data/word_photos.dart';
 import 'package:poonthottam/data/word_sections.dart';
 import 'package:poonthottam/ui/animated_picture.dart';
@@ -140,14 +141,33 @@ void main() {
       }
     });
 
-    test('words with a picture come before plain ones', () {
+    test('words with a picture or photo come before plain ones', () {
+      bool shown(GameWord w) => w.hasPicture || wordPhotos.containsKey(w.tamil);
       for (final s in wordSections) {
         final ws = s.words;
-        final firstPlain = ws.indexWhere((w) => !w.hasPicture);
+        final firstPlain = ws.indexWhere((w) => !shown(w));
         if (firstPlain >= 0) {
-          expect(ws.skip(firstPlain).every((w) => !w.hasPicture), isTrue);
+          expect(ws.skip(firstPlain).every((w) => !shown(w)), isTrue);
         }
       }
+    });
+
+    test('words a photo cannot show stay out of the sections', () {
+      for (final s in wordSections) {
+        for (final w in s.words) {
+          expect(
+            hiddenFromSections.contains(w.tamil),
+            isFalse,
+            reason: w.tamil,
+          );
+        }
+      }
+      // ... but murungai, which now has a photo, is in.
+      expect(
+        section('vegetables').words.map((w) => w.tamil),
+        contains('முருங்கை'),
+      );
+      expect(wordPhotos.containsKey('முருங்கை'), isTrue);
     });
 
     test('the best known words are in their sections', () {
