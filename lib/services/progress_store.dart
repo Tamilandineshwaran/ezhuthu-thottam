@@ -11,6 +11,7 @@ class ProgressStore {
   static const String key = 'progress_v1';
   static const String unlockedKey = 'full_garden_unlocked';
   static const String adFreeKey = 'ad_free_owned';
+  static const String updateOfferedKey = 'update_offered_at';
 
   final SharedPreferencesAsync _prefs;
 
@@ -41,4 +42,14 @@ class ProgressStore {
   Future<bool> loadAdFree() async => await _prefs.getBool(adFreeKey) ?? false;
 
   Future<void> saveAdFree(bool v) => _prefs.setBool(adFreeKey, v);
+
+  /// When Google Play last offered a new version, so it isn't offered at
+  /// every start.
+  Future<DateTime?> loadUpdateOfferedAt() async {
+    final ms = await _prefs.getInt(updateOfferedKey);
+    return ms == null ? null : DateTime.fromMillisecondsSinceEpoch(ms);
+  }
+
+  Future<void> saveUpdateOfferedAt(DateTime t) =>
+      _prefs.setInt(updateOfferedKey, t.millisecondsSinceEpoch);
 }

@@ -9,11 +9,13 @@ import 'app_state.dart';
 import 'data/word_photos.dart';
 import 'services/progress_store.dart';
 import 'services/ad_free.dart';
+import 'services/app_updates.dart';
 import 'services/ads.dart';
 import 'services/entitlement.dart';
 import 'services/speech.dart';
 import 'ui/home_screen.dart';
 import 'ui/theme.dart';
+import 'ui/update_gate.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -39,6 +41,9 @@ Future<void> main() async {
   // the phone and checked with Google Play in the background.
   final adFree = PlayAdFree(store);
   unawaited(adFree.init());
+  // New versions come from Google Play: offered first, then required after a
+  // few days (see logic/update_policy.dart). Offline nothing changes.
+  final updates = UpdateKeeper(playUpdatesForPlatform(), store: store);
   await SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
   runApp(
     PoonthottamApp(
@@ -54,7 +59,13 @@ Future<void> main() async {
       // Ads start the first time the child opens something, so no ad shows
       // at launch.
       navigatorObservers: [if (ads is AdMobAds) StartAdsOnFirstVisit(ads)],
+      updates: updates,
     ),
+  );
+  // Asked after the first screen is up, so opening the app never waits on
+  // the network.
+  WidgetsBinding.instance.addPostFrameCallback(
+    (_) => unawaited(updates.start()),
   );
 }
 
@@ -63,10 +74,14 @@ class PoonthottamApp extends StatelessWidget {
     super.key,
     required this.state,
     this.navigatorObservers = const [],
+    this.updates,
   });
 
   final AppState state;
   final List<NavigatorObserver> navigatorObservers;
+
+  /// Google Play updates. Null in tests.
+  final UpdateKeeper? updates;
 
   @override
   Widget build(BuildContext context) {
@@ -77,6 +92,11 @@ class PoonthottamApp extends StatelessWidget {
         debugShowCheckedModeBanner: false,
         theme: buildTheme(),
         navigatorObservers: navigatorObservers,
+        builder: (context, child) {
+          final keeper = updates;
+          final app = child ?? const SizedBox.shrink();
+          return keeper == null ? app : UpdateGate(keeper: keeper, child: app);
+        },
         home: const HomeScreen(),
       ),
     );

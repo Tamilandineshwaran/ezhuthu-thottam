@@ -149,6 +149,32 @@ the 512 px icon, the 1024 x 500 feature graphic and at least two phone screensho
 4. Add yourself as a licence tester (Settings > License testing) to buy it in the closed test
    without being charged.
 
+## 8b. Making people update (in-app updates)
+
+The app asks Google Play for a newer version each time it opens or comes back
+to the front. You do nothing extra in Play Console: upload a bundle with a
+higher version code as usual.
+
+- **First days:** Play offers the update ("Update available"), at most once a
+  day. If the grown-up says yes it downloads while the child plays, and
+  installs when the app goes to the background or next opens.
+- **After 3 days** (`forceAfterDays` in `lib/logic/update_policy.dart`): the
+  update is required. Play's full-screen update shows, and if it is turned
+  down the app shows "a new version is ready, ask a grown-up to update" with an
+  Update button until it is done.
+- **Offline, or installed some other way** (not from Play): Play can't be
+  asked, so nothing shows and the app works as usual. A phone that stays
+  offline is never blocked.
+- **Required at once:** Play Console's upload page has no "priority" box. A
+  release is required on day one only if it is uploaded through the Play
+  Developer API with in-app update priority 4 or 5. That needs a Google Cloud
+  service account linked in Play Console (free). Without it, the 3-day rule
+  is what forces updates.
+- **Testing it:** in-app updates only work for an app installed from Play
+  (closed test or internal app sharing), with a higher version code waiting
+  in the same track. Play can take a while to show the new version to a
+  phone; clearing the Play Store app's cache helps.
+
 ## 9. Closed test (required for new personal accounts)
 
 Testing > Closed testing > create a track, upload `app-release.aab`, add at least 12 testers
