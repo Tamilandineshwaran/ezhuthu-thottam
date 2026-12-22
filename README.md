@@ -7,8 +7,9 @@ Children learn the 247 Tamil letters, trace them with a finger, play short liste
 picture rounds, word scramble and fill-in-the-blank games, and grow a flower garden as they go.
 The flowers they earn buy treats, toys and outfits for Kutti, a baby elephant who eats, plays,
 laughs when tapped, recites Tamil classics (Aathichoodi, Thirukkural, Bharathiyar, proverbs) and
-sings traditional rhymes. It works fully offline, has no ads and
-collects no personal data.
+sings traditional rhymes. It works offline (ads load only when online), shows one family-safe,
+non-personalised AdMob banner on menu screens, which a grown-up can remove with a one-time
+purchase, and collects no personal data itself.
 
 Requirements: see the "A Aa Poonthottam: product requirements" Claude Doc (written under the old name).
 

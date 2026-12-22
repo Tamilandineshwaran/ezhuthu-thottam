@@ -44,9 +44,20 @@ card or payment details; it only learns from Google Play whether the purchase wa
 remembers that on the phone.
 
 ## Voice
-Letters and words are spoken from voice clips bundled in the app. If a clip is missing, the
-Tamil text-to-speech voice installed on the phone is used, and the app passes it only the Tamil
-letter or word to say.
+When the phone has a Tamil text-to-speech voice that works offline, that voice speaks first;
+otherwise letters, words, sayings and rhymes are spoken from voice clips bundled in the app. A
+grown-up can choose the app's own voice in the grown-up area. The app passes the phone's voice
+only the Tamil text to say. The app does not use the microphone or the camera.
+
+## Updates
+When the phone is online, the app asks Google Play whether a newer version is available, so
+that important fixes can be installed. No information about your child is sent.
+
+## How long information is kept
+Progress and settings stay on the phone until a grown-up uses "Reset progress" or uninstalls
+the app. We hold no data about you or your child, so we have nothing to delete. Google keeps
+the ads data described above for the periods in its own policies:
+https://policies.google.com/technologies/retention
 
 ## Children
 The app is designed for children and follows Google Play's Families policy. It uses only ads

@@ -38,7 +38,7 @@ ALL 247 LETTERS
 
 MADE FOR LITTLE ONES
 • No reading needed to get around: big pictures and big buttons
-• No chat, no links out of the app, and no ads while your child learns or plays
+• No chat, no sharing, and no ads while your child learns or plays
 • Works fully offline once installed
 • A grown-up area behind a simple maths question, with sound, slow voice and reset settings
 
