@@ -767,7 +767,7 @@ class _WordCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: Palette.line, width: 3),
+        boxShadow: softShadow(),
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,

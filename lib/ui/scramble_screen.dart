@@ -241,9 +241,10 @@ class _Box extends StatelessWidget {
     height: 76,
     alignment: Alignment.center,
     decoration: BoxDecoration(
-      color: done ? Palette.rightBg : Colors.white,
+      color: done ? Palette.rightBg : Colors.white.withValues(alpha: 0.7),
       borderRadius: BorderRadius.circular(16),
-      border: Border.all(color: done ? Palette.leaf : Palette.line, width: 3),
+      border: Border.all(color: done ? Palette.leaf : Colors.white, width: 3),
+      boxShadow: done ? softShadow(Palette.leaf) : null,
     ),
     child: glyph == null
         ? null
@@ -275,11 +276,13 @@ class _Tile extends StatelessWidget {
     child: Opacity(
       opacity: used ? 0.25 : 1,
       child: Material(
-        color: wrong ? const Color(0xFFFFD6D9) : Palette.panel,
+        color: wrong ? const Color(0xFFFFD6D9) : Colors.white,
+        elevation: used ? 0 : 6,
+        shadowColor: Palette.soft.withValues(alpha: 0.4),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(20),
           side: BorderSide(
-            color: wrong ? Palette.kolam : Palette.ink,
+            color: wrong ? Palette.kolam : Colors.transparent,
             width: 3,
           ),
         ),

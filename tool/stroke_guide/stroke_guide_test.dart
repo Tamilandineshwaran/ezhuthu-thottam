@@ -20,8 +20,14 @@ Future<void> _loadFonts() async {
     await loader.load();
   }
 
-  await load('Baloo', ['BalooThambi2Latin-700.ttf', 'BalooThambi2Latin-800.ttf']);
-  await load('BalooTamil', ['BalooThambi2Tamil-700.ttf', 'BalooThambi2Tamil-800.ttf']);
+  await load('Baloo', [
+    'BalooThambi2Latin-700.ttf',
+    'BalooThambi2Latin-800.ttf',
+  ]);
+  await load('BalooTamil', [
+    'BalooThambi2Tamil-700.ttf',
+    'BalooThambi2Tamil-800.ttf',
+  ]);
 }
 
 void main() {

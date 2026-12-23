@@ -23,8 +23,14 @@ Future<void> _loadFonts() async {
     await loader.load();
   }
 
-  await load('Baloo', ['BalooThambi2Latin-700.ttf', 'BalooThambi2Latin-800.ttf']);
-  await load('BalooTamil', ['BalooThambi2Tamil-700.ttf', 'BalooThambi2Tamil-800.ttf']);
+  await load('Baloo', [
+    'BalooThambi2Latin-700.ttf',
+    'BalooThambi2Latin-800.ttf',
+  ]);
+  await load('BalooTamil', [
+    'BalooThambi2Tamil-700.ttf',
+    'BalooThambi2Tamil-800.ttf',
+  ]);
 }
 
 Future<Uint8List> mask(void Function(Canvas canvas, double side) draw) async {
@@ -59,7 +65,11 @@ Rect boxOf(Uint8List guide) {
 
 class Stat {
   int pass = 0;
-  final cov = <double>[], stray = <double>[], fill = <double>[], align = <double>[], ratio = <double>[];
+  final cov = <double>[],
+      stray = <double>[],
+      fill = <double>[],
+      align = <double>[],
+      ratio = <double>[];
   void add(TraceScore s) {
     if (s.passed) pass++;
     align.add(s.alignment);
@@ -76,18 +86,24 @@ class Stat {
   }
 
   @override
-  String toString() => 'pass $pass  cov ${q(cov)}  stray ${q(stray)}  fill ${q(fill)}  align ${q(align)}  ink ${q(ratio)}';
+  String toString() =>
+      'pass $pass  cov ${q(cov)}  stray ${q(stray)}  fill ${q(fill)}  align ${q(align)}  ink ${q(ratio)}';
 }
 
-
-
-TraceScore scoreOf(Uint8List guide, Uint8List ink, List<List<Offset>> strokes) => scoreTrace(
-      guide: guide,
-      ink: ink,
-      size: traceGrid,
-      inkWidthCells: inkWidth * traceGrid,
-      strokes: [for (final s in strokes) [for (final p in s) (p.dx * traceGrid, p.dy * traceGrid)]],
-    );
+TraceScore scoreOf(
+  Uint8List guide,
+  Uint8List ink,
+  List<List<Offset>> strokes,
+) => scoreTrace(
+  guide: guide,
+  ink: ink,
+  size: traceGrid,
+  inkWidthCells: inkWidth * traceGrid,
+  strokes: [
+    for (final s in strokes)
+      [for (final p in s) (p.dx * traceGrid, p.dy * traceGrid)],
+  ],
+);
 
 void main() {
   setUpAll(_loadFonts);
@@ -103,9 +119,19 @@ void main() {
       final box = boxOf(guide);
       final sk = skeletonOf(guide, traceGrid);
       final scribbles = <String, List<List<Offset>>>{
-        'pad h0.06': zigzagOver(const Rect.fromLTRB(0.02, 0.02, 0.98, 0.98), 0.06),
-        'pad h0.10': zigzagOver(const Rect.fromLTRB(0.02, 0.02, 0.98, 0.98), 0.10),
-        'pad v0.08': zigzagOver(const Rect.fromLTRB(0.02, 0.02, 0.98, 0.98), 0.08, vertical: true),
+        'pad h0.06': zigzagOver(
+          const Rect.fromLTRB(0.02, 0.02, 0.98, 0.98),
+          0.06,
+        ),
+        'pad h0.10': zigzagOver(
+          const Rect.fromLTRB(0.02, 0.02, 0.98, 0.98),
+          0.10,
+        ),
+        'pad v0.08': zigzagOver(
+          const Rect.fromLTRB(0.02, 0.02, 0.98, 0.98),
+          0.08,
+          vertical: true,
+        ),
         'box h0.05': zigzagOver(box, 0.05),
         'box h0.07': zigzagOver(box, 0.07),
         'box h0.09': zigzagOver(box, 0.09),
@@ -113,12 +139,22 @@ void main() {
         'box v0.07': zigzagOver(box, 0.07, vertical: true),
         'box v0.10': zigzagOver(box, 0.10, vertical: true),
         'random 12 swipes': [
-          [for (var k = 0; k < 13; k++)
-            Offset(box.left + rnd.nextDouble() * box.width, box.top + rnd.nextDouble() * box.height)]
+          [
+            for (var k = 0; k < 13; k++)
+              Offset(
+                box.left + rnd.nextDouble() * box.width,
+                box.top + rnd.nextDouble() * box.height,
+              ),
+          ],
         ],
         'random 25 swipes': [
-          [for (var k = 0; k < 26; k++)
-            Offset(box.left + rnd.nextDouble() * box.width, box.top + rnd.nextDouble() * box.height)]
+          [
+            for (var k = 0; k < 26; k++)
+              Offset(
+                box.left + rnd.nextDouble() * box.width,
+                box.top + rnd.nextDouble() * box.height,
+              ),
+          ],
         ],
       };
       for (final e in scribbles.entries) {
@@ -127,22 +163,36 @@ void main() {
         stats.putIfAbsent(e.key, Stat.new).add(sc);
         if (sc.passed && Platform.environment['VERBOSE'] != null) {
           // ignore: avoid_print
-          print('SCRIBBLE PASSED ${e.key} ${l.id} ${l.glyph} $sc ink ${sc.inkRatio.toStringAsFixed(2)}');
+          print(
+            'SCRIBBLE PASSED ${e.key} ${l.id} ${l.glyph} $sc ink ${sc.inkRatio.toStringAsFixed(2)}',
+          );
         }
       }
       final chains = chainsOf(sk, traceGrid);
       final goods = <String, List<List<Offset>>>{
         'trace exact': strokesAlong(chains, traceGrid),
         'trace wobble2': strokesAlong(chains, traceGrid, wobble: 2),
-        'trace wobble3 off2': strokesAlong(chains, traceGrid, wobble: 3, offset: 2),
-        'trace twice wobble2': strokesAlong(chains, traceGrid, wobble: 2, times: 2),
+        'trace wobble3 off2': strokesAlong(
+          chains,
+          traceGrid,
+          wobble: 3,
+          offset: 2,
+        ),
+        'trace twice wobble2': strokesAlong(
+          chains,
+          traceGrid,
+          wobble: 2,
+          times: 2,
+        ),
         'trace half': strokesAlong(chains, traceGrid, share: 0.5),
       };
       for (final e in goods.entries) {
         final ink = await mask((c, side) => paintInk(c, e.value, side));
         final s = scoreOf(guide, ink, e.value);
         stats.putIfAbsent(e.key, Stat.new).add(s);
-        if (!s.passed && !e.key.contains('half') && Platform.environment['VERBOSE'] != null) {
+        if (!s.passed &&
+            !e.key.contains('half') &&
+            Platform.environment['VERBOSE'] != null) {
           // ignore: avoid_print
           print('FAIL ${e.key} ${l.id} ${l.glyph} $s');
         }

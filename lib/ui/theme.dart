@@ -23,8 +23,7 @@ abstract final class Palette {
   ];
 }
 
-/// The backdrop's colours. Two moods are drawn while the new look is
-/// chosen; the one that is picked stays.
+/// The backdrop's colours: a soft sky over green hills.
 class Skin {
   const Skin({
     required this.top,
@@ -51,15 +50,6 @@ class Skin {
     hillBack: Color(0xFFB8E7B0),
     hillFront: Color(0xFF8FD694),
     dots: Color(0x66FFFFFF),
-  );
-
-  static const Skin sunset = Skin(
-    top: Color(0xFFFFC94D),
-    middle: Color(0xFFFFE29A),
-    bottom: Color(0xFFFFF3E0),
-    hillBack: Color(0xFFFFCBA4),
-    hillFront: Color(0xFFFFB085),
-    dots: Color(0x80FFFFFF),
   );
 }
 

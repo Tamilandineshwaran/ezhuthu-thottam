@@ -324,7 +324,9 @@ class LetterChoice extends StatelessWidget {
         child: Opacity(
           opacity: state == ChoiceState.wrong ? 0.45 : 1,
           child: Material(
-            color: state == ChoiceState.right ? Palette.rightBg : Palette.panel,
+            color: state == ChoiceState.right ? Palette.rightBg : Colors.white,
+            elevation: 6,
+            shadowColor: Palette.soft.withValues(alpha: 0.4),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(24),
               side: BorderSide(color: border, width: 4),

@@ -256,6 +256,7 @@ class _Gap extends StatelessWidget {
     decoration: BoxDecoration(
       color: glyph == null ? Colors.white : Palette.rightBg,
       borderRadius: BorderRadius.circular(16),
+      boxShadow: softShadow(),
       border: Border.all(
         color: glyph == null ? Palette.kolam : Palette.leaf,
         width: 3,
