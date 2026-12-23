@@ -35,6 +35,14 @@ List<List<GuidePoint>> strokeGuide(Uint8List alpha, int size) {
   ];
 }
 
+/// The one-cell-wide centre line of a letter mask: [alpha] is [size] by
+/// [size] cells, a cell above 127 being ink.
+List<bool> centreLineOf(Uint8List alpha, int size) {
+  final grid = List<bool>.generate(alpha.length, (i) => alpha[i] > 127);
+  _thin(grid, size);
+  return grid;
+}
+
 class _P {
   const _P(this.x, this.y);
   final int x;

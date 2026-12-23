@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import '../app_state.dart';
 import '../data/letters.dart';
 import '../logic/stroke_guide.dart';
+import '../logic/stroke_order.dart';
 import '../logic/trace_scorer.dart';
 import '../services/speech.dart';
 import 'learn_screen.dart';
@@ -85,6 +86,12 @@ Future<Uint8List> _mask(
   return alpha;
 }
 
+/// A [size] by [size] mask of [glyph] as laid out on the tracing pad.
+Future<Uint8List> glyphMask(String glyph, int size) => _mask((canvas, side) {
+  final g = layoutGlyph(glyph, side);
+  g.painter.paint(canvas, g.offset);
+}, size: size);
+
 /// Scores [strokes] (in 0 to 1 pad coordinates) against [glyph].
 Future<TraceScore> scoreStrokes(
   String glyph,
@@ -115,14 +122,235 @@ final Map<String, List<List<GuidePoint>>> _guideCache = {};
 
 /// Arrow paths that show which way to trace [glyph], in 0 to 1 pad
 /// coordinates, first stroke first.
+///
+/// They follow the stroke order Tamil children are taught (see
+/// logic/stroke_order.dart). A letter with no written order, such as a
+/// combined letter whose shape changes, falls back to arrows worked out
+/// from its shape.
 Future<List<List<GuidePoint>>> guideFor(String glyph) async {
   final cached = _guideCache[glyph];
   if (cached != null) return cached;
-  final alpha = await _mask((canvas, side) {
-    final g = layoutGlyph(glyph, side);
-    g.painter.paint(canvas, g.offset);
-  }, size: guideGrid);
-  return _guideCache[glyph] = strokeGuide(alpha, guideGrid);
+  final alpha = await glyphMask(glyph, guideGrid);
+  final planned = await _plannedGuide(glyph, alpha);
+  return _guideCache[glyph] = planned ?? strokeGuide(alpha, guideGrid);
+}
+
+/// The guide from [baseStrokes]: the letter's own strokes, or for a
+/// combined letter its consonant's strokes plus its vowel sign's.
+Future<List<List<GuidePoint>>?> _plannedGuide(
+  String glyph,
+  Uint8List alpha,
+) async {
+  const n = guideGrid;
+  final own = baseStrokes[glyph];
+  if (own != null) return routeStrokes(own, centreLineOf(alpha, n), n);
+  final split = await _split(glyph, alpha);
+  if (split == null) return null;
+  final sign = glyph.substring(1);
+
+  double length(List<GuidePoint> s) {
+    var l = 0.0;
+    for (var i = 1; i < s.length; i++) {
+      l += math.sqrt(
+        math.pow(s[i].x - s[i - 1].x, 2) + math.pow(s[i].y - s[i - 1].y, 2),
+      );
+    }
+    return l;
+  }
+
+  double meanX(List<GuidePoint> s) => s.fold(0.0, (a, p) => a + p.x) / s.length;
+
+  // Strokes worked out from the sign's shape, for any part with no plan.
+  List<List<GuidePoint>>? auto;
+  List<List<GuidePoint>> autoPart(bool left) {
+    auto ??= sign == pulli
+        ? _dots(split.rest, n)
+        : [
+            for (final s in strokeGuide(split.rest, n))
+              if (length(s) >= 0.08) s,
+          ];
+    if (auto!.isEmpty && sign != pulli) auto = _dots(split.rest, n);
+    return [
+      for (final s in auto!)
+        if ((meanX(s) < split.baseLeft) == left) s,
+    ];
+  }
+
+  final parts = signParts[sign];
+  Future<List<List<GuidePoint>>> part(bool left) async {
+    final name = left ? parts?.$1 : parts?.$2;
+    final plan = name == null
+        ? null
+        : (left ? signsBefore[name] : signsAfter[name]);
+    if (plan != null) {
+      final box = _box(split.rest, n, split.baseLeft, left);
+      final refAlpha = await glyphMask(plan.reference, n);
+      final ref = await _split(plan.reference, refAlpha);
+      final refBox = ref == null ? null : _box(ref.rest, n, ref.baseLeft, left);
+      if (box != null && refBox != null) {
+        final routed = routeStrokes(
+          plan.strokes,
+          split.skeleton,
+          n,
+          map: (x, y) => (
+            x: box.left + (x - refBox.left) / refBox.width * box.width,
+            y: box.top + (y - refBox.top) / refBox.height * box.height,
+          ),
+        );
+        if (routed != null) return routed;
+      }
+    }
+    return autoPart(left);
+  }
+
+  return [...await part(true), ...split.base, ...await part(false)];
+}
+
+/// A combined letter cut into its consonant's strokes, routed on the
+/// letter, and what the vowel sign or pulli adds. Null when the consonant
+/// changes shape in this letter (as in கு), so its own strokes don't fit.
+Future<
+  ({
+    List<bool> skeleton,
+    List<List<GuidePoint>> base,
+    Uint8List rest,
+    double baseLeft,
+  })?
+>
+_split(String glyph, Uint8List alpha) async {
+  const n = guideGrid;
+  if (glyph.length < 2) return null;
+  final base = glyph[0];
+  final plan = baseStrokes[base];
+  if (plan == null) return null;
+  final sign = glyph.substring(1);
+
+  // Where the consonant sits in the combined letter: the same shape at the
+  // combined letter's size, moved right past any sign written before it.
+  final lb = layoutGlyph(base, n.toDouble());
+  final lt = layoutGlyph(glyph, n.toDouble());
+  final fb = (lb.painter.text! as TextSpan).style!.fontSize!;
+  final ft = (lt.painter.text! as TextSpan).style!.fontSize!;
+  final shift = _prefixShiftEm(base, sign) * ft;
+  ({double x, double y}) map(double x, double y) => (
+    x: (((x * n) - lb.offset.dx) / fb * ft + lt.offset.dx + shift) / n,
+    y: (((y * n) - lb.offset.dy) / fb * ft + lt.offset.dy) / n,
+  );
+
+  final baseMask = await _mask((canvas, side) {
+    final p = TextPainter(
+      text: TextSpan(text: base, style: glyphStyle(ft)),
+      textDirection: TextDirection.ltr,
+    )..layout();
+    p.paint(canvas, lt.offset + Offset(shift, 0));
+  }, size: n);
+  var inBase = 0, covered = 0;
+  for (var i = 0; i < baseMask.length; i++) {
+    if (baseMask[i] > 127) {
+      inBase++;
+      if (alpha[i] > 127) covered++;
+    }
+  }
+  if (inBase == 0 || covered / inBase < 0.92) return null;
+
+  final skeleton = centreLineOf(alpha, n);
+  final routed = routeStrokes(plan, skeleton, n, map: map, reach: 0.04);
+  if (routed == null) return null;
+
+  final grown = _grow(baseMask, n, 2);
+  final rest = Uint8List(n * n);
+  for (var i = 0; i < rest.length; i++) {
+    if (alpha[i] > 127 && !grown[i]) rest[i] = 255;
+  }
+  var baseLeft = 1.0;
+  for (final s in routed) {
+    for (final p in s) {
+      baseLeft = math.min(baseLeft, p.x);
+    }
+  }
+  return (skeleton: skeleton, base: routed, rest: rest, baseLeft: baseLeft);
+}
+
+/// The bounds (0 to 1) of the ink in [mask] left of [split], or right of it.
+Rect? _box(Uint8List mask, int n, double split, bool left) {
+  var x0 = n, y0 = n, x1 = -1, y1 = -1;
+  for (var y = 0; y < n; y++) {
+    for (var x = 0; x < n; x++) {
+      if (mask[y * n + x] <= 127) continue;
+      if (((x + 0.5) / n < split) != left) continue;
+      x0 = math.min(x0, x);
+      y0 = math.min(y0, y);
+      x1 = math.max(x1, x);
+      y1 = math.max(y1, y);
+    }
+  }
+  if (x1 < x0 + 2 || y1 < y0 + 2) return null;
+  return Rect.fromLTRB(x0 / n, y0 / n, (x1 + 1) / n, (y1 + 1) / n);
+}
+
+/// How far a sign written before the consonant (as in கெ) pushes the
+/// consonant right, as a share of the font size.
+double _prefixShiftEm(String base, String sign) {
+  const before = {'ெ': 'ெ', 'ொ': 'ெ', 'ௌ': 'ெ', 'ே': 'ே', 'ோ': 'ே', 'ை': 'ை'};
+  final b = before[sign];
+  if (b == null) return 0;
+  double width(String t) => (TextPainter(
+    text: TextSpan(text: t, style: glyphStyle(100)),
+    textDirection: TextDirection.ltr,
+  )..layout()).width;
+  return (width(base + b) - width(base)) / 100;
+}
+
+List<bool> _grow(Uint8List mask, int n, int by) {
+  final out = List<bool>.filled(n * n, false);
+  for (var y = 0; y < n; y++) {
+    for (var x = 0; x < n; x++) {
+      if (mask[y * n + x] <= 127) continue;
+      for (var dy = -by; dy <= by; dy++) {
+        for (var dx = -by; dx <= by; dx++) {
+          final px = x + dx, py = y + dy;
+          if (px >= 0 && py >= 0 && px < n && py < n) out[py * n + px] = true;
+        }
+      }
+    }
+  }
+  return out;
+}
+
+/// A small circle for each blob in [mask], such as the pulli.
+List<List<GuidePoint>> _dots(Uint8List mask, int n) {
+  final seen = List<bool>.filled(n * n, false);
+  final out = <List<GuidePoint>>[];
+  for (var i = 0; i < mask.length; i++) {
+    if (mask[i] <= 127 || seen[i]) continue;
+    final stack = [i];
+    seen[i] = true;
+    var sx = 0.0, sy = 0.0, count = 0;
+    while (stack.isNotEmpty) {
+      final c = stack.removeLast();
+      sx += c % n;
+      sy += c ~/ n;
+      count++;
+      for (final d in [-1, 1, -n, n]) {
+        final k = c + d;
+        if (k < 0 || k >= mask.length || seen[k] || mask[k] <= 127) continue;
+        if ((d == 1 || d == -1) && (k ~/ n) != (c ~/ n)) continue;
+        seen[k] = true;
+        stack.add(k);
+      }
+    }
+    if (count < 8) continue;
+    final r = math.max(0.02, math.sqrt(count / math.pi) / n * 0.6);
+    final cx = (sx / count + 0.5) / n, cy = (sy / count + 0.5) / n;
+    out.add([
+      for (var j = 0; j <= 24; j++)
+        (
+          x: cx - r * math.cos(j / 24 * 2 * math.pi),
+          y: cy - r * math.sin(j / 24 * 2 * math.pi),
+        ),
+    ]);
+  }
+  return out;
 }
 
 /// Draws a numbered start dot and arrows along each guide stroke.
