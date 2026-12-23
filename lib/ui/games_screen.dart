@@ -6,6 +6,7 @@ import 'ad_strip.dart';
 import 'blank_screen.dart';
 import 'play_screen.dart';
 import 'scramble_screen.dart';
+import 'motion.dart';
 import 'theme.dart';
 import 'widgets.dart';
 
@@ -57,37 +58,44 @@ class GamesScreen extends StatelessWidget {
                 button: true,
                 label: english,
                 excludeSemantics: true,
-                child: Material(
-                  key: key,
-                  color: color,
-                  borderRadius: BorderRadius.circular(28),
-                  child: InkWell(
-                    borderRadius: BorderRadius.circular(28),
+                child: PopIn(
+                  delay: 80 * games.indexWhere((g) => g.$1 == key),
+                  child: CandyCard(
+                    key: key,
+                    color: color,
                     onTap: onTap,
-                    child: Padding(
-                      padding: const EdgeInsets.all(18),
-                      child: Row(
-                        children: [
-                          Icon(icon, color: Colors.white, size: 56),
-                          const SizedBox(width: 16),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  tamil,
-                                  style: glyphStyle(26, color: Colors.white),
-                                ),
-                                Text(
-                                  english,
-                                  style: Theme.of(context).textTheme.titleMedium
-                                      ?.copyWith(color: Colors.white),
-                                ),
-                              ],
-                            ),
+                    padding: const EdgeInsets.all(16),
+                    child: Row(
+                      children: [
+                        Container(
+                          width: 76,
+                          height: 76,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: Colors.white.withValues(alpha: 0.22),
                           ),
-                        ],
-                      ),
+                          child: Icon(icon, color: Colors.white, size: 46),
+                        ),
+                        const SizedBox(width: 16),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                tamil,
+                                style: glyphStyle(26, color: Colors.white),
+                              ),
+                              const SizedBox(height: 4),
+                              Tag(english),
+                            ],
+                          ),
+                        ),
+                        const Icon(
+                          Icons.play_circle_fill_rounded,
+                          color: Colors.white,
+                          size: 40,
+                        ),
+                      ],
                     ),
                   ),
                 ),

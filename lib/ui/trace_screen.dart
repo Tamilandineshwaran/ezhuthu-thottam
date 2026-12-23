@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
@@ -11,6 +12,7 @@ import '../logic/trace_scorer.dart';
 import '../services/speech.dart';
 import 'learn_screen.dart';
 import 'theme.dart';
+import 'trace_guide.dart';
 import 'widgets.dart';
 
 /// Size of the grid the trace is scored on.
@@ -209,54 +211,95 @@ class TraceScreen extends StatefulWidget {
   State<TraceScreen> createState() => _TraceScreenState();
 }
 
-class _TraceScreenState extends State<TraceScreen> {
+class _TraceScreenState extends State<TraceScreen>
+    with TickerProviderStateMixin {
   late Letter letter = widget.letter;
   final List<List<Offset>> strokes = [];
   String message = '';
   Color messageColor = Palette.leaf;
   bool checking = false;
 
-  /// Arrows that show which way to trace; on unless a grown-up turns
-  /// them off with the arrows button.
+  /// The guide for the stroke the child is on; on unless a grown-up turns
+  /// it off with the arrows button.
   bool showArrows = true;
-  List<List<GuidePoint>> guide = const [];
+  GuideTracker tracker = GuideTracker(const []);
 
-  /// Tracing opens full screen: no title bar, and the phone's status and
-  /// navigation bars hidden, so the pad is as big as it can be.
-  bool full = true;
+  /// True while a finger is on the pad, so the helper dot waits.
+  bool touching = false;
+
+  /// Runs the helper dot along the stroke a few times, then rests.
+  late final AnimationController ghost = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1600),
+  )..addStatusListener(_ghostDone);
+  int ghostRuns = 0;
+  Timer? _again;
+
+  /// Makes the start dot breathe.
+  late final AnimationController pulse = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 900),
+  );
 
   @override
   void initState() {
     super.initState();
-    _applyFull();
+    // Tracing always opens full screen: the phone's status and navigation
+    // bars hide so the pad is as big as it can be.
+    SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
     _loadGuide();
   }
 
   @override
   void dispose() {
+    _again?.cancel();
+    ghost.dispose();
+    pulse.dispose();
     SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
     super.dispose();
   }
 
-  void _applyFull() => SystemChrome.setEnabledSystemUIMode(
-    full ? SystemUiMode.immersiveSticky : SystemUiMode.edgeToEdge,
-  );
+  bool get _still => MediaQuery.disableAnimationsOf(context);
 
-  void _toggleFull() {
-    setState(() => full = !full);
-    _applyFull();
+  void _ghostDone(AnimationStatus s) {
+    if (s != AnimationStatus.completed || !mounted) return;
+    ghostRuns++;
+    if (ghostRuns < 3 && !touching) {
+      _again?.cancel();
+      _again = Timer(const Duration(milliseconds: 500), () {
+        if (mounted && !touching && !ghost.isAnimating) ghost.forward(from: 0);
+      });
+    }
+  }
+
+  /// Shows the way along the current stroke again.
+  void _showTheWay() {
+    if (!showArrows || tracker.done || _still) return;
+    ghostRuns = 0;
+    ghost.forward(from: 0);
+    pulse
+      ..reset()
+      ..forward().then((_) {
+        if (mounted) pulse.reverse();
+      });
   }
 
   Future<void> _loadGuide() async {
     final glyph = letter.glyph;
     final g = await guideFor(glyph);
-    if (mounted && letter.glyph == glyph) setState(() => guide = g);
+    if (!mounted || letter.glyph != glyph) return;
+    setState(() => tracker = GuideTracker(g));
+    _showTheWay();
   }
 
-  void _clear() => setState(() {
-    strokes.clear();
-    message = '';
-  });
+  void _clear() {
+    setState(() {
+      strokes.clear();
+      message = '';
+      tracker.reset();
+    });
+    _showTheWay();
+  }
 
   void _go(int dir) {
     final next = stepLetter(AppScope.read(context), letter, dir);
@@ -265,9 +308,40 @@ class _TraceScreenState extends State<TraceScreen> {
       letter = next;
       strokes.clear();
       message = '';
-      guide = const [];
+      tracker = GuideTracker(const []);
     });
+    ghost.reset();
     _loadGuide();
+  }
+
+  void _start(Offset p) {
+    touching = true;
+    ghost.stop();
+    setState(() => strokes.add([p]));
+    _follow(p);
+  }
+
+  void _move(Offset p) {
+    setState(() => strokes.last.add(p));
+    _follow(p);
+  }
+
+  void _end() {
+    touching = false;
+    if (!tracker.done && tracker.along == 0) _showTheWay();
+  }
+
+  void _follow(Offset p) {
+    if (!showArrows) return;
+    if (tracker.follow(p)) {
+      HapticFeedback.lightImpact();
+      if (tracker.done) {
+        setState(() {
+          message = 'Now tap Done!';
+          messageColor = Palette.leaf;
+        });
+      }
+    }
   }
 
   Future<void> _done() async {
@@ -303,37 +377,39 @@ class _TraceScreenState extends State<TraceScreen> {
     final pad = LayoutBuilder(
       builder: (context, c) {
         final side = c.biggest.shortestSide;
+        final inset = Offset((c.maxWidth - side) / 2, (c.maxHeight - side) / 2);
         Offset norm(Offset p) => Offset(
-          (p.dx / side).clamp(0.0, 1.0),
-          (p.dy / side).clamp(0.0, 1.0),
+          ((p.dx - inset.dx) / side).clamp(0.0, 1.0),
+          ((p.dy - inset.dy) / side).clamp(0.0, 1.0),
         );
-        return Center(
-          child: SizedBox.square(
-            dimension: side,
-            child: Semantics(
-              label:
-                  'Tracing pad for letter ${letter.roman}. Draw over the faint letter.',
-              child: GestureDetector(
-                key: const Key('trace-pad'),
-                onPanStart: (d) =>
-                    setState(() => strokes.add([norm(d.localPosition)])),
-                onPanUpdate: (d) =>
-                    setState(() => strokes.last.add(norm(d.localPosition))),
-                child: Container(
-                  decoration: BoxDecoration(
-                    color: Palette.panel,
-                    borderRadius: BorderRadius.circular(28),
-                    boxShadow: const [
-                      BoxShadow(color: Palette.line, offset: Offset(0, 6)),
-                    ],
-                  ),
-                  child: CustomPaint(
-                    painter: _PadPainter(
-                      letter.glyph,
-                      strokes,
-                      strokes.fold(0, (n, s) => n + s.length),
-                      showArrows ? guide : const [],
-                    ),
+        return Semantics(
+          label:
+              'Tracing pad for letter ${letter.roman}. Draw over the faint letter.',
+          child: GestureDetector(
+            key: const Key('trace-pad'),
+            onPanStart: (d) => _start(norm(d.localPosition)),
+            onPanUpdate: (d) => _move(norm(d.localPosition)),
+            onPanEnd: (_) => _end(),
+            onPanCancel: _end,
+            child: Container(
+              decoration: BoxDecoration(
+                color: Palette.panel,
+                borderRadius: BorderRadius.circular(32),
+                boxShadow: softShadow(),
+              ),
+              child: AnimatedBuilder(
+                animation: Listenable.merge([ghost, pulse]),
+                builder: (context, _) => CustomPaint(
+                  size: Size.infinite,
+                  painter: _PadPainter(
+                    glyph: letter.glyph,
+                    strokes: strokes,
+                    points: strokes.fold(0, (n, s) => n + s.length),
+                    tracker: showArrows ? tracker : null,
+                    step: tracker.stroke,
+                    ghost: ghost.isAnimating ? ghost.value : -1,
+                    pulse: pulse.value,
+                    inset: inset,
                   ),
                 ),
               ),
@@ -343,95 +419,139 @@ class _TraceScreenState extends State<TraceScreen> {
       },
     );
 
-    final controls = Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Wrap(
-          alignment: WrapAlignment.center,
-          spacing: 12,
-          runSpacing: 8,
-          children: [
-            if (full) ...[
-              RoundIconButton(
-                size: 56,
-                key: const Key('trace-back'),
-                icon: Icons.arrow_back_rounded,
-                label: 'Back',
-                onPressed: () => Navigator.of(context).maybePop(),
-              ),
+    final strokeDots = tracker.strokes.length < 2 || !showArrows
+        ? const SizedBox.shrink()
+        : Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              for (var i = 0; i < tracker.strokes.length; i++)
+                AnimatedContainer(
+                  duration: const Duration(milliseconds: 250),
+                  margin: const EdgeInsets.symmetric(horizontal: 3),
+                  width: i == tracker.stroke ? 22 : 10,
+                  height: 10,
+                  decoration: BoxDecoration(
+                    color: i < tracker.stroke
+                        ? Palette.leaf
+                        : i == tracker.stroke
+                        ? Palette.marigold
+                        : Colors.white,
+                    borderRadius: BorderRadius.circular(99),
+                    boxShadow: softShadow(),
+                  ),
+                ),
             ],
-            RoundIconButton(
-              size: 56,
-              key: const Key('trace-prev'),
-              icon: Icons.chevron_left_rounded,
-              label: 'Previous letter',
-              onPressed: () => _go(-1),
-            ),
-            RoundIconButton(
-              size: 56,
-              key: const Key('trace-hear'),
-              icon: Icons.volume_up_rounded,
-              label: 'Hear the letter',
-              onPressed: () => app.speaker.letter(letter),
-            ),
-            RoundIconButton(
-              size: 56,
-              key: const Key('trace-next'),
-              icon: Icons.chevron_right_rounded,
-              label: 'Next letter',
-              onPressed: () => _go(1),
-            ),
-            RoundIconButton(
-              size: 56,
-              key: const Key('trace-arrows'),
-              icon: showArrows
-                  ? Icons.timeline_rounded
-                  : Icons.trending_flat_rounded,
-              label: showArrows ? 'Hide the arrows' : 'Show the arrows',
-              onPressed: () => setState(() => showArrows = !showArrows),
-            ),
-            RoundIconButton(
-              size: 56,
-              key: const Key('trace-fullscreen'),
-              icon: full
-                  ? Icons.fullscreen_exit_rounded
-                  : Icons.fullscreen_rounded,
-              label: full ? 'Leave full screen' : 'Full screen',
-              onPressed: _toggleFull,
-            ),
-          ],
+          );
+
+    final topBar = Row(
+      children: [
+        RoundIconButton(
+          size: 48,
+          key: const Key('trace-back'),
+          icon: Icons.arrow_back_rounded,
+          label: 'Back',
+          onPressed: () => Navigator.of(context).maybePop(),
         ),
-        const SizedBox(height: 12),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            OutlinedButton.icon(
-              key: const Key('trace-clear'),
-              onPressed: _clear,
-              icon: const Icon(Icons.refresh_rounded),
-              label: const Text('Clear'),
-            ),
-            const SizedBox(width: 12),
-            FilledButton.icon(
-              key: const Key('trace-done'),
-              onPressed: strokes.isEmpty || checking ? null : _done,
-              icon: const Icon(Icons.check_rounded),
-              label: const Text('Done'),
-            ),
-          ],
+        const Spacer(),
+        _LetterSwitch(
+          letter: letter,
+          onPrev: () => _go(-1),
+          onNext: () => _go(1),
         ),
-        const SizedBox(height: 8),
-        Cheer(message, color: messageColor),
+        const Spacer(),
+        RoundIconButton(
+          size: 48,
+          key: const Key('trace-hear'),
+          icon: Icons.volume_up_rounded,
+          label: 'Hear the letter',
+          onPressed: () => app.speaker.letter(letter),
+        ),
+        const SizedBox(width: 8),
+        RoundIconButton(
+          size: 48,
+          key: const Key('trace-arrows'),
+          icon: showArrows
+              ? Icons.near_me_rounded
+              : Icons.near_me_disabled_rounded,
+          label: showArrows ? 'Hide the arrows' : 'Show the arrows',
+          onPressed: () {
+            setState(() => showArrows = !showArrows);
+            if (showArrows) _showTheWay();
+          },
+        ),
+      ],
+    );
+
+    final bottomBar = Row(
+      children: [
+        RoundIconButton(
+          size: 56,
+          key: const Key('trace-clear'),
+          icon: Icons.refresh_rounded,
+          label: 'Clear',
+          onPressed: _clear,
+        ),
+        const SizedBox(width: 10),
+        Expanded(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              strokeDots,
+              if (message.isNotEmpty) ...[
+                const SizedBox(height: 4),
+                FittedBox(child: Cheer(message, color: messageColor)),
+              ],
+            ],
+          ),
+        ),
+        const SizedBox(width: 10),
+        FilledButton.icon(
+          key: const Key('trace-done'),
+          onPressed: strokes.isEmpty || checking ? null : _done,
+          icon: const Icon(Icons.check_rounded),
+          label: const Text('Done'),
+        ),
       ],
     );
 
     final layout = LayoutBuilder(
       builder: (context, c) {
         if (c.maxWidth > c.maxHeight) {
+          final side = SizedBox(
+            width: 240,
+            child: Column(
+              children: [
+                topBar,
+                const Spacer(),
+                strokeDots,
+                const SizedBox(height: 8),
+                Cheer(message, color: messageColor),
+                const Spacer(),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    RoundIconButton(
+                      size: 56,
+                      key: const Key('trace-clear'),
+                      icon: Icons.refresh_rounded,
+                      label: 'Clear',
+                      onPressed: _clear,
+                    ),
+                    FilledButton.icon(
+                      key: const Key('trace-done'),
+                      onPressed: strokes.isEmpty || checking ? null : _done,
+                      icon: const Icon(Icons.check_rounded),
+                      label: const Text('Done'),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          );
           final children = [
             Expanded(child: pad),
-            const SizedBox(width: 16),
-            SizedBox(width: 280, child: Center(child: controls)),
+            const SizedBox(width: 12),
+            side,
           ];
           return Row(
             children: leftHanded ? children.reversed.toList() : children,
@@ -439,56 +559,124 @@ class _TraceScreenState extends State<TraceScreen> {
         }
         return Column(
           children: [
+            topBar,
+            const SizedBox(height: 10),
             Expanded(child: pad),
-            const SizedBox(height: 12),
-            controls,
+            const SizedBox(height: 10),
+            bottomBar,
           ],
         );
       },
     );
 
-    if (full) {
-      return Scaffold(
-        body: SafeArea(
-          child: Padding(padding: const EdgeInsets.all(8), child: layout),
+    return Scaffold(
+      body: Backdrop(
+        child: SafeArea(
+          child: Padding(padding: const EdgeInsets.all(10), child: layout),
         ),
-      );
-    }
-    return KidScaffold(
-      title: 'எழுதுவோம்',
-      body: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
-        child: layout,
+      ),
+    );
+  }
+}
+
+/// The letter being traced, with arrows either side to change it.
+class _LetterSwitch extends StatelessWidget {
+  const _LetterSwitch({
+    required this.letter,
+    required this.onPrev,
+    required this.onNext,
+  });
+
+  final Letter letter;
+  final VoidCallback onPrev;
+  final VoidCallback onNext;
+
+  @override
+  Widget build(BuildContext context) {
+    Widget arrow(Key key, IconData icon, String label, VoidCallback onTap) =>
+        Semantics(
+          button: true,
+          label: label,
+          child: IconButton(
+            key: key,
+            onPressed: onTap,
+            icon: Icon(icon, size: 30, color: Palette.ink),
+          ),
+        );
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(99),
+        boxShadow: softShadow(),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          arrow(
+            const Key('trace-prev'),
+            Icons.chevron_left_rounded,
+            'Previous letter',
+            onPrev,
+          ),
+          Text(letter.glyph, style: glyphStyle(26, color: Palette.leafDark)),
+          arrow(
+            const Key('trace-next'),
+            Icons.chevron_right_rounded,
+            'Next letter',
+            onNext,
+          ),
+        ],
       ),
     );
   }
 }
 
 class _PadPainter extends CustomPainter {
-  _PadPainter(this.glyph, this.strokes, this.points, this.guide);
+  _PadPainter({
+    required this.glyph,
+    required this.strokes,
+    required this.points,
+    required this.tracker,
+    required this.step,
+    required this.ghost,
+    required this.pulse,
+    required this.inset,
+  });
 
   final String glyph;
   final List<List<Offset>> strokes;
-  final List<List<GuidePoint>> guide;
+  final GuideTracker? tracker;
 
-  /// Point count, so the pad repaints as the child draws.
+  /// Point count and guide position, so the pad repaints as the child
+  /// draws.
   final int points;
+  final int step;
+  final double ghost;
+  final double pulse;
+
+  /// Where the letter's square sits inside the pad.
+  final Offset inset;
 
   @override
   void paint(Canvas canvas, Size size) {
     final side = size.shortestSide;
+    canvas.save();
+    canvas.translate(inset.dx, inset.dy);
     final g = layoutGlyph(glyph, side);
     canvas.saveLayer(
-      Offset.zero & size,
-      Paint()..color = const Color(0x33000000),
+      Offset.zero & Size.square(side),
+      Paint()..color = const Color(0x2E000000),
     );
     g.painter.paint(canvas, g.offset);
     canvas.restore();
-    paintGuide(canvas, guide, side);
+    final t = tracker;
+    if (t != null) {
+      paintLiveGuide(canvas, t, side, ghost: ghost, pulse: pulse);
+    }
     paintInk(canvas, strokes, side);
+    canvas.restore();
   }
 
   @override
-  bool shouldRepaint(_PadPainter old) =>
-      old.glyph != glyph || old.points != points || old.guide != guide;
+  bool shouldRepaint(_PadPainter old) => true;
 }

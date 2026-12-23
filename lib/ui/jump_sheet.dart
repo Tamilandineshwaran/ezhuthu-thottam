@@ -88,7 +88,7 @@ class _JumpSheetState extends State<_JumpSheet> {
         showCheckmark: false,
         selectedColor: Palette.ink,
         backgroundColor: Palette.marigold,
-        side: const BorderSide(color: Palette.ink, width: 3),
+        side: BorderSide.none,
         shape: const StadiumBorder(),
         onSelected: (_) => setState(() => place = p),
       );

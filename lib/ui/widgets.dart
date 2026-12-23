@@ -7,7 +7,7 @@ import '../logic/progress.dart';
 import 'picture_view.dart';
 import 'theme.dart';
 
-/// A rounded cream panel with the soft marigold shadow from the prototype.
+/// A rounded cream panel that floats on a soft shadow.
 class Panel extends StatelessWidget {
   const Panel({
     super.key,
@@ -24,12 +24,244 @@ class Panel extends StatelessWidget {
     // the panel stay visible.
     decoration: BoxDecoration(
       borderRadius: BorderRadius.circular(28),
-      boxShadow: const [BoxShadow(color: Palette.line, offset: Offset(0, 6))],
+      boxShadow: softShadow(),
     ),
     child: Material(
       color: Palette.panel,
       borderRadius: BorderRadius.circular(28),
       child: Padding(padding: padding, child: child),
+    ),
+  );
+}
+
+/// The painted scene behind every screen: a soft sky with kolam dots and
+/// clouds, and low hills along the bottom.
+class Backdrop extends StatelessWidget {
+  const Backdrop({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) =>
+      CustomPaint(painter: _BackdropPainter(skin), child: child);
+}
+
+class _BackdropPainter extends CustomPainter {
+  _BackdropPainter(this.skin);
+
+  final Skin skin;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final w = size.width, h = size.height;
+    canvas.drawRect(
+      Offset.zero & size,
+      Paint()
+        ..shader = LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [skin.top, skin.middle, skin.bottom],
+          stops: const [0, 0.45, 1],
+        ).createShader(Offset.zero & size),
+    );
+
+    // Kolam dots: a loose diamond grid that fades out lower down.
+    final step = math.max(28.0, w / 12);
+    for (var row = 0; row * step < h * 0.6; row++) {
+      final fade = 1 - row * step / (h * 0.6);
+      final dot = Paint()
+        ..color = skin.dots.withValues(alpha: skin.dots.a * fade);
+      for (var col = -1; col * step < w + step; col++) {
+        final x = col * step + (row.isOdd ? step / 2 : 0);
+        canvas.drawCircle(Offset(x, row * step + step / 2), 2.4, dot);
+      }
+    }
+
+    // Clouds.
+    final cloud = Paint()..color = Colors.white.withValues(alpha: 0.7);
+    void puff(double cx, double cy, double r) {
+      canvas.drawCircle(Offset(cx, cy), r, cloud);
+      canvas.drawCircle(Offset(cx - r * 0.9, cy + r * 0.3), r * 0.7, cloud);
+      canvas.drawCircle(Offset(cx + r * 0.95, cy + r * 0.25), r * 0.75, cloud);
+      canvas.drawRRect(
+        RRect.fromLTRBR(
+          cx - r * 1.5,
+          cy + r * 0.2,
+          cx + r * 1.6,
+          cy + r * 0.85,
+          Radius.circular(r),
+        ),
+        cloud,
+      );
+    }
+
+    final r = math.min(w, h) * 0.06;
+    puff(w * 0.18, h * 0.09, r);
+    puff(w * 0.8, h * 0.2, r * 0.8);
+
+    // Hills.
+    final back = Path()
+      ..moveTo(0, h * 0.9)
+      ..cubicTo(w * 0.25, h * 0.84, w * 0.45, h * 0.93, w * 0.7, h * 0.88)
+      ..cubicTo(w * 0.85, h * 0.85, w * 0.95, h * 0.87, w, h * 0.86)
+      ..lineTo(w, h)
+      ..lineTo(0, h)
+      ..close();
+    canvas.drawPath(back, Paint()..color = skin.hillBack);
+    final front = Path()
+      ..moveTo(0, h * 0.95)
+      ..cubicTo(w * 0.3, h * 0.9, w * 0.6, h * 0.99, w, h * 0.93)
+      ..lineTo(w, h)
+      ..lineTo(0, h)
+      ..close();
+    canvas.drawPath(front, Paint()..color = skin.hillFront);
+  }
+
+  @override
+  bool shouldRepaint(_BackdropPainter old) => old.skin != skin;
+}
+
+/// Shrinks a little under the finger and springs back, so every tap feels
+/// like pressing a soft toy.
+class Bouncy extends StatefulWidget {
+  const Bouncy({super.key, required this.child, this.onTap});
+
+  final Widget child;
+  final VoidCallback? onTap;
+
+  @override
+  State<Bouncy> createState() => _BouncyState();
+}
+
+class _BouncyState extends State<Bouncy> {
+  bool down = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final still = MediaQuery.disableAnimationsOf(context);
+    return Listener(
+      onPointerDown: (_) => setState(() => down = true),
+      onPointerUp: (_) => setState(() => down = false),
+      onPointerCancel: (_) => setState(() => down = false),
+      child: AnimatedScale(
+        scale: down && !still ? 0.94 : 1,
+        duration: Duration(milliseconds: down ? 80 : 260),
+        curve: down ? Curves.easeOut : Curves.elasticOut,
+        child: widget.child,
+      ),
+    );
+  }
+}
+
+/// A glossy, chunky card in [color] with a darker lip underneath, like a
+/// sweet. Presses in when tapped.
+class CandyCard extends StatelessWidget {
+  const CandyCard({
+    super.key,
+    required this.color,
+    required this.onTap,
+    required this.child,
+    this.colors,
+    this.radius = 28,
+    this.padding = const EdgeInsets.all(14),
+  });
+
+  final Color color;
+
+  /// A gradient across the card in place of plain [color].
+  final List<Color>? colors;
+  final VoidCallback onTap;
+  final Widget child;
+  final double radius;
+  final EdgeInsetsGeometry padding;
+
+  @override
+  Widget build(BuildContext context) {
+    final r = BorderRadius.circular(radius);
+    final fill = colors ?? [shade(color, 0.08), color];
+    return Bouncy(
+      child: Container(
+        decoration: BoxDecoration(
+          borderRadius: r,
+          color: shade(color, -0.14),
+          boxShadow: softShadow(shade(color, -0.25)),
+        ),
+        padding: const EdgeInsets.only(bottom: 6),
+        child: Material(
+          borderRadius: r,
+          clipBehavior: Clip.antiAlias,
+          child: Ink(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: fill,
+              ),
+            ),
+            child: InkWell(
+              onTap: onTap,
+              splashColor: Colors.white24,
+              child: Stack(
+                children: [
+                  // Gloss along the top.
+                  Positioned(
+                    left: radius * 0.6,
+                    right: radius * 0.6,
+                    top: 6,
+                    child: Container(
+                      height: 10,
+                      decoration: BoxDecoration(
+                        color: Colors.white.withValues(alpha: 0.25),
+                        borderRadius: BorderRadius.circular(99),
+                      ),
+                    ),
+                  ),
+                  // Big soft circle in the corner for depth.
+                  Positioned(
+                    right: -radius,
+                    bottom: -radius,
+                    child: Container(
+                      width: radius * 4,
+                      height: radius * 4,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: Colors.white.withValues(alpha: 0.10),
+                      ),
+                    ),
+                  ),
+                  Padding(padding: padding, child: child),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// A small rounded label, white on a see-through pill.
+class Tag extends StatelessWidget {
+  const Tag(this.text, {super.key});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
+    decoration: BoxDecoration(
+      color: Colors.white.withValues(alpha: 0.22),
+      borderRadius: BorderRadius.circular(99),
+    ),
+    child: Text(
+      text,
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+      style: const TextStyle(
+        color: Colors.white,
+        fontWeight: FontWeight.w800,
+        fontSize: 13,
+      ),
     ),
   );
 }
@@ -57,37 +289,44 @@ class KidScaffold extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       bottomNavigationBar: bottom,
-      body: SafeArea(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(12, 8, 12, 4),
-              child: Row(
-                children: [
-                  if (showBack)
-                    RoundIconButton(
-                      icon: Icons.arrow_back_rounded,
-                      label: 'Back',
-                      onPressed: () => Navigator.of(context).maybePop(),
-                    ),
-                  const SizedBox(width: 12),
-                  if (title != null)
-                    Expanded(
-                      child: Text(
-                        title!,
-                        style: Theme.of(context).textTheme.headlineMedium,
-                        overflow: TextOverflow.ellipsis,
+      body: Backdrop(
+        child: SafeArea(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(12, 8, 12, 4),
+                child: Row(
+                  children: [
+                    if (showBack)
+                      RoundIconButton(
+                        icon: Icons.arrow_back_rounded,
+                        label: 'Back',
+                        onPressed: () => Navigator.of(context).maybePop(),
                       ),
-                    )
-                  else
-                    const Spacer(),
-                  ?trailing,
-                ],
+                    const SizedBox(width: 12),
+                    if (title != null)
+                      Expanded(
+                        child: Text(
+                          title!,
+                          style: Theme.of(context).textTheme.headlineMedium
+                              ?.copyWith(
+                                shadows: const [
+                                  Shadow(color: Colors.white, blurRadius: 12),
+                                ],
+                              ),
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      )
+                    else
+                      const Spacer(),
+                    ?trailing,
+                  ],
+                ),
               ),
-            ),
-            Expanded(child: body),
-          ],
+              Expanded(child: body),
+            ],
+          ),
         ),
       ),
     );
@@ -101,7 +340,7 @@ class RoundIconButton extends StatelessWidget {
     required this.label,
     required this.onPressed,
     this.size = 64,
-    this.background = Palette.panel,
+    this.background = Colors.white,
     this.foreground = Palette.ink,
   });
 
@@ -119,18 +358,24 @@ class RoundIconButton extends StatelessWidget {
       label: label,
       child: Tooltip(
         message: label,
-        child: Material(
-          color: background,
-          shape: const CircleBorder(
-            side: BorderSide(color: Palette.ink, width: 3),
-          ),
-          child: InkWell(
-            customBorder: const CircleBorder(),
-            onTap: onPressed,
-            child: SizedBox(
-              width: size,
-              height: size,
-              child: Icon(icon, size: size * 0.5, color: foreground),
+        child: Bouncy(
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              boxShadow: softShadow(),
+            ),
+            child: Material(
+              color: background,
+              shape: const CircleBorder(),
+              child: InkWell(
+                customBorder: const CircleBorder(),
+                onTap: onPressed,
+                child: SizedBox(
+                  width: size,
+                  height: size,
+                  child: Icon(icon, size: size * 0.5, color: foreground),
+                ),
+              ),
             ),
           ),
         ),
@@ -170,9 +415,7 @@ class LetterTile extends StatelessWidget {
           child: Container(
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(24),
-              boxShadow: const [
-                BoxShadow(color: Palette.line, offset: Offset(0, 5)),
-              ],
+              boxShadow: softShadow(),
               color: Palette.panel,
             ),
             child: Stack(
@@ -357,8 +600,9 @@ class FlowerCount extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.fromLTRB(8, 4, 16, 4),
         decoration: BoxDecoration(
-          color: Palette.panel,
+          color: Colors.white,
           borderRadius: BorderRadius.circular(999),
+          boxShadow: softShadow(),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
@@ -457,7 +701,10 @@ class ProgressDots extends StatelessWidget {
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               color: i < done ? Palette.leaf : Palette.panel,
-              border: Border.all(color: Palette.ink, width: 2),
+              border: Border.all(
+                color: Palette.leaf.withValues(alpha: 0.5),
+                width: 2,
+              ),
             ),
           ),
       ],

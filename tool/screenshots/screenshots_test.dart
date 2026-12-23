@@ -14,6 +14,8 @@ import 'package:poonthottam/ui/blank_screen.dart';
 import 'package:poonthottam/ui/games_screen.dart';
 import 'package:poonthottam/ui/pet_screen.dart';
 import 'package:poonthottam/ui/scramble_screen.dart';
+import 'package:poonthottam/ui/trace_screen.dart';
+import 'package:poonthottam/ui/theme.dart';
 import 'package:poonthottam/data/pet_items.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -46,7 +48,10 @@ Future<void> _loadFonts() async {
 }
 
 void main() {
-  setUpAll(_loadFonts);
+  setUpAll(() async {
+    if (const String.fromEnvironment('MOOD') == 'sunset') skin = Skin.sunset;
+    await _loadFonts();
+  });
 
   Future<void> shot(WidgetTester tester, Widget screen, String name,
       {void Function(dynamic state)? prepare}) async {
@@ -157,6 +162,38 @@ void main() {
     await expectLater(find.byType(MaterialApp), matchesGoldenFile('out/12_kutti_talks.png'));
     await t.pump(const Duration(seconds: 6));
   });
+
+
+  Future<void> traceShot(WidgetTester t, String name, double frac, {bool ghost = false}) async {
+    phoneSize(t, size: const Size(1080 / 2.625, 1920 / 2.625));
+    await t.pumpWidget(wrap(makeState(), TraceScreen(letter: Alphabet.uyir[0])));
+    final guide = (await t.runAsync(() => guideFor(Alphabet.uyir[0].glyph)))!;
+    await t.pump();
+    await t.pump(const Duration(milliseconds: 100));
+    if (ghost) {
+      await t.pump(const Duration(milliseconds: 700));
+    } else {
+      final pad = t.getRect(find.byKey(const Key('trace-pad')));
+      final side = pad.shortestSide;
+      final origin = pad.topLeft + Offset((pad.width - side) / 2, (pad.height - side) / 2);
+      final s = guide.first;
+      final n = (s.length * frac).round();
+      final g = await t.startGesture(origin + Offset(s[0].x * side, s[0].y * side));
+      for (var i = 1; i < n; i++) {
+        await g.moveTo(origin + Offset(s[i].x * side, s[i].y * side));
+      }
+      await t.pump(const Duration(milliseconds: 50));
+      await expectLater(find.byType(MaterialApp), matchesGoldenFile('out/$name.png'));
+      await g.up();
+      await t.pump(const Duration(seconds: 8));
+      return;
+    }
+    await expectLater(find.byType(MaterialApp), matchesGoldenFile('out/$name.png'));
+    await t.pump(const Duration(seconds: 8));
+  }
+
+  testWidgets('trace', (t) => traceShot(t, '13_trace', 0, ghost: true));
+  testWidgets('trace midway', (t) => traceShot(t, '14_trace_midway', 0.55));
 
   testWidgets('feature graphic', (tester) async {
     tester.view.physicalSize = const Size(1024, 500);

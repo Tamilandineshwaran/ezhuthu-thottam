@@ -52,9 +52,12 @@ class _LettersScreenState extends State<LettersScreen> {
                   tooltip: bedEnglishName(b),
                   selected: bed == b,
                   showCheckmark: false,
-                  selectedColor: Palette.panel,
-                  backgroundColor: Palette.marigold,
-                  side: const BorderSide(color: Palette.ink, width: 3),
+                  selectedColor: Colors.white,
+                  backgroundColor: Colors.white.withValues(alpha: 0.55),
+                  side: BorderSide(
+                    color: bed == b ? Palette.leaf : Colors.transparent,
+                    width: 3,
+                  ),
                   shape: const StadiumBorder(),
                   padding: const EdgeInsets.symmetric(
                     horizontal: 10,

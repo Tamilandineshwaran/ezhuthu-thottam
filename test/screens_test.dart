@@ -296,41 +296,49 @@ void main() {
     },
   );
 
-  testWidgets('trace screen opens full screen and can leave it', (
-    tester,
-  ) async {
-    phoneSize(tester);
-    final calls = <String>[];
-    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
-      SystemChannels.platform,
-      (call) async {
-        if (call.method == 'SystemChrome.setEnabledSystemUIMode') {
-          calls.add('${call.arguments}');
-        }
-        return null;
-      },
-    );
-    addTearDown(
-      () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+  testWidgets(
+    'trace screen is always full screen and restores the bars on leaving',
+    (tester) async {
+      phoneSize(tester);
+      final calls = <String>[];
+      tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
         SystemChannels.platform,
-        null,
-      ),
-    );
-    final state = makeState();
-    await tester.pumpWidget(wrap(state, TraceScreen(letter: Alphabet.uyir[0])));
-    await tester.pumpAndSettle();
-    expect(find.text('எழுதுவோம்'), findsNothing);
-    expect(find.byKey(const Key('trace-back')), findsOneWidget);
-    expect(calls.last, contains('immersiveSticky'));
-    final padFull = tester.getRect(find.byKey(const Key('trace-pad')));
+        (call) async {
+          if (call.method == 'SystemChrome.setEnabledSystemUIMode') {
+            calls.add('${call.arguments}');
+          }
+          return null;
+        },
+      );
+      addTearDown(
+        () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+          SystemChannels.platform,
+          null,
+        ),
+      );
+      final state = makeState();
+      await tester.pumpWidget(
+        wrap(state, TraceScreen(letter: Alphabet.uyir[0])),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('எழுதுவோம்'), findsNothing);
+      expect(find.byKey(const Key('trace-back')), findsOneWidget);
+      expect(calls.last, contains('immersiveSticky'));
+      final pad = tester.getRect(find.byKey(const Key('trace-pad')));
+      // The pad fills most of the phone's height.
+      expect(
+        pad.height,
+        greaterThan(
+          tester.view.physicalSize.height / tester.view.devicePixelRatio * 0.6,
+        ),
+      );
+      expect(find.byKey(const Key('trace-fullscreen')), findsNothing);
 
-    await tester.tap(find.byKey(const Key('trace-fullscreen')));
-    await tester.pumpAndSettle();
-    expect(find.text('எழுதுவோம்'), findsOneWidget);
-    expect(calls.last, contains('edgeToEdge'));
-    final padSmall = tester.getRect(find.byKey(const Key('trace-pad')));
-    expect(padFull.width, greaterThanOrEqualTo(padSmall.width));
-  });
+      // Leaving tracing brings the phone's bars back.
+      await tester.pumpWidget(const SizedBox());
+      expect(calls.last, contains('edgeToEdge'));
+    },
+  );
 
   testWidgets('tracing shows arrows that a grown-up can hide', (tester) async {
     phoneSize(tester);

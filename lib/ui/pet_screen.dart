@@ -980,7 +980,9 @@ class _StageButton extends StatelessWidget {
     excludeSemantics: true,
     child: Material(
       color: Colors.white,
-      shape: const CircleBorder(side: BorderSide(color: Palette.ink, width: 3)),
+      elevation: 6,
+      shadowColor: Palette.soft.withValues(alpha: 0.5),
+      shape: const CircleBorder(),
       child: InkWell(
         customBorder: const CircleBorder(),
         onTap: onTap,
