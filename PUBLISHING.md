@@ -60,7 +60,7 @@ Everything here is free. Do steps 1 to 4 once.
    ```
    brew install gh            # or download from https://cli.github.com
    gh auth login
-   gh repo clone Tamilandineshwaran/ezhuthu-thottam ~/development/ezhuthu-thottam
+   gh repo clone dbsventures2027/ezhuthu-thottam ~/development/ezhuthu-thottam
    ```
 4. **Your upload key:** keep `upload-keystore.jks` (the file from step 1) somewhere outside
    the repo folder, for example `~/keys/upload-keystore.jks`.
