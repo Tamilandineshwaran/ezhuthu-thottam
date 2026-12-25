@@ -267,6 +267,20 @@ class Progress {
     pet.reset();
   }
 
+  /// Takes over everything the child did in [other]. This phone's settings
+  /// stay as they are.
+  void restoreFrom(Progress other) {
+    reset();
+    letters.addAll(other.letters);
+    practiceDays.addAll(other.practiceDays);
+    playRounds = other.playRounds;
+    wordWins = other.wordWins;
+    bonusTotal = other.bonusTotal;
+    bonusDay = other.bonusDay;
+    bonusToday = other.bonusToday;
+    pet.restoreFrom(other.pet);
+  }
+
   void _touch(DateTime now) {
     practiceDays.add(dayKey(now));
     if (practiceDays.length > keepDays) {

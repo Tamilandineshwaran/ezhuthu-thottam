@@ -6,7 +6,9 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../app_state.dart';
 import '../data/letters.dart';
+import '../logic/backup_code.dart';
 import '../logic/parent_gate.dart';
+import '../logic/progress.dart';
 import '../services/ad_free.dart';
 import 'theme.dart';
 import 'widgets.dart';
@@ -15,7 +17,8 @@ const String appVersion = '1.0.0';
 
 const String privacySummary =
     'Tamil Alphabets with Kutti has no account, no sign-in, no analytics and no '
-    'tracking. Your child\'s progress is saved only on this phone. The app is free '
+    'tracking. Your child\'s progress is saved on this phone, and in your own '
+    'Google backup if the phone has that on. The app is free '
     'and shows family-safe ads from Google AdMob. Every ad request is marked as '
     'coming from a child, so ads are never personalised, and the app does not use '
     'the phone\'s advertising ID. The one-time purchase to remove ads is handled '
@@ -332,6 +335,7 @@ class _GrownUpArea extends StatelessWidget {
             label: const Text('Reset progress'),
           ),
         ]),
+        section('Backup', const [_Backup()]),
         section('Privacy', [
           Text(privacySummary, style: text.bodyMedium),
           const SizedBox(height: 8),
@@ -394,6 +398,147 @@ class _GrownUpArea extends StatelessWidget {
       ),
     );
     if (ok == true) app.resetProgress();
+  }
+}
+
+/// Copies the garden to a code, and brings one back on a new phone.
+class _Backup extends StatefulWidget {
+  const _Backup();
+
+  @override
+  State<_Backup> createState() => _BackupState();
+}
+
+class _BackupState extends State<_Backup> {
+  String note = '';
+
+  Future<void> _copy() async {
+    final text = makeBackupCode(AppScope.read(context).progress);
+    try {
+      await Clipboard.setData(ClipboardData(text: text));
+    } on PlatformException {
+      if (mounted) setState(() => note = 'The code could not be copied.');
+      return;
+    }
+    if (mounted) {
+      setState(
+        () => note = 'Copied. Paste it somewhere safe, like your notes.',
+      );
+    }
+  }
+
+  /// Asks for the code in a dialog. Null when the grown-up cancels.
+  Future<String?> _askForCode() {
+    var code = '';
+    return showDialog<String>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Paste the backup code'),
+        content: TextField(
+          key: const Key('backup-code'),
+          onChanged: (v) => code = v,
+          minLines: 1,
+          maxLines: 3,
+          autocorrect: false,
+          enableSuggestions: false,
+          decoration: const InputDecoration(
+            labelText: 'Backup code',
+            border: OutlineInputBorder(),
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: const Text('Cancel'),
+          ),
+          TextButton(
+            key: const Key('backup-code-next'),
+            onPressed: () => Navigator.of(context).pop(code),
+            child: const Text('Next'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _restore() async {
+    final app = AppScope.read(context);
+    final code = await _askForCode();
+    if (code == null || !mounted) return;
+    final Progress backup;
+    try {
+      backup = readBackupCode(code);
+    } on BackupException catch (e) {
+      setState(
+        () => note = switch (e.problem) {
+          BackupProblem.damaged =>
+            'That code is not complete. Copy all of it and try again.',
+          BackupProblem.newerApp =>
+            'That code is from a newer version of the app. Update the app '
+                'on this phone first.',
+        },
+      );
+      return;
+    }
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Restore this garden?'),
+        content: Text(
+          'The backup has ${backup.totalFlowers} flowers from letters. It '
+          'replaces the garden on this phone, which has '
+          '${app.progress.totalFlowers}. It cannot be undone.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: const Text('Cancel'),
+          ),
+          TextButton(
+            key: const Key('restore-confirm'),
+            onPressed: () => Navigator.of(context).pop(true),
+            child: const Text('Restore'),
+          ),
+        ],
+      ),
+    );
+    if (ok != true || !mounted) return;
+    app.restoreProgress(backup);
+    setState(() => note = 'The garden is restored.');
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          'Moving to a new phone? Copy a code that holds your child\'s '
+          'progress, then paste it here on the other phone. The code has no '
+          'name in it, and the app does not send it anywhere.',
+          style: text.bodyMedium,
+        ),
+        const SizedBox(height: 12),
+        OutlinedButton.icon(
+          key: const Key('backup-copy'),
+          onPressed: _copy,
+          icon: const Icon(Icons.copy_rounded),
+          label: const Text('Copy backup code'),
+        ),
+        const SizedBox(height: 12),
+        OutlinedButton.icon(
+          key: const Key('backup-restore'),
+          onPressed: _restore,
+          icon: const Icon(Icons.restore_rounded),
+          label: const Text('Restore from code'),
+        ),
+        if (note.isNotEmpty) ...[
+          const SizedBox(height: 8),
+          Text(note, key: const Key('backup-note'), style: text.bodySmall),
+        ],
+      ],
+    );
   }
 }
 

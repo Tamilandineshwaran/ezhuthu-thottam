@@ -11,7 +11,12 @@ no tracking. We, the publisher, never receive any information about children or 
 
 ## What stays on the phone
 The app saves your child's progress (which letters were seen, traced and practised) and the
-grown-up settings on the phone itself. This never leaves the phone. You can erase it at any time
+grown-up settings on the phone itself. The app does not send it anywhere. If
+backup is turned on in the phone's settings, Android may include it in the backup kept in your own
+Google account, so it can come back on a new phone or after reinstalling. We cannot see that
+backup, and it is managed in the phone's settings. A grown-up can also copy the
+progress as a backup code to move it to another phone; it has no name in it, and it goes only
+where the grown-up pastes it. You can erase the progress on the phone at any time
 with "Reset progress" in the grown-up area, or by uninstalling the app.
 
 ## Ads
@@ -55,7 +60,8 @@ that important fixes can be installed. No information about your child is sent.
 
 ## How long information is kept
 Progress and settings stay on the phone until a grown-up uses "Reset progress" or uninstalls
-the app. We hold no data about you or your child, so we have nothing to delete. Google keeps
+the app. A copy in the phone's Google backup is kept or deleted by your Google account settings.
+We hold no data about you or your child, so we have nothing to delete. Google keeps
 the ads data described above for the periods in its own policies:
 https://policies.google.com/technologies/retention
 

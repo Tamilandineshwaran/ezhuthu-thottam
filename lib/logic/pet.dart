@@ -67,6 +67,14 @@ class PetState {
     friend = 'kutti';
   }
 
+  void restoreFrom(PetState other) {
+    reset();
+    spent = other.spent;
+    owned.addAll(other.owned);
+    wearing = other.wearing;
+    friend = other.friend;
+  }
+
   bool get isEmpty =>
       spent == 0 && owned.isEmpty && wearing == null && friend == 'kutti';
 

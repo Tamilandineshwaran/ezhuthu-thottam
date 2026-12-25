@@ -52,7 +52,8 @@ Prefer no ads? A grown-up can remove them all with one small purchase, and bonus
 come free.
 
 PRIVACY
-No account, no analytics and no tracking. Progress is saved only on the phone. Ads come from
+No account, no analytics and no tracking. Progress is saved on the phone, and in
+your own Google backup if that is on. Ads come from
 Google AdMob, are rated for all ages and are never personalised.
 
 ## Category and tags

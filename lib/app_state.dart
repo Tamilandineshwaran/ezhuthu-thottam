@@ -158,6 +158,12 @@ class AppState extends ChangeNotifier {
     _changed(true);
   }
 
+  /// Replaces this phone's progress with a backup's.
+  void restoreProgress(Progress backup) {
+    progress.restoreFrom(backup);
+    _changed(true);
+  }
+
   void _applySettings() {
     speaker.soundOn = settings.soundOn;
     speaker.slow = settings.slowVoice;
